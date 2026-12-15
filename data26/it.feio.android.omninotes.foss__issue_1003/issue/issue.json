@@ -1,0 +1,11 @@
+{
+  "repo": "federicoiosue/Omni-Notes",
+  "issue_number": "1003",
+  "issue_url": "https://github.com/federicoiosue/Omni-Notes/issues/1003",
+  "title": "[Bug]: App crashes when adding a Location attachment to a note",
+  "state": "open",
+  "created_at": "2025-03-20T00:00:00Z",
+  "labels": [],
+  "reported_version": "6.3.1",
+  "reported_environment": "Android 9, generic_x86_64 emulator"
+}

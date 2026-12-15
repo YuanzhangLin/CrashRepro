@@ -1,0 +1,2730 @@
+{
+  "project_name": "collect-#3222",
+  "units": [
+    {
+      "unit_id": "SortDialogAdapter",
+      "unit_type": "Dialog",
+      "layout": "sort_item_layout",
+      "all_layouts": [
+        "sort_item_layout"
+      ],
+      "ui_elements": [
+        {
+          "id": "title",
+          "location": "layout",
+          "type": "TextView",
+          "text": "排序选项文本",
+          "source": "code_discovery",
+          "business_logic": "显示排序选项的名称，并根据选中状态设置颜色",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onItemClicked()"
+          }
+        },
+        {
+          "id": "icon",
+          "location": "layout",
+          "type": "ImageView",
+          "text": "排序选项图标",
+          "source": "code_discovery",
+          "business_logic": "显示排序选项对应的图标",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onItemClicked()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 54,
+          "code_snippet": "    public SortDialogAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {\n        View itemLayoutView = LayoutInflater.from(parent.getContext())\n                .inflate(R.layout.sort_item_layout, parent, false);\n        return new ViewHolder(itemLayoutView);\n    }\n\n    @Override\n    public void onBindViewHolder(@NonNull ViewHolder viewHolder, int position) {\n        viewHolder.txtViewTitle.setText(sortList[position]);\n        int color = position == selectedSortingOrder ? themeUtils.getAccentColor() : themeUtils.getPrimaryTextColor();\n        viewHolder.txtViewTitle.setTextColor(color);\n        try {\n            viewHolder.imgViewIcon.setImageResource(ApplicationConstants.getSortLabelToIconMap().get(sortList[position]));\n            viewHolder.imgViewIcon.setImageDrawable(DrawableCompat.wrap(viewHolder.imgViewIcon.getDrawable()).mutate());"
+        },
+        {
+          "line": 86,
+          "code_snippet": "        ViewHolder(final View itemLayoutView) {\n            super(itemLayoutView);\n            txtViewTitle = itemLayoutView.findViewById(R.id.title);\n            imgViewIcon = itemLayoutView.findViewById(R.id.icon);\n\n            itemLayoutView.setOnClickListener(new View.OnClickListener() {\n                @Override\n                public void onClick(View v) {\n                    listener.onItemClicked(ViewHolder.this, getLayoutPosition());\n                }\n            });\n        }\n\n        public void updateItemColor(int selectedSortingOrder) {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\adapters\\SortDialogAdapter.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ViewPagerAdapter",
+      "unit_type": "Fragment",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [],
+      "interactions": [],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\adapters\\ViewPagerAdapter.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "AppListFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_app_list",
+      "all_layouts": [
+        "fragment_app_list",
+        "bottom_sheet"
+      ],
+      "ui_elements": [
+        {
+          "id": "menu_sort",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Sort",
+          "source": "code_discovery",
+          "business_logic": "点击后显示底部排序对话框，用户选择排序方式后更新列表",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "bottomSheetDialog.show()"
+          }
+        },
+        {
+          "id": "menu_filter",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Search",
+          "source": "code_discovery",
+          "business_logic": "点击后展开搜索视图，用户输入查询文本进行过滤",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "searchView.setOnQueryTextListener"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 118,
+          "code_snippet": "        super.onCreateOptionsMenu(menu, inflater);\n\n        inflater.inflate(R.menu.list_menu, menu);\n\n        final MenuItem sortItem = menu.findItem(R.id.menu_sort);\n        final MenuItem searchItem = menu.findItem(R.id.menu_filter);\n        final SearchView searchView = (SearchView) MenuItemCompat.getActionView(searchItem);\n        searchView.setQueryHint(getResources().getString(R.string.search));\n        searchView.setMaxWidth(Integer.MAX_VALUE);\n\n        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {\n            @Override\n            public boolean onQueryTextSubmit(String query) {\n                filterText = query;"
+        },
+        {
+          "line": 161,
+          "code_snippet": "    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_sort:\n                bottomSheetDialog.show();\n                return true;\n        }\n        return super.onOptionsItemSelected(item);\n    }\n\n    private void performSelectedSearch(int position) {\n        saveSelectedSortingOrder(position);\n        updateAdapter();\n    }\n"
+        },
+        {
+          "line": 189,
+          "code_snippet": "\n        bottomSheetDialog = new BottomSheetDialog(activity, new ThemeUtils(getContext()).getBottomDialogTheme());\n        View sheetView = getActivity().getLayoutInflater().inflate(R.layout.bottom_sheet, null);\n        final RecyclerView recyclerView = sheetView.findViewById(R.id.recyclerView);\n\n        final SortDialogAdapter adapter = new SortDialogAdapter(getActivity(), recyclerView, sortingOptions, getSelectedSortingOrder(), new RecyclerViewClickListener() {\n            @Override\n            public void onItemClicked(SortDialogAdapter.ViewHolder holder, int position) {\n                holder.updateItemColor(selectedSortingOrder);\n                performSelectedSearch(position);\n                bottomSheetDialog.dismiss();\n            }\n        });\n        RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\AppListFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "Camera2Fragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_camera2",
+      "all_layouts": [
+        "fragment_camera2"
+      ],
+      "ui_elements": [
+        {
+          "id": "R.id.texture",
+          "location": "layout",
+          "type": "TextureView",
+          "text": "Camera Preview",
+          "source": "code_discovery",
+          "business_logic": "点击拍照",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "takePicture()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 185,
+          "code_snippet": "        @Override\n        public void onOpened(@NonNull CameraDevice cameraDevice) {\n            // This method is called when the camera is opened.  We start camera preview here.\n            cameraOpenCloseLock.release();\n            Camera2Fragment.this.cameraDevice = cameraDevice;\n            createCameraPreviewSession();\n        }\n\n        @Override\n        public void onDisconnected(@NonNull CameraDevice cameraDevice) {\n            cameraOpenCloseLock.release();\n            cameraDevice.close();\n            Camera2Fragment.this.cameraDevice = null;\n        }\n\n        @Override\n        public void onError(@NonNull CameraDevice cameraDevice, int error) {\n            cameraOpenCloseLock.release();\n            cameraDevice.close();\n            Camera2Fragment.this.cameraDevice = null;\n            Activity activity = getActivity();\n            if (null != activity) {\n                activity.finish();\n            }\n        }\n    };\n\n    /**\n     * An additional thread for running tasks that shouldn't block the UI.\n     */\n    private HandlerThread backgroundThread;\n\n    /**\n     * A {@link Handler} for running tasks in the background.\n     */\n    private Handler backgroundHandler;\n\n    /**\n     * An {@link ImageReader} that handles still image capture.\n     */\n    private ImageReader imageReader;\n"
+        },
+        {
+          "line": 397,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, ViewGroup container,\n                             Bundle savedInstanceState) {\n        return inflater.inflate(R.layout.fragment_camera2, container, false);\n    }\n\n    @Override\n    public void onViewCreated(final View view, Bundle savedInstanceState) {\n        textureView = view.findViewById(R.id.texture);\n        textureView.setOnClickListener(this);\n    }\n\n    @Override\n    public void onResume() {\n        super.onResume();"
+        },
+        {
+          "line": 409,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        startBackgroundThread();\n\n        // When the screen is turned off and turned back on, the SurfaceTexture is already\n        // available, and \"onSurfaceTextureAvailable\" will not be called. In that case, we can open\n        // a camera and start preview from here (otherwise, we wait until the surface is ready in\n        // the SurfaceTextureListener).\n        if (textureView.isAvailable()) {\n            openCamera(textureView.getWidth(), textureView.getHeight());\n        } else {\n            textureView.setSurfaceTextureListener(surfaceTextureListener);\n        }\n    }"
+        },
+        {
+          "line": 533,
+          "code_snippet": "            // device this code runs.\n            ErrorDialog.newInstance(getString(R.string.camera_error))\n                    .show(getChildFragmentManager(), FRAGMENT_DIALOG);\n        }\n    }\n\n    /**\n     * Opens the camera specified by {@link Camera2Fragment#cameraId}.\n     */\n\n    @SuppressLint(\"MissingPermission\") // Permission is handled in ImageWidget,\n    private void openCamera(int width, int height) {\n        setUpCameraOutputs(width, height);\n        configureTransform(width, height);"
+        },
+        {
+          "line": 587,
+          "code_snippet": "     * Starts a background thread and its {@link Handler}.\n     */\n    private void startBackgroundThread() {\n        backgroundThread = new HandlerThread(\"CameraBackground\");\n        backgroundThread.start();\n        backgroundHandler = new Handler(backgroundThread.getLooper());\n    }\n\n    /**\n     * Stops the background thread and its {@link Handler}.\n     */\n    private void stopBackgroundThread() {\n        backgroundThread.quitSafely();\n        try {"
+        },
+        {
+          "line": 618,
+          "code_snippet": "            texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());\n\n            // This is the output Surface we need to start preview.\n            Surface surface = new Surface(texture);\n\n            // We set up a CaptureRequest.Builder with the output Surface.\n            previewRequestBuilder\n                    = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);\n            previewRequestBuilder.addTarget(surface);\n\n            // Here, we create a CameraCaptureSession for camera preview.\n            cameraDevice.createCaptureSession(Arrays.asList(surface, imageReader.getSurface()),\n                    new CameraCaptureSession.StateCallback() {\n"
+        },
+        {
+          "line": 637,
+          "code_snippet": "                            }\n\n                            // When the session is ready, we start displaying the preview.\n                            captureSession = cameraCaptureSession;\n                            try {\n                                // Auto focus should be continuous for camera preview.\n                                previewRequestBuilder.set(CaptureRequest.CONTROL_AF_MODE,\n                                        CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE);\n                                // Flash is automatically enabled when necessary.\n                                setAutoFlash(previewRequestBuilder);\n\n                                // Finally, we start displaying the camera preview.\n                                previewRequest = previewRequestBuilder.build();\n                                captureSession.setRepeatingRequest(previewRequest,"
+        },
+        {
+          "line": 826,
+          "code_snippet": "    public void onClick(View view) {\n        switch (view.getId()) {\n            case R.id.texture: {\n                textureView.setClickable(false);\n                takePicture();\n                break;\n            }\n        }\n    }\n\n    private void setAutoFlash(CaptureRequest.Builder requestBuilder) {\n        if (flashSupported) {\n            requestBuilder.set(CaptureRequest.CONTROL_AE_MODE,\n                    CaptureRequest.CONTROL_AE_MODE_ON_AUTO_FLASH);"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\Camera2Fragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "Camera2VideoFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_camera2video",
+      "all_layouts": [
+        "fragment_camera2video",
+        "fragment_camera2_video"
+      ],
+      "ui_elements": [
+        {
+          "id": "texture",
+          "location": "layout",
+          "type": "TextureView",
+          "text": "Camera Preview",
+          "source": "code_discovery",
+          "business_logic": "点击切换录制/停止视频",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "startRecordingVideo() / stopRecordingVideo()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 23,
+          "code_snippet": "import android.app.Fragment;\nimport android.content.Context;\nimport android.content.Intent;\nimport android.graphics.Matrix;\nimport android.graphics.RectF;\nimport android.graphics.SurfaceTexture;\nimport android.hardware.camera2.CameraAccessException;\nimport android.hardware.camera2.CameraCaptureSession;\nimport android.hardware.camera2.CameraCharacteristics;\nimport android.hardware.camera2.CameraDevice;\nimport android.hardware.camera2.CameraManager;\nimport android.hardware.camera2.CameraMetadata;\nimport android.hardware.camera2.CaptureRequest;\nimport android.hardware.camera2.params.StreamConfigurationMap;"
+        },
+        {
+          "line": 184,
+          "code_snippet": "        public void onOpened(@NonNull CameraDevice cameraDevice) {\n            Camera2VideoFragment.this.cameraDevice = cameraDevice;\n            startPreview();\n            cameraOpenCloseLock.release();\n            if (null != textureView) {\n                configureTransform(textureView.getWidth(), textureView.getHeight());\n            }\n        }\n\n        @Override\n        public void onDisconnected(@NonNull CameraDevice cameraDevice) {\n            cameraOpenCloseLock.release();\n            cameraDevice.close();\n            Camera2VideoFragment.this.cameraDevice = null;"
+        },
+        {
+          "line": 270,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, ViewGroup container,\n                             Bundle savedInstanceState) {\n        return inflater.inflate(R.layout.fragment_camera2video, container, false);\n    }\n\n    @Override\n    public void onViewCreated(final View view, Bundle savedInstanceState) {\n        textureView = view.findViewById(R.id.texture);\n        textureView.setOnClickListener(this);\n    }\n\n    @Override\n    public void onResume() {\n        super.onResume();"
+        },
+        {
+          "line": 282,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        startBackgroundThread();\n        if (textureView.isAvailable()) {\n            openCamera(textureView.getWidth(), textureView.getHeight());\n        } else {\n            textureView.setSurfaceTextureListener(surfaceTextureListener);\n        }\n    }\n\n    @Override\n    public void onPause() {\n        closeCamera();\n        stopBackgroundThread();"
+        },
+        {
+          "line": 299,
+          "code_snippet": "    @Override\n    public void onClick(View view) {\n        if (view.getId() == R.id.texture) {\n            if (Collect.allowClick(getClass().getName())) { // avoid multiple quick taps that may cause various problems\n                if (isRecordingVideo) {\n                    textureView.setClickable(false);\n                    stopRecordingVideo();\n                } else {\n                    startRecordingVideo();\n                }\n            }\n        }\n    }\n"
+        },
+        {
+          "line": 314,
+          "code_snippet": "     * Starts a background thread and its {@link Handler}.\n     */\n    private void startBackgroundThread() {\n        backgroundThread = new HandlerThread(\"CameraBackground\");\n        backgroundThread.start();\n        backgroundHandler = new Handler(backgroundThread.getLooper());\n    }\n\n    /**\n     * Stops the background thread and its {@link Handler}.\n     */\n    private void stopBackgroundThread() {\n        backgroundThread.quitSafely();\n        try {"
+        },
+        {
+          "line": 381,
+          "code_snippet": "            // device this code runs.\n            ErrorDialog.newInstance(getString(R.string.camera_error))\n                    .show(getChildFragmentManager(), FRAGMENT_DIALOG);\n        } catch (InterruptedException e) {\n            throw new RuntimeException(\"Interrupted while trying to lock camera opening.\");\n        }\n    }\n\n    private void closeCamera() {\n        try {\n            cameraOpenCloseLock.acquire();\n            closePreviewSession();\n            if (null != cameraDevice) {\n                cameraDevice.close();"
+        },
+        {
+          "line": 409,
+          "code_snippet": "     * Start the camera preview.\n     */\n    private void startPreview() {\n        if (null == cameraDevice || !textureView.isAvailable() || null == previewSize) {\n            return;\n        }\n        try {\n            closePreviewSession();\n            SurfaceTexture texture = textureView.getSurfaceTexture();\n            assert texture != null;\n            texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());\n            previewBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW);\n\n            Surface previewSurface = new Surface(texture);"
+        },
+        {
+          "line": 446,
+          "code_snippet": "\n    /**\n     * Update the camera preview. {@link #startPreview()} needs to be called in advance.\n     */\n    private void updatePreview() {\n        if (null == cameraDevice) {\n            return;\n        }\n        try {\n            setUpCaptureRequestBuilder(previewBuilder);\n            HandlerThread thread = new HandlerThread(\"CameraPreview\");\n            thread.start();\n            previewSession.setRepeatingRequest(previewBuilder.build(), null, backgroundHandler);\n        } catch (CameraAccessException e) {"
+        },
+        {
+          "line": 526,
+          "code_snippet": "    }\n\n    private void startRecordingVideo() {\n        if (null == cameraDevice || !textureView.isAvailable() || null == previewSize) {\n            return;\n        }\n        try {\n            closePreviewSession();\n            setUpMediaRecorder();\n            SurfaceTexture texture = textureView.getSurfaceTexture();\n            assert texture != null;\n            texture.setDefaultBufferSize(previewSize.getWidth(), previewSize.getHeight());\n            previewBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);\n            List<Surface> surfaces = new ArrayList<>();"
+        },
+        {
+          "line": 550,
+          "code_snippet": "\n            // Start a capture session\n            // Once the session starts, we can update the UI and start recording\n            cameraDevice.createCaptureSession(surfaces, new CameraCaptureSession.StateCallback() {\n\n                @Override\n                public void onConfigured(@NonNull CameraCaptureSession cameraCaptureSession) {\n                    previewSession = cameraCaptureSession;\n                    updatePreview();\n                    getActivity().runOnUiThread(new Runnable() {\n                        @Override\n                        public void run() {\n                            // UI\n                            isRecordingVideo = true;"
+        },
+        {
+          "line": 564,
+          "code_snippet": "\n                            // Start recording\n                            mediaRecorder.start();\n                            ToastUtils.showLongToast(getActivity().getString(R.string.stop_video_capture_instruction));\n                        }\n                    });\n                }\n\n                @Override\n                public void onConfigureFailed(@NonNull CameraCaptureSession cameraCaptureSession) {\n                    Activity activity = getActivity();\n                    if (null != activity) {\n                        ToastUtils.showShortToast(\"Failed\");\n                    }"
+        },
+        {
+          "line": 602,
+          "code_snippet": "            Timber.d(\"Video saved: \" + nextVideoAbsolutePath);\n        }\n        Intent i = new Intent();\n        i.setData(Uri.fromFile(new File(nextVideoAbsolutePath)));\n        activity.setResult(Activity.RESULT_OK, i);\n        activity.finish();\n    }\n}\n"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\Camera2VideoFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "DataManagerList",
+      "unit_type": "Fragment",
+      "layout": "fragment_app_list",
+      "all_layouts": [
+        "fragment_instance_list",
+        "fragment_file_manager",
+        "fragment_app_list",
+        "bottom_sheet",
+        "file_manager_list",
+        "form_chooser_list_item_multiple_choice"
+      ],
+      "ui_elements": [
+        {
+          "id": "delete_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Delete File",
+          "source": "code_discovery",
+          "business_logic": "删除选中的实例文件，如果未选中任何项则提示用户选择",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "createDeleteInstancesDialog()"
+          }
+        },
+        {
+          "id": "toggle_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Toggle",
+          "source": "code_discovery",
+          "business_logic": "切换列表中所有项的选择状态",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "toggleChecked()"
+          }
+        },
+        {
+          "id": "menu_sort",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Sort",
+          "source": "code_discovery",
+          "business_logic": "显示排序选项的底部弹出对话框",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "bottomSheetDialog.show()"
+          }
+        },
+        {
+          "id": "menu_filter",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Search",
+          "source": "code_discovery",
+          "business_logic": "提供搜索功能，过滤列表内容",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "SearchView.OnQueryTextListener"
+          }
+        },
+        {
+          "id": "form_title",
+          "location": "layout",
+          "type": "TextView",
+          "text": "Form Title",
+          "source": "code_discovery",
+          "business_logic": "显示实例的显示名称",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "InstanceListCursorAdapter"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 87,
+          "code_snippet": "    public void onViewCreated(@NonNull View rootView, Bundle savedInstanceState) {\n\n        deleteButton.setOnClickListener(this);\n        toggleButton.setOnClickListener(this);\n\n        setupAdapter();\n        instanceSyncTask = new InstanceSyncTask();\n        instanceSyncTask.setDiskSyncListener(this);\n        instanceSyncTask.execute();\n\n        super.onViewCreated(rootView, savedInstanceState);\n    }\n\n    @Override"
+        },
+        {
+          "line": 138,
+          "code_snippet": "    private void setupAdapter() {\n        String[] data = new String[]{InstanceColumns.DISPLAY_NAME};\n        int[] view = new int[]{R.id.form_title};\n\n        listAdapter = new InstanceListCursorAdapter(getActivity(),\n                R.layout.form_chooser_list_item_multiple_choice, null, data, view, false);\n        setListAdapter(listAdapter);\n        checkPreviouslyCheckedItems();\n    }\n\n    @Override\n    protected String getSortingOrderKey() {\n        return DATA_MANAGER_LIST_SORTING_ORDER;\n    }"
+        },
+        {
+          "line": 183,
+          "code_snippet": "        alertDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.delete_no),\n                dialogYesNoListener);\n        alertDialog.show();\n    }\n\n    @Override\n    public void progressUpdate(int progress, int total) {\n        String message = String.format(getResources().getString(R.string.deleting_form_dialog_update_message), progress, total);\n        progressDialog.setMessage(message);\n    }\n\n    /**\n     * Deletes the selected files. Content provider handles removing the files\n     * from the filesystem."
+        },
+        {
+          "line": 202,
+          "code_snippet": "            progressDialog.setIndeterminate(true);\n            progressDialog.setCancelable(false);\n            progressDialog.show();\n\n            deleteSmsSubmissions(getCheckedIdObjects());\n\n            deleteInstancesTask = new DeleteInstancesTask();\n            deleteInstancesTask.setContentResolver(getActivity().getContentResolver());\n            deleteInstancesTask.setDeleteListener(this);\n            deleteInstancesTask.execute(getCheckedIdObjects());\n        } else {\n            ToastUtils.showLongToast(R.string.file_delete_in_progress);\n        }\n    }"
+        },
+        {
+          "line": 257,
+          "code_snippet": "    public void onClick(View v) {\n        switch (v.getId()) {\n            case R.id.delete_button:\n                int checkedItemCount = getCheckedCount();\n                if (checkedItemCount > 0) {\n                    createDeleteInstancesDialog();\n                } else {\n                    ToastUtils.showShortToast(R.string.noselect_error);\n                }\n                break;\n\n            case R.id.toggle_button:\n                ListView lv = getListView();\n                boolean allChecked = toggleChecked(lv);"
+        },
+        {
+          "line": "traced",
+          "source_func": "createDeleteInstancesDialog",
+          "code_snippet": "/* 追踪到的函数定义: createDeleteInstancesDialog */\nvoid createDeleteInstancesDialog() {\n        alertDialog = new AlertDialog.Builder(getContext()).create();\n        alertDialog.setTitle(getString(R.string.delete_file));\n        alertDialog.setMessage(getString(R.string.delete_confirm,\n                String.valueOf(getCheckedCount())));\n        DialogInterface.OnClickListener dialogYesNoListener =\n                new DialogInterface.OnClickListener() {\n                    @Override\n                    public void onClick(DialogInterface dialog, int i) {\n                        switch (i) {\n                            case DialogInterface.BUTTON_POSITIVE: // delete\n                                deleteSelectedInstances();\n                                if (getListView().getCount() == getCheckedCount()) {\n                                    toggleButton.setEnabled(false);\n                                }\n                                break;\n                        }\n                    }\n                };\n        alertDialog.setCancelable(false);\n        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.delete_yes),\n                dialogYesNoListener);\n        alertDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.delete_no),\n                dialogYesNoListener);\n        alertDialog.show();"
+        },
+        {
+          "line": 48,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,\n                             @Nullable Bundle savedInstanceState) {\n        rootView = inflater.inflate(R.layout.file_manager_list, container, false);\n        deleteButton = rootView.findViewById(R.id.delete_button);\n        deleteButton.setText(getString(R.string.delete_file));\n        toggleButton = rootView.findViewById(R.id.toggle_button);\n        llParent = rootView.findViewById(R.id.llParent);\n        progressBar = getActivity().findViewById(R.id.progressBar);\n\n        setHasOptionsMenu(true);\n        return rootView;\n    }\n\n    @Override"
+        },
+        {
+          "line": 95,
+          "code_snippet": "    @Override\n    protected void updateAdapter() {\n        getLoaderManager().restartLoader(LOADER_ID, null, this);\n    }\n\n    @NonNull\n    @Override\n    public Loader<Cursor> onCreateLoader(int id, Bundle args) {\n        showProgressBar();\n        return getCursorLoader();\n    }\n\n    @Override\n    public void onLoadFinished(@NonNull Loader<Cursor> loader, Cursor cursor) {"
+        },
+        {
+          "line": "traced",
+          "source_func": "showProgressBar",
+          "code_snippet": "/* 追踪到的函数定义: showProgressBar */\nvoid showProgressBar() {\n        progressBar.setVisibility(View.VISIBLE);\n        progressBarVisible = true;\n    }\n\n    protected void showSnackbar(@NonNull String result) {\n        SnackbarUtils.showShortSnackbar(llParent, result);\n    }\n}\n"
+        },
+        {
+          "line": 118,
+          "code_snippet": "        super.onCreateOptionsMenu(menu, inflater);\n\n        inflater.inflate(R.menu.list_menu, menu);\n\n        final MenuItem sortItem = menu.findItem(R.id.menu_sort);\n        final MenuItem searchItem = menu.findItem(R.id.menu_filter);\n        final SearchView searchView = (SearchView) MenuItemCompat.getActionView(searchItem);\n        searchView.setQueryHint(getResources().getString(R.string.search));\n        searchView.setMaxWidth(Integer.MAX_VALUE);\n\n        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {\n            @Override\n            public boolean onQueryTextSubmit(String query) {\n                filterText = query;"
+        },
+        {
+          "line": 161,
+          "code_snippet": "    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_sort:\n                bottomSheetDialog.show();\n                return true;\n        }\n        return super.onOptionsItemSelected(item);\n    }\n\n    private void performSelectedSearch(int position) {\n        saveSelectedSortingOrder(position);\n        updateAdapter();\n    }\n"
+        },
+        {
+          "line": 189,
+          "code_snippet": "\n        bottomSheetDialog = new BottomSheetDialog(activity, new ThemeUtils(getContext()).getBottomDialogTheme());\n        View sheetView = getActivity().getLayoutInflater().inflate(R.layout.bottom_sheet, null);\n        final RecyclerView recyclerView = sheetView.findViewById(R.id.recyclerView);\n\n        final SortDialogAdapter adapter = new SortDialogAdapter(getActivity(), recyclerView, sortingOptions, getSelectedSortingOrder(), new RecyclerViewClickListener() {\n            @Override\n            public void onItemClicked(SortDialogAdapter.ViewHolder holder, int position) {\n                holder.updateItemColor(selectedSortingOrder);\n                performSelectedSearch(position);\n                bottomSheetDialog.dismiss();\n            }\n        });\n        RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\DataManagerList.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FileManagerFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_app_list",
+      "all_layouts": [
+        "fragment_file_manager",
+        "bottom_sheet",
+        "fragment_app_list",
+        "file_manager_list"
+      ],
+      "ui_elements": [
+        {
+          "id": "delete_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Delete File",
+          "source": "code_discovery",
+          "business_logic": "删除文件按钮，文本设置为删除文件",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "toggle_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "切换按钮，用于切换视图或模式",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "llParent",
+          "location": "layout",
+          "type": "ViewGroup",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "父布局，用于显示Snackbar",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "progressBar",
+          "location": "layout",
+          "type": "ProgressBar",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "进度条，显示加载进度",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showProgressBar()"
+          }
+        },
+        {
+          "id": "menu_sort",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Sort",
+          "source": "code_discovery",
+          "business_logic": "排序菜单项，点击显示底部排序对话框",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "bottomSheetDialog.show()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 48,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,\n                             @Nullable Bundle savedInstanceState) {\n        rootView = inflater.inflate(R.layout.file_manager_list, container, false);\n        deleteButton = rootView.findViewById(R.id.delete_button);\n        deleteButton.setText(getString(R.string.delete_file));\n        toggleButton = rootView.findViewById(R.id.toggle_button);\n        llParent = rootView.findViewById(R.id.llParent);\n        progressBar = getActivity().findViewById(R.id.progressBar);\n\n        setHasOptionsMenu(true);\n        return rootView;\n    }\n\n    @Override"
+        },
+        {
+          "line": 95,
+          "code_snippet": "    @Override\n    protected void updateAdapter() {\n        getLoaderManager().restartLoader(LOADER_ID, null, this);\n    }\n\n    @NonNull\n    @Override\n    public Loader<Cursor> onCreateLoader(int id, Bundle args) {\n        showProgressBar();\n        return getCursorLoader();\n    }\n\n    @Override\n    public void onLoadFinished(@NonNull Loader<Cursor> loader, Cursor cursor) {"
+        },
+        {
+          "line": "traced",
+          "source_func": "showProgressBar",
+          "code_snippet": "/* 追踪到的函数定义: showProgressBar */\nvoid showProgressBar() {\n        progressBar.setVisibility(View.VISIBLE);\n        progressBarVisible = true;\n    }\n\n    protected void showSnackbar(@NonNull String result) {\n        SnackbarUtils.showShortSnackbar(llParent, result);\n    }\n}\n"
+        },
+        {
+          "line": 118,
+          "code_snippet": "        super.onCreateOptionsMenu(menu, inflater);\n\n        inflater.inflate(R.menu.list_menu, menu);\n\n        final MenuItem sortItem = menu.findItem(R.id.menu_sort);\n        final MenuItem searchItem = menu.findItem(R.id.menu_filter);\n        final SearchView searchView = (SearchView) MenuItemCompat.getActionView(searchItem);\n        searchView.setQueryHint(getResources().getString(R.string.search));\n        searchView.setMaxWidth(Integer.MAX_VALUE);\n\n        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {\n            @Override\n            public boolean onQueryTextSubmit(String query) {\n                filterText = query;"
+        },
+        {
+          "line": 161,
+          "code_snippet": "    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_sort:\n                bottomSheetDialog.show();\n                return true;\n        }\n        return super.onOptionsItemSelected(item);\n    }\n\n    private void performSelectedSearch(int position) {\n        saveSelectedSortingOrder(position);\n        updateAdapter();\n    }\n"
+        },
+        {
+          "line": 189,
+          "code_snippet": "\n        bottomSheetDialog = new BottomSheetDialog(activity, new ThemeUtils(getContext()).getBottomDialogTheme());\n        View sheetView = getActivity().getLayoutInflater().inflate(R.layout.bottom_sheet, null);\n        final RecyclerView recyclerView = sheetView.findViewById(R.id.recyclerView);\n\n        final SortDialogAdapter adapter = new SortDialogAdapter(getActivity(), recyclerView, sortingOptions, getSelectedSortingOrder(), new RecyclerViewClickListener() {\n            @Override\n            public void onItemClicked(SortDialogAdapter.ViewHolder holder, int position) {\n                holder.updateItemColor(selectedSortingOrder);\n                performSelectedSearch(position);\n                bottomSheetDialog.dismiss();\n            }\n        });\n        RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\FileManagerFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FormListFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_app_list",
+      "all_layouts": [
+        "fragment_file_manager",
+        "fragment_app_list",
+        "bottom_sheet",
+        "file_manager_list",
+        "fragment_form_list"
+      ],
+      "ui_elements": [
+        {
+          "id": "delete_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Delete",
+          "source": "code_discovery",
+          "business_logic": "删除文件按钮，文本设置为删除文件",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "toggle_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "切换按钮，用于切换视图模式",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "llParent",
+          "location": "layout",
+          "type": "ViewGroup",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "父布局，用于显示Snackbar",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "progressBar",
+          "location": "layout",
+          "type": "ProgressBar",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "进度条，加载数据时显示",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showProgressBar()"
+          }
+        },
+        {
+          "id": "menu_sort",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Sort",
+          "source": "code_discovery",
+          "business_logic": "排序菜单项，点击显示排序底部对话框",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "bottomSheetDialog.show()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 48,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,\n                             @Nullable Bundle savedInstanceState) {\n        rootView = inflater.inflate(R.layout.file_manager_list, container, false);\n        deleteButton = rootView.findViewById(R.id.delete_button);\n        deleteButton.setText(getString(R.string.delete_file));\n        toggleButton = rootView.findViewById(R.id.toggle_button);\n        llParent = rootView.findViewById(R.id.llParent);\n        progressBar = getActivity().findViewById(R.id.progressBar);\n\n        setHasOptionsMenu(true);\n        return rootView;\n    }\n\n    @Override"
+        },
+        {
+          "line": 95,
+          "code_snippet": "    @Override\n    protected void updateAdapter() {\n        getLoaderManager().restartLoader(LOADER_ID, null, this);\n    }\n\n    @NonNull\n    @Override\n    public Loader<Cursor> onCreateLoader(int id, Bundle args) {\n        showProgressBar();\n        return getCursorLoader();\n    }\n\n    @Override\n    public void onLoadFinished(@NonNull Loader<Cursor> loader, Cursor cursor) {"
+        },
+        {
+          "line": "traced",
+          "source_func": "showProgressBar",
+          "code_snippet": "/* 追踪到的函数定义: showProgressBar */\nvoid showProgressBar() {\n        progressBar.setVisibility(View.VISIBLE);\n        progressBarVisible = true;\n    }\n\n    protected void showSnackbar(@NonNull String result) {\n        SnackbarUtils.showShortSnackbar(llParent, result);\n    }\n}\n"
+        },
+        {
+          "line": 118,
+          "code_snippet": "        super.onCreateOptionsMenu(menu, inflater);\n\n        inflater.inflate(R.menu.list_menu, menu);\n\n        final MenuItem sortItem = menu.findItem(R.id.menu_sort);\n        final MenuItem searchItem = menu.findItem(R.id.menu_filter);\n        final SearchView searchView = (SearchView) MenuItemCompat.getActionView(searchItem);\n        searchView.setQueryHint(getResources().getString(R.string.search));\n        searchView.setMaxWidth(Integer.MAX_VALUE);\n\n        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {\n            @Override\n            public boolean onQueryTextSubmit(String query) {\n                filterText = query;"
+        },
+        {
+          "line": 161,
+          "code_snippet": "    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_sort:\n                bottomSheetDialog.show();\n                return true;\n        }\n        return super.onOptionsItemSelected(item);\n    }\n\n    private void performSelectedSearch(int position) {\n        saveSelectedSortingOrder(position);\n        updateAdapter();\n    }\n"
+        },
+        {
+          "line": 189,
+          "code_snippet": "\n        bottomSheetDialog = new BottomSheetDialog(activity, new ThemeUtils(getContext()).getBottomDialogTheme());\n        View sheetView = getActivity().getLayoutInflater().inflate(R.layout.bottom_sheet, null);\n        final RecyclerView recyclerView = sheetView.findViewById(R.id.recyclerView);\n\n        final SortDialogAdapter adapter = new SortDialogAdapter(getActivity(), recyclerView, sortingOptions, getSelectedSortingOrder(), new RecyclerViewClickListener() {\n            @Override\n            public void onItemClicked(SortDialogAdapter.ViewHolder holder, int position) {\n                holder.updateItemColor(selectedSortingOrder);\n                performSelectedSearch(position);\n                bottomSheetDialog.dismiss();\n            }\n        });\n        RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\FormListFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FormManagerList",
+      "unit_type": "Fragment",
+      "layout": "fragment_app_list",
+      "all_layouts": [
+        "fragment_file_manager",
+        "fragment_app_list",
+        "bottom_sheet",
+        "file_manager_list",
+        "form_chooser_list_item_multiple_choice",
+        "fragment_form_list"
+      ],
+      "ui_elements": [
+        {
+          "id": "delete_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Delete",
+          "source": "code_discovery",
+          "business_logic": "删除选中的表单，如果未选中任何项则显示提示",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "createDeleteFormsDialog()"
+          }
+        },
+        {
+          "id": "toggle_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Toggle",
+          "source": "code_discovery",
+          "business_logic": "切换列表项的全选/取消全选状态",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "toggleChecked()"
+          }
+        },
+        {
+          "id": "menu_sort",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Sort",
+          "source": "code_discovery",
+          "business_logic": "显示排序选项的底部弹出对话框",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "bottomSheetDialog.show()"
+          }
+        },
+        {
+          "id": "menu_filter",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Search",
+          "source": "code_discovery",
+          "business_logic": "提供搜索过滤功能，用户输入查询文本后过滤列表",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "searchView.setOnQueryTextListener"
+          }
+        },
+        {
+          "id": "progressBar",
+          "location": "layout",
+          "type": "ProgressBar",
+          "text": "",
+          "source": "code_discovery",
+          "business_logic": "显示加载进度条",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showProgressBar()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 58,
+          "code_snippet": "    public void onViewCreated(@NonNull View rootView, Bundle savedInstanceState) {\n\n        deleteButton.setOnClickListener(this);\n        toggleButton.setOnClickListener(this);\n\n        setupAdapter();\n\n        if (backgroundTasks == null) {\n            backgroundTasks = new BackgroundTasks();\n            backgroundTasks.diskSyncTask = new DiskSyncTask();\n            backgroundTasks.diskSyncTask.setDiskSyncListener(this);\n            backgroundTasks.diskSyncTask.execute((Void[]) null);\n        }\n        super.onViewCreated(rootView, savedInstanceState);"
+        },
+        {
+          "line": 106,
+          "code_snippet": "        String[] data = new String[]{FormsColumns.DISPLAY_NAME, FormsColumns.JR_VERSION, FormsColumns.DATE,\n                                        FormsColumns.JR_FORM_ID};\n        int[] view = new int[]{R.id.form_title, R.id.form_subtitle, R.id.form_subtitle2};\n\n        listAdapter = new VersionHidingCursorAdapter(\n                FormsColumns.JR_VERSION, getActivity(),\n                R.layout.form_chooser_list_item_multiple_choice, null, data, view);\n        setListAdapter(listAdapter);\n        checkPreviouslyCheckedItems();\n    }\n\n    @Override\n    protected String getSortingOrderKey() {\n        return FORM_MANAGER_LIST_SORTING_ORDER;"
+        },
+        {
+          "line": 152,
+          "code_snippet": "        alertDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.delete_no),\n                dialogYesNoListener);\n        alertDialog.show();\n    }\n\n    /**\n     * Deletes the selected files.First from the database then from the file\n     * system\n     */\n    private void deleteSelectedForms() {\n        // only start if no other task is running\n        if (backgroundTasks.deleteFormsTask == null) {\n            backgroundTasks.deleteFormsTask = new DeleteFormsTask();\n            backgroundTasks.deleteFormsTask"
+        },
+        {
+          "line": 209,
+          "code_snippet": "    public void onClick(View v) {\n        switch (v.getId()) {\n            case R.id.delete_button:\n                if (areCheckedItems()) {\n                    createDeleteFormsDialog();\n                } else {\n                    ToastUtils.showShortToast(R.string.noselect_error);\n                }\n                break;\n\n            case R.id.toggle_button:\n                ListView lv = getListView();\n                boolean allChecked = toggleChecked(lv);\n                if (allChecked) {"
+        },
+        {
+          "line": "traced",
+          "source_func": "createDeleteFormsDialog",
+          "code_snippet": "/* 追踪到的函数定义: createDeleteFormsDialog */\nvoid createDeleteFormsDialog() {\n        alertDialog = new AlertDialog.Builder(getContext()).create();\n        alertDialog.setTitle(getString(R.string.delete_file));\n        alertDialog.setMessage(getString(R.string.delete_confirm,\n                String.valueOf(getCheckedCount())));\n        DialogInterface.OnClickListener dialogYesNoListener =\n                new DialogInterface.OnClickListener() {\n                    @Override\n                    public void onClick(DialogInterface dialog, int i) {\n                        switch (i) {\n                            case DialogInterface.BUTTON_POSITIVE: // delete\n                                deleteSelectedForms();\n                                if (getListView().getCount() == getCheckedCount()) {\n                                    toggleButton.setEnabled(false);\n                                }\n                                break;\n                        }\n                    }\n                };\n        alertDialog.setCancelable(false);\n        alertDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(R.string.delete_yes),\n                dialogYesNoListener);\n        alertDialog.setButton(DialogInterface.BUTTON_NEGATIVE, getString(R.string.delete_no),\n                dialogYesNoListener);\n        alertDialog.show();"
+        },
+        {
+          "line": 48,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,\n                             @Nullable Bundle savedInstanceState) {\n        rootView = inflater.inflate(R.layout.file_manager_list, container, false);\n        deleteButton = rootView.findViewById(R.id.delete_button);\n        deleteButton.setText(getString(R.string.delete_file));\n        toggleButton = rootView.findViewById(R.id.toggle_button);\n        llParent = rootView.findViewById(R.id.llParent);\n        progressBar = getActivity().findViewById(R.id.progressBar);\n\n        setHasOptionsMenu(true);\n        return rootView;\n    }\n\n    @Override"
+        },
+        {
+          "line": 95,
+          "code_snippet": "    @Override\n    protected void updateAdapter() {\n        getLoaderManager().restartLoader(LOADER_ID, null, this);\n    }\n\n    @NonNull\n    @Override\n    public Loader<Cursor> onCreateLoader(int id, Bundle args) {\n        showProgressBar();\n        return getCursorLoader();\n    }\n\n    @Override\n    public void onLoadFinished(@NonNull Loader<Cursor> loader, Cursor cursor) {"
+        },
+        {
+          "line": "traced",
+          "source_func": "showProgressBar",
+          "code_snippet": "/* 追踪到的函数定义: showProgressBar */\nvoid showProgressBar() {\n        progressBar.setVisibility(View.VISIBLE);\n        progressBarVisible = true;\n    }\n\n    protected void showSnackbar(@NonNull String result) {\n        SnackbarUtils.showShortSnackbar(llParent, result);\n    }\n}\n"
+        },
+        {
+          "line": 118,
+          "code_snippet": "        super.onCreateOptionsMenu(menu, inflater);\n\n        inflater.inflate(R.menu.list_menu, menu);\n\n        final MenuItem sortItem = menu.findItem(R.id.menu_sort);\n        final MenuItem searchItem = menu.findItem(R.id.menu_filter);\n        final SearchView searchView = (SearchView) MenuItemCompat.getActionView(searchItem);\n        searchView.setQueryHint(getResources().getString(R.string.search));\n        searchView.setMaxWidth(Integer.MAX_VALUE);\n\n        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {\n            @Override\n            public boolean onQueryTextSubmit(String query) {\n                filterText = query;"
+        },
+        {
+          "line": 161,
+          "code_snippet": "    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_sort:\n                bottomSheetDialog.show();\n                return true;\n        }\n        return super.onOptionsItemSelected(item);\n    }\n\n    private void performSelectedSearch(int position) {\n        saveSelectedSortingOrder(position);\n        updateAdapter();\n    }\n"
+        },
+        {
+          "line": 189,
+          "code_snippet": "\n        bottomSheetDialog = new BottomSheetDialog(activity, new ThemeUtils(getContext()).getBottomDialogTheme());\n        View sheetView = getActivity().getLayoutInflater().inflate(R.layout.bottom_sheet, null);\n        final RecyclerView recyclerView = sheetView.findViewById(R.id.recyclerView);\n\n        final SortDialogAdapter adapter = new SortDialogAdapter(getActivity(), recyclerView, sortingOptions, getSelectedSortingOrder(), new RecyclerViewClickListener() {\n            @Override\n            public void onItemClicked(SortDialogAdapter.ViewHolder holder, int position) {\n                holder.updateItemColor(selectedSortingOrder);\n                performSelectedSearch(position);\n                bottomSheetDialog.dismiss();\n            }\n        });\n        RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\FormManagerList.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "InstanceListFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_app_list",
+      "all_layouts": [
+        "fragment_instance_list",
+        "fragment_file_manager",
+        "fragment_app_list",
+        "bottom_sheet",
+        "file_manager_list"
+      ],
+      "ui_elements": [
+        {
+          "id": "delete_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Delete File",
+          "source": "code_discovery",
+          "business_logic": "删除文件按钮，点击后执行删除操作",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "deleteButton.setOnClickListener"
+          }
+        },
+        {
+          "id": "toggle_button",
+          "location": "layout",
+          "type": "Button",
+          "text": "Toggle",
+          "source": "code_discovery",
+          "business_logic": "切换视图或模式按钮",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "toggleButton.setOnClickListener"
+          }
+        },
+        {
+          "id": "llParent",
+          "location": "layout",
+          "type": "ViewGroup",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "父布局容器，用于显示Snackbar",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showSnackbar"
+          }
+        },
+        {
+          "id": "progressBar",
+          "location": "layout",
+          "type": "ProgressBar",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "进度条，加载数据时显示",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showProgressBar"
+          }
+        },
+        {
+          "id": "menu_sort",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Sort",
+          "source": "code_discovery",
+          "business_logic": "排序菜单项，点击弹出排序对话框",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "bottomSheetDialog.show()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 48,
+          "code_snippet": "    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,\n                             @Nullable Bundle savedInstanceState) {\n        rootView = inflater.inflate(R.layout.file_manager_list, container, false);\n        deleteButton = rootView.findViewById(R.id.delete_button);\n        deleteButton.setText(getString(R.string.delete_file));\n        toggleButton = rootView.findViewById(R.id.toggle_button);\n        llParent = rootView.findViewById(R.id.llParent);\n        progressBar = getActivity().findViewById(R.id.progressBar);\n\n        setHasOptionsMenu(true);\n        return rootView;\n    }\n\n    @Override"
+        },
+        {
+          "line": 95,
+          "code_snippet": "    @Override\n    protected void updateAdapter() {\n        getLoaderManager().restartLoader(LOADER_ID, null, this);\n    }\n\n    @NonNull\n    @Override\n    public Loader<Cursor> onCreateLoader(int id, Bundle args) {\n        showProgressBar();\n        return getCursorLoader();\n    }\n\n    @Override\n    public void onLoadFinished(@NonNull Loader<Cursor> loader, Cursor cursor) {"
+        },
+        {
+          "line": "traced",
+          "source_func": "showProgressBar",
+          "code_snippet": "/* 追踪到的函数定义: showProgressBar */\nvoid showProgressBar() {\n        progressBar.setVisibility(View.VISIBLE);\n        progressBarVisible = true;\n    }\n\n    protected void showSnackbar(@NonNull String result) {\n        SnackbarUtils.showShortSnackbar(llParent, result);\n    }\n}\n"
+        },
+        {
+          "line": 118,
+          "code_snippet": "        super.onCreateOptionsMenu(menu, inflater);\n\n        inflater.inflate(R.menu.list_menu, menu);\n\n        final MenuItem sortItem = menu.findItem(R.id.menu_sort);\n        final MenuItem searchItem = menu.findItem(R.id.menu_filter);\n        final SearchView searchView = (SearchView) MenuItemCompat.getActionView(searchItem);\n        searchView.setQueryHint(getResources().getString(R.string.search));\n        searchView.setMaxWidth(Integer.MAX_VALUE);\n\n        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {\n            @Override\n            public boolean onQueryTextSubmit(String query) {\n                filterText = query;"
+        },
+        {
+          "line": 161,
+          "code_snippet": "    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_sort:\n                bottomSheetDialog.show();\n                return true;\n        }\n        return super.onOptionsItemSelected(item);\n    }\n\n    private void performSelectedSearch(int position) {\n        saveSelectedSortingOrder(position);\n        updateAdapter();\n    }\n"
+        },
+        {
+          "line": 189,
+          "code_snippet": "\n        bottomSheetDialog = new BottomSheetDialog(activity, new ThemeUtils(getContext()).getBottomDialogTheme());\n        View sheetView = getActivity().getLayoutInflater().inflate(R.layout.bottom_sheet, null);\n        final RecyclerView recyclerView = sheetView.findViewById(R.id.recyclerView);\n\n        final SortDialogAdapter adapter = new SortDialogAdapter(getActivity(), recyclerView, sortingOptions, getSelectedSortingOrder(), new RecyclerViewClickListener() {\n            @Override\n            public void onItemClicked(SortDialogAdapter.ViewHolder holder, int position) {\n                holder.updateItemColor(selectedSortingOrder);\n                performSelectedSearch(position);\n                bottomSheetDialog.dismiss();\n            }\n        });\n        RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\InstanceListFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "MediaLoadingFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_media_loading",
+      "all_layouts": [
+        "fragment_media_loading"
+      ],
+      "ui_elements": [
+        {
+          "id": "action_search",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "搜索",
+          "source": "code_discovery",
+          "business_logic": "点击搜索菜单项，启动搜索功能",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "SearchActivity"
+          }
+        },
+        {
+          "id": "action_settings",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "设置",
+          "source": "code_discovery",
+          "business_logic": "点击设置菜单项，启动设置页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "SettingsActivity"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\MediaLoadingFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ShowQRCodeFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_show_q_r_code",
+      "all_layouts": [
+        "fragment_show_q_r_code",
+        "show_qrcode_fragment"
+      ],
+      "ui_elements": [
+        {
+          "id": "ivQRcode",
+          "location": "layout",
+          "type": "ImageView",
+          "text": "QR Code Image",
+          "source": "code_discovery",
+          "business_logic": "显示生成的二维码图片",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "generateCode()"
+          }
+        },
+        {
+          "id": "circularProgressBar",
+          "location": "layout",
+          "type": "ProgressBar",
+          "text": "Loading",
+          "source": "code_discovery",
+          "business_logic": "显示加载进度条",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "generateCode()"
+          }
+        },
+        {
+          "id": "tvPasswordWarning",
+          "location": "layout",
+          "type": "TextView",
+          "text": "Password Warning",
+          "source": "code_discovery",
+          "business_logic": "点击后弹出对话框选择包含的密码",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "passwordWarningClicked()"
+          }
+        },
+        {
+          "id": "btnScan",
+          "location": "layout",
+          "type": "Button",
+          "text": "Scan",
+          "source": "code_discovery",
+          "business_logic": "扫描二维码",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "ScannerWithFlashlightActivity"
+          }
+        },
+        {
+          "id": "btnSelect",
+          "location": "layout",
+          "type": "Button",
+          "text": "Select",
+          "source": "code_discovery",
+          "business_logic": "从相册选择图片",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "Intent.ACTION_PICK"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 19,
+          "code_snippet": "import android.app.AlertDialog;\nimport android.app.Fragment;\nimport android.content.Intent;\nimport android.graphics.Bitmap;\nimport android.graphics.BitmapFactory;\nimport android.net.Uri;\nimport android.os.Bundle;\nimport androidx.annotation.Nullable;\nimport androidx.core.content.FileProvider;\nimport androidx.appcompat.widget.Toolbar;\nimport android.view.LayoutInflater;\nimport android.view.Menu;\nimport android.view.MenuInflater;\nimport android.view.MenuItem;"
+        },
+        {
+          "line": 40,
+          "code_snippet": "import com.google.zxing.FormatException;\nimport com.google.zxing.NotFoundException;\nimport com.google.zxing.integration.android.IntentIntegrator;\nimport com.google.zxing.integration.android.IntentResult;\n\nimport org.odk.collect.android.BuildConfig;\nimport org.odk.collect.android.R;\nimport org.odk.collect.android.activities.MainMenuActivity;\nimport org.odk.collect.android.activities.ScannerWithFlashlightActivity;\nimport org.odk.collect.android.application.Collect;\nimport org.odk.collect.android.listeners.ActionListener;\nimport org.odk.collect.android.listeners.PermissionListener;\nimport org.odk.collect.android.preferences.AdminPreferencesActivity;\nimport org.odk.collect.android.preferences.AdminSharedPreferences;"
+        },
+        {
+          "line": 90,
+          "code_snippet": "    private final boolean[] checkedItems = new boolean[]{true, true};\n\n    @BindView(R.id.ivQRcode)\n    ImageView ivQRCode;\n    @BindView(R.id.circularProgressBar)\n    ProgressBar progressBar;\n    @BindView(R.id.tvPasswordWarning)\n    TextView tvPasswordWarning;\n\n    private Intent shareIntent;\n    private AlertDialog dialog;\n\n    @Nullable\n    @Override"
+        },
+        {
+          "line": 103,
+          "code_snippet": "    @Override\n    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {\n        View view = inflater.inflate(R.layout.show_qrcode_fragment, container, false);\n        ButterKnife.bind(this, view);\n        Toolbar toolbar = view.findViewById(R.id.toolbar);\n        toolbar.setTitle(getString(R.string.import_export_settings));\n        ((AdminPreferencesActivity) getActivity()).setSupportActionBar(toolbar);\n        setHasOptionsMenu(true);\n        setRetainInstance(true);\n        generateCode();\n        return view;\n    }\n\n    private void generateCode() {"
+        },
+        {
+          "line": 115,
+          "code_snippet": "\n    private void generateCode() {\n        shareIntent = null;\n        progressBar.setVisibility(VISIBLE);\n        ivQRCode.setVisibility(GONE);\n        addPasswordStatusString();\n\n        Disposable disposable = QRCodeUtils.getQRCodeGeneratorObservable(getSelectedPasswordKeys())\n                .subscribeOn(Schedulers.io())\n                .observeOn(AndroidSchedulers.mainThread())\n                .subscribe(bitmap -> {\n                    progressBar.setVisibility(GONE);\n                    ivQRCode.setVisibility(VISIBLE);\n                    ivQRCode.setImageBitmap(bitmap);"
+        },
+        {
+          "line": 127,
+          "code_snippet": "                    ivQRCode.setVisibility(VISIBLE);\n                    ivQRCode.setImageBitmap(bitmap);\n                }, Timber::e, this::updateShareIntent);\n        compositeDisposable.add(disposable);\n    }\n\n    @Override\n    public void onDestroy() {\n        compositeDisposable.dispose();\n        super.onDestroy();\n    }\n\n    private void addPasswordStatusString() {\n        String status;"
+        },
+        {
+          "line": 151,
+          "code_snippet": "    }\n\n    private void updateShareIntent() {\n        // Initialize the intent to share QR Code\n        shareIntent = new Intent();\n        shareIntent.setAction(Intent.ACTION_SEND);\n        shareIntent.setType(\"image/*\");\n        Uri uri =\n                FileProvider.getUriForFile(getActivity(), BuildConfig.APPLICATION_ID + \".provider\", new File(QR_CODE_FILEPATH));\n        FileUtils.grantFileReadPermissions(shareIntent, uri, getActivity());\n        shareIntent.putExtra(Intent.EXTRA_STREAM, uri);\n    }\n\n    @OnClick(R.id.btnScan)"
+        },
+        {
+          "line": "traced",
+          "source_func": "updateShareIntent",
+          "code_snippet": "/* 追踪到的函数定义: updateShareIntent */\nvoid updateShareIntent() {\n        // Initialize the intent to share QR Code\n        shareIntent = new Intent();\n        shareIntent.setAction(Intent.ACTION_SEND);\n        shareIntent.setType(\"image/*\");\n        Uri uri =\n                FileProvider.getUriForFile(getActivity(), BuildConfig.APPLICATION_ID + \".provider\", new File(QR_CODE_FILEPATH));\n        FileUtils.grantFileReadPermissions(shareIntent, uri, getActivity());\n        shareIntent.putExtra(Intent.EXTRA_STREAM, uri);\n    }\n\n    @OnClick(R.id.btnScan)\n    void scanButtonClicked() {\n        new PermissionUtils().requestCameraPermission(getActivity(), new PermissionListener() {\n            @Override\n            public void granted() {\n                IntentIntegrator.forFragment(ShowQRCodeFragment.this)\n                        .setCaptureActivity(ScannerWithFlashlightActivity.class)\n                        .setBeepEnabled(true)\n                        .setDesiredBarcodeFormats(IntentIntegrator.QR_CODE_TYPES)\n                        .setOrientationLocked(false)\n                        .setPrompt(getString(R.string.qrcode_scanner_prompt))\n                        .initiateScan();\n            }\n"
+        },
+        {
+          "line": 167,
+          "code_snippet": "            @Override\n            public void granted() {\n                IntentIntegrator.forFragment(ShowQRCodeFragment.this)\n                        .setCaptureActivity(ScannerWithFlashlightActivity.class)\n                        .setBeepEnabled(true)\n                        .setDesiredBarcodeFormats(IntentIntegrator.QR_CODE_TYPES)\n                        .setOrientationLocked(false)\n                        .setPrompt(getString(R.string.qrcode_scanner_prompt))\n                        .initiateScan();\n            }\n\n            @Override\n            public void denied() {\n            }"
+        },
+        {
+          "line": 182,
+          "code_snippet": "    }\n\n    @OnClick(R.id.btnSelect)\n    void chooseButtonClicked() {\n        Intent photoPickerIntent = new Intent(Intent.ACTION_PICK);\n        photoPickerIntent.setType(\"image/*\");\n        if (photoPickerIntent.resolveActivity(getActivity().getPackageManager()) != null) {\n            startActivityForResult(photoPickerIntent, SELECT_PHOTO);\n        } else {\n            ToastUtils.showShortToast(getString(R.string.activity_not_found, getString(R.string.choose_image)));\n            Timber.w(getString(R.string.activity_not_found, getString(R.string.choose_image)));\n        }\n    }\n"
+        },
+        {
+          "line": 194,
+          "code_snippet": "    }\n\n    @OnClick(R.id.tvPasswordWarning)\n    void passwordWarningClicked() {\n        if (dialog == null) {\n            final String[] items = new String[]{\n                    getString(R.string.admin_password),\n                    getString(R.string.server_password)};\n\n            dialog = new AlertDialog.Builder(getActivity())\n                    .setTitle(R.string.include_password_dialog)\n                    .setMultiChoiceItems(items, checkedItems, (dialog, which, isChecked) -> checkedItems[which] = isChecked)\n                    .setCancelable(false)\n                    .setPositiveButton(R.string.generate, (dialog, which) -> {"
+        },
+        {
+          "line": 212,
+          "code_snippet": "                    .create();\n        }\n        dialog.show();\n    }\n\n    @Override\n    public void onActivityResult(int requestCode, int resultCode, Intent data) {\n        super.onActivityResult(requestCode, resultCode, data);\n\n        IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);\n\n        if (result != null) {\n            if (result.getContents() == null) {\n                // request was canceled..."
+        },
+        {
+          "line": 278,
+          "code_snippet": "                final LocaleHelper localeHelper = new LocaleHelper();\n                localeHelper.updateLocale(getActivity());\n                MainMenuActivity.startActivityAndCloseAllOthers(getActivity());\n            }\n\n            @Override\n            public void onFailure(Exception exception) {\n                if (exception instanceof GeneralSharedPreferences.ValidationException) {\n                    ToastUtils.showLongToast(Collect.getInstance().getString(R.string.invalid_qrcode));\n                } else {\n                    Timber.e(exception);\n                }\n            }\n        });"
+        },
+        {
+          "line": 294,
+          "code_snippet": "    @Override\n    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {\n        inflater.inflate(R.menu.settings_menu, menu);\n        super.onCreateOptionsMenu(menu, inflater);\n    }\n\n    @Override\n    public boolean onOptionsItemSelected(MenuItem item) {\n        switch (item.getItemId()) {\n            case R.id.menu_item_share:\n                if (shareIntent != null) {\n                    startActivity(Intent.createChooser(shareIntent, getString(R.string.share_qrcode)));\n                }\n                return true;"
+        },
+        {
+          "line": 306,
+          "code_snippet": "                }\n                return true;\n            case R.id.menu_save_preferences:\n                File writeDir = new File(Collect.SETTINGS);\n                if (!writeDir.exists()) {\n                    if (!writeDir.mkdirs()) {\n                        ToastUtils.showShortToast(\"Error creating directory \"\n                                + writeDir.getAbsolutePath());\n                        return false;\n                    }\n                }\n\n                File dst = new File(writeDir.getAbsolutePath() + \"/collect.settings\");\n                boolean success = AdminPreferencesActivity.saveSharedPreferencesToFile(dst, getActivity());"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\ShowQRCodeFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "BikramSambatDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "Gregorian date",
+          "source": "code_discovery",
+          "business_logic": "显示公历日期文本",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Day",
+          "source": "code_discovery",
+          "business_logic": "选择日期的天数，值变化时更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Month",
+          "source": "code_discovery",
+          "business_logic": "选择月份，值变化时触发月份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Year",
+          "source": "code_discovery",
+          "business_logic": "选择年份，值变化时触发年份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\BikramSambatDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "CopticDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "Gregorian date",
+          "source": "code_discovery",
+          "business_logic": "显示公历日期文本",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setUpPickers()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Day",
+          "source": "code_discovery",
+          "business_logic": "选择日期的天数，值变化时更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Month",
+          "source": "code_discovery",
+          "business_logic": "选择月份，值变化时触发月份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Year",
+          "source": "code_discovery",
+          "business_logic": "选择年份，值变化时触发年份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\CopticDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "CustomDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "公历日期",
+          "source": "code_discovery",
+          "business_logic": "显示当前选择的公历日期",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "日选择器",
+          "source": "code_discovery",
+          "business_logic": "选择日，更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "月选择器",
+          "source": "code_discovery",
+          "business_logic": "选择月，触发月份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "年选择器",
+          "source": "code_discovery",
+          "business_logic": "选择年，触发年份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\CustomDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ErrorDialog",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [
+        {
+          "id": "R.id.error_dialog_ok",
+          "location": "layout",
+          "type": "Button",
+          "text": "OK",
+          "source": "code_discovery",
+          "business_logic": "关闭错误对话框",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "dismiss()"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\ErrorDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "EthiopianDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "公历日期",
+          "source": "code_discovery",
+          "business_logic": "显示公历日期文本，在onResume中初始化，并在日期选择变化时更新",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "日选择器",
+          "source": "code_discovery",
+          "business_logic": "选择日，值变化时更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "月选择器",
+          "source": "code_discovery",
+          "business_logic": "选择月，值变化时调用monthUpdated()",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "年选择器",
+          "source": "code_discovery",
+          "business_logic": "选择年，值变化时调用yearUpdated()",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\EthiopianDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FormLoadingDialogFragment",
+      "unit_type": "Dialog",
+      "layout": "fragment_form_loading_dialog",
+      "all_layouts": [
+        "fragment_form_loading_dialog"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 58,
+          "code_snippet": "     */\n    @Override\n    public void show(FragmentManager manager, String tag) {\n        try {\n            manager\n                    .beginTransaction()\n                    .add(this, tag)\n                    .commit();\n        } catch (IllegalStateException e) {\n            Timber.w(e);\n        }\n    }\n\n    @NonNull"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\FormLoadingDialogFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "GoogleSheetsUploaderProgressDialog",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 70,
+          "code_snippet": "     */\n    @Override\n    public void show(@NonNull FragmentManager manager, String tag) {\n        try {\n            manager\n                    .beginTransaction()\n                    .add(this, tag)\n                    .commit();\n        } catch (IllegalStateException e) {\n            Timber.w(e);\n        }\n    }\n\n    @NonNull"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\GoogleSheetsUploaderProgressDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "IslamicDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "Gregorian date",
+          "source": "code_discovery",
+          "business_logic": "显示公历日期文本",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Day",
+          "source": "code_discovery",
+          "business_logic": "选择日期的天数，变化时更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Month",
+          "source": "code_discovery",
+          "business_logic": "选择月份，变化时调用monthUpdated()",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Year",
+          "source": "code_discovery",
+          "business_logic": "选择年份，变化时调用yearUpdated()",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\IslamicDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "LocationProvidersDisabledDialog",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [
+        {
+          "id": "R.string.go_to_settings",
+          "location": "layout",
+          "type": "Button",
+          "text": "Go to settings",
+          "source": "code_discovery",
+          "business_logic": "Opens device location settings when clicked",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "Settings.ACTION_LOCATION_SOURCE_SETTINGS"
+          }
+        },
+        {
+          "id": "R.string.cancel",
+          "location": "layout",
+          "type": "Button",
+          "text": "Cancel",
+          "source": "code_discovery",
+          "business_logic": "Dismisses the dialog without any action",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "dismiss()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 20,
+          "code_snippet": "\nimport android.app.Dialog;\nimport android.content.Intent;\nimport android.os.Bundle;\nimport android.provider.Settings;\nimport androidx.fragment.app.DialogFragment;\nimport androidx.fragment.app.FragmentManager;\nimport androidx.appcompat.app.AlertDialog;\n\nimport org.odk.collect.android.R;\n\nimport timber.log.Timber;\n\npublic class LocationProvidersDisabledDialog extends DialogFragment {"
+        },
+        {
+          "line": 45,
+          "code_snippet": "     */\n    @Override\n    public void show(FragmentManager manager, String tag) {\n        try {\n            manager\n                    .beginTransaction()\n                    .add(this, tag)\n                    .commit();\n        } catch (IllegalStateException e) {\n            Timber.w(e);\n        }\n    }\n\n    @Override"
+        },
+        {
+          "line": 65,
+          "code_snippet": "                .setMessage(R.string.location_providers_disabled_dialog_message)\n                .setPositiveButton(R.string.go_to_settings, (dialog, id) -> {\n                    startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));\n                })\n                .setNegativeButton(R.string.cancel, (dialog, id) -> {\n                })\n                .create();\n    }\n}\n"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\LocationProvidersDisabledDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "MovingBackwardsDialog",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [
+        {
+          "id": "R.id.action_undo",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Undo",
+          "source": "code_discovery",
+          "business_logic": "撤销操作",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "undo()"
+          }
+        },
+        {
+          "id": "R.id.action_redo",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Redo",
+          "source": "code_discovery",
+          "business_logic": "重做操作",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "redo()"
+          }
+        },
+        {
+          "id": "R.id.action_settings",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Settings",
+          "source": "code_discovery",
+          "business_logic": "打开设置界面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "SettingsActivity"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\MovingBackwardsDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "MyanmarDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "公历日期",
+          "source": "code_discovery",
+          "business_logic": "显示公历日期文本",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "日选择器",
+          "source": "code_discovery",
+          "business_logic": "选择日，更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "月选择器",
+          "source": "code_discovery",
+          "business_logic": "选择月，触发月份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "年选择器",
+          "source": "code_discovery",
+          "business_logic": "选择年，触发年份更新逻辑",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\MyanmarDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "NumberPickerDialog",
+      "unit_type": "Dialog",
+      "layout": "number_picker_dialog",
+      "all_layouts": [
+        "number_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "number_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "显示并选择数值，根据传入的显示值和进度设置范围、当前值",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": null
+          }
+        },
+        {
+          "id": "number_picker_title",
+          "location": "layout",
+          "type": "TextView",
+          "text": "NumberPickerDialog标题",
+          "source": "code_discovery",
+          "business_logic": "设置对话框标题",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": null
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 69,
+          "code_snippet": "    public Dialog onCreateDialog(Bundle savedInstanceState) {\n        LayoutInflater inflater = (LayoutInflater) getActivity().getSystemService(Context.LAYOUT_INFLATER_SERVICE);\n        View view = inflater.inflate(R.layout.number_picker_dialog, null);\n\n        final NumberPicker numberPicker = view.findViewById(R.id.number_picker);\n        numberPicker.setMaxValue(((String[]) getArguments().getSerializable(DISPLAYED_VALUES)).length - 1);\n        numberPicker.setMinValue(0);\n        numberPicker.setWrapSelectorWheel(false);\n        numberPicker.setDisplayedValues((String[]) getArguments().getSerializable(DISPLAYED_VALUES));\n        numberPicker.setValue(((String[]) getArguments().getSerializable(DISPLAYED_VALUES)).length - 1 - getArguments().getInt(PROGRESS));\n\n        return new AlertDialog.Builder(getActivity())\n                .setTitle(R.string.number_picker_title)\n                .setView(view)"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\NumberPickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "PersianDatePickerDialog",
+      "unit_type": "Dialog",
+      "layout": "custom_date_picker_dialog",
+      "all_layouts": [
+        "custom_date_picker_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "date_gregorian",
+          "location": "layout",
+          "type": "TextView",
+          "text": "Gregorian date",
+          "source": "code_discovery",
+          "business_logic": "显示公历日期文本",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "day_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Day",
+          "source": "code_discovery",
+          "business_logic": "选择日期的天数，值改变时更新公历日期标签",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "updateGregorianDateLabel()"
+          }
+        },
+        {
+          "id": "month_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Month",
+          "source": "code_discovery",
+          "business_logic": "选择月份，值改变时调用monthUpdated()",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "monthUpdated()"
+          }
+        },
+        {
+          "id": "year_picker",
+          "location": "layout",
+          "type": "NumberPicker",
+          "text": "Year",
+          "source": "code_discovery",
+          "business_logic": "选择年份，值改变时调用yearUpdated()",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "yearUpdated()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 116,
+          "code_snippet": "    public void onResume() {\n        super.onResume();\n        gregorianDateText = getDialog().findViewById(R.id.date_gregorian);\n        setUpPickers();\n    }\n\n    @Override\n    public void onSaveInstanceState(Bundle outState) {\n        date = getDateAsGregorian(getOriginalDate());\n        outState.putSerializable(FORM_INDEX, formIndex);\n        outState.putSerializable(DATE, date);\n        outState.putSerializable(DATE_PICKER_DETAILS, datePickerDetails);\n\n        super.onSaveInstanceState(outState);"
+        },
+        {
+          "line": 131,
+          "code_snippet": "\n    private void setUpPickers() {\n        dayPicker = getDialog().findViewById(R.id.day_picker);\n        dayPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                updateGregorianDateLabel();\n            }\n        });\n        monthPicker = getDialog().findViewById(R.id.month_picker);\n        monthPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                monthUpdated();"
+        },
+        {
+          "line": 145,
+          "code_snippet": "            }\n        });\n        yearPicker = getDialog().findViewById(R.id.year_picker);\n        yearPicker.setOnValueChangedListener(new NumberPicker.OnValueChangeListener() {\n            @Override\n            public void onValueChange(NumberPicker picker, int oldVal, int newVal) {\n                yearUpdated();\n            }\n        });\n\n        hidePickersIfNeeded();\n    }\n\n    private void hidePickersIfNeeded() {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\PersianDatePickerDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ProgressDialogFragment",
+      "unit_type": "Dialog",
+      "layout": "fragment_progress_dialog",
+      "all_layouts": [
+        "fragment_progress_dialog"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 34,
+          "code_snippet": "     */\n    @Override\n    public void show(FragmentManager manager, String tag) {\n        try {\n            manager\n                    .beginTransaction()\n                    .add(this, tag)\n                    .commit();\n        } catch (IllegalStateException e) {\n            Timber.w(e);\n        }\n    }\n\n    @Override"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\ProgressDialogFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "RankingWidgetDialog",
+      "unit_type": "Dialog",
+      "layout": "ranking_item",
+      "all_layouts": [
+        "ranking_item"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 130,
+          "code_snippet": "\n        for (String value : values) {\n            FrameLayout positionLayout = (FrameLayout) LayoutInflater.from(getContext()).inflate(R.layout.ranking_item, positionsLayout, false);\n            TextView textView = positionLayout.findViewById(R.id.rank_item_text);\n            textView.setText(String.valueOf(values.indexOf(value) + 1));\n            textView.setTextSize(Collect.getQuestionFontsize());\n\n            positionsLayout.addView(positionLayout);\n        }\n        return positionsLayout;\n    }\n\n    private RecyclerView setUpRecyclerView(List<String> values, FormIndex formIndex) {\n        rankingListAdapter = new RankingListAdapter(values, formIndex);"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\RankingWidgetDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ResetSettingsResultDialog",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [
+        {
+          "id": "reset_settings",
+          "location": "layout",
+          "type": "Button",
+          "text": "Reset Settings",
+          "source": "code_discovery",
+          "business_logic": "Resets all settings to default values",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "resetSettings()"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\ResetSettingsResultDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "might",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 62,
+          "code_snippet": "     */\n    @Override\n    public void show(FragmentManager manager, String tag) {\n        try {\n            manager\n                    .beginTransaction()\n                    .add(this, tag)\n                    .commit();\n        } catch (IllegalStateException e) {\n            Timber.w(e);\n        }\n    }\n\n    @Override"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\fragments\\dialogs\\SimpleDialog.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "GoogleMapFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_google_map",
+      "all_layouts": [
+        "fragment_google_map"
+      ],
+      "ui_elements": [
+        {
+          "id": "enable_gps",
+          "location": "layout",
+          "type": "Button",
+          "text": "Enable GPS",
+          "source": "code_discovery",
+          "business_logic": "Opens system location settings to enable GPS",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "Settings.ACTION_LOCATION_SOURCE_SETTINGS"
+          }
+        },
+        {
+          "id": "cancel",
+          "location": "layout",
+          "type": "Button",
+          "text": "Cancel",
+          "source": "code_discovery",
+          "business_logic": "Dismisses the GPS error dialog",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "dialog.cancel()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 19,
+          "code_snippet": "import android.annotation.SuppressLint;\nimport android.app.AlertDialog;\nimport android.content.Intent;\nimport android.location.Location;\nimport android.os.Handler;\nimport android.provider.Settings;\n\nimport com.google.android.gms.location.LocationListener;\nimport com.google.android.gms.maps.CameraUpdate;\nimport com.google.android.gms.maps.CameraUpdateFactory;\nimport com.google.android.gms.maps.GoogleMap;\nimport com.google.android.gms.maps.SupportMapFragment;\nimport com.google.android.gms.maps.model.BitmapDescriptor;\nimport com.google.android.gms.maps.model.BitmapDescriptorFactory;"
+        },
+        {
+          "line": 306,
+          "code_snippet": "            }\n            if (enable) {\n                locationClient.start();\n            } else {\n                locationClient.stop();\n            }\n        }\n    }\n\n    @Override public void runOnGpsLocationReady(@NonNull ReadyListener listener) {\n        if (lastLocationFix != null) {\n            listener.onReady(this);\n        } else {\n            gpsLocationReadyListeners.add(listener);"
+        },
+        {
+          "line": 391,
+          "code_snippet": "\n    @Override public void onMarkerDragStart(Marker marker) {\n        // When dragging starts, GoogleMap makes the marker jump up to move it\n        // out from under the user's finger; whenever a marker moves, we have\n        // to update its corresponding feature.\n        updateFeature(findFeature(marker));\n    }\n\n    @Override public void onMarkerDrag(Marker marker) {\n        // When a marker is manually dragged, the position is no longer\n        // obtained from a GPS reading, so the altitude and standard deviation\n        // fields are no longer meaningful; reset them to zero.\n        marker.setSnippet(\"0;0\");\n        updateFeature(findFeature(marker));"
+        },
+        {
+          "line": 434,
+          "code_snippet": "            .setCancelable(false)\n            .setPositiveButton(getString(R.string.enable_gps),\n                (dialog, id) -> startActivityForResult(\n                    new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), 0))\n            .setNegativeButton(getString(R.string.cancel),\n                (dialog, id) -> dialog.cancel())\n            .create();\n        gpsErrorDialog.show();\n    }\n\n    /** Finds the feature to which the given marker belongs. */\n    protected int findFeature(Marker marker) {\n        for (int featureId : features.keySet()) {\n            if (features.get(featureId).ownsMarker(marker)) {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\map\\GoogleMapFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "MapboxMapFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_mapbox_map",
+      "all_layouts": [
+        "fragment_mapbox_map"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 139,
+          "code_snippet": "        try {\n            tileServer = new TileHttpServer();\n            tileServer.start();\n        } catch (IOException e) {\n            Timber.e(e, \"Could not start the TileHttpServer\");\n        }\n\n        activity.getSupportFragmentManager()\n            .beginTransaction().replace(containerId, this).commitNow();\n        getMapAsync(map -> {\n            this.map = map;  // signature of getMapAsync() ensures map is never null\n\n            map.setStyle(getDesiredStyleBuilder(), style -> {\n                for (File file : new File(Collect.OFFLINE_LAYERS).listFiles()) {"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\map\\MapboxMapFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "OsmMapFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_osm_map",
+      "all_layouts": [
+        "osm_map_layout",
+        "fragment_osm_map"
+      ],
+      "ui_elements": [
+        {
+          "id": "osm_map_view",
+          "location": "layout",
+          "type": "MapView",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "显示OpenStreetMap地图，支持多点触控、内置缩放控件，设置最小/最大缩放级别，初始中心和缩放级别，并添加地图事件覆盖层和我的位置覆盖层。",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": null
+          }
+        },
+        {
+          "id": "enable_gps",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Enable GPS",
+          "source": "code_discovery",
+          "business_logic": "当用户点击启用GPS时，打开系统位置设置页面。",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "Settings.ACTION_LOCATION_SOURCE_SETTINGS"
+          }
+        },
+        {
+          "id": "cancel",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Cancel",
+          "source": "code_discovery",
+          "business_logic": "取消GPS启用提示对话框。",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "dialog.cancel()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 19,
+          "code_snippet": "import android.app.AlertDialog;\nimport android.content.Context;\nimport android.content.Intent;\nimport android.graphics.Bitmap;\nimport android.graphics.Paint;\nimport android.location.Location;\nimport android.location.LocationManager;\nimport android.os.Bundle;\nimport android.os.Handler;\nimport android.provider.Settings;\nimport android.view.LayoutInflater;\nimport android.view.View;\nimport android.view.ViewGroup;\n"
+        },
+        {
+          "line": 105,
+          "code_snippet": "    @Override public View onCreateView(@NonNull LayoutInflater inflater,\n        @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {\n        View view = inflater.inflate(R.layout.osm_map_layout, container, false);\n        map = view.findViewById(R.id.osm_map_view);\n        map.setMultiTouchControls(true);\n        map.setBuiltInZoomControls(true);\n        map.setMinZoomLevel(2);\n        map.setMaxZoomLevel(22);\n        map.getController().setCenter(INITIAL_CENTER);\n        map.getController().setZoom(INITIAL_ZOOM);\n        map.setTilesScaledToDpi(true);\n        map.getOverlays().add(new MapEventsOverlay(this));\n        addMapLayoutChangeListener(map);\n        myLocationOverlay = new MyLocationNewOverlay(map);"
+        },
+        {
+          "line": 292,
+          "code_snippet": "                    myLocationOverlay.setEnabled(true);\n                    myLocationOverlay.enableMyLocation();\n                    locationClient.start();\n                } else {\n                    showGpsDisabledAlert();\n                }\n            } else {\n                locationClient.stop();\n                myLocationOverlay.setEnabled(false);\n                myLocationOverlay.disableFollowLocation();\n                myLocationOverlay.disableMyLocation();\n            }\n        }\n    }"
+        },
+        {
+          "line": "traced",
+          "source_func": "showGpsDisabledAlert",
+          "code_snippet": "/* 追踪到的函数定义: showGpsDisabledAlert */\nvoid showGpsDisabledAlert() {\n        gpsErrorDialog = new AlertDialog.Builder(getContext())\n            .setMessage(getString(R.string.gps_enable_message))\n            .setCancelable(false)\n            .setPositiveButton(getString(R.string.enable_gps),\n                (dialog, id) -> startActivityForResult(\n                    new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), 0))\n            .setNegativeButton(getString(R.string.cancel),\n                (dialog, id) -> dialog.cancel())\n            .create();\n        gpsErrorDialog.show();\n    }\n\n    @Override public void onClientStart() {\n        locationClient.requestLocationUpdates(this);\n    }\n\n    @Override public void onClientStartFailure() {\n        showGpsDisabledAlert();\n    }\n\n    @Override public void onClientStop() { }\n\n    @VisibleForTesting public AlertDialog getGpsErrorDialog() {\n        return gpsErrorDialog;"
+        },
+        {
+          "line": 328,
+          "code_snippet": "            .setCancelable(false)\n            .setPositiveButton(getString(R.string.enable_gps),\n                (dialog, id) -> startActivityForResult(\n                    new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS), 0))\n            .setNegativeButton(getString(R.string.cancel),\n                (dialog, id) -> dialog.cancel())\n            .create();\n        gpsErrorDialog.show();\n    }\n\n    @Override public void onClientStart() {\n        locationClient.requestLocationUpdates(this);\n    }\n"
+        },
+        {
+          "line": 355,
+          "code_snippet": "     * We have to do this because the MapView is buggy and fails to preserve its\n     * view on a layout change, causing the map viewport to jump around when the\n     * screen is resized or rotated in a way that doesn't restart the activity.\n     */\n    protected void addMapLayoutChangeListener(MapView map) {\n        lastMapCenter = map.getMapCenter();\n        map.setMapListener(new MapListener() {\n            @Override public boolean onScroll(ScrollEvent event) {\n                lastMapCenter = map.getMapCenter();\n                return false;\n            }\n\n            @Override public boolean onZoom(ZoomEvent event) {\n                lastMapCenter = map.getMapCenter();"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\map\\OsmMapFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "can",
+      "unit_type": "Fragment",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [
+        {
+          "id": "R.id.action_settings",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Settings",
+          "source": "code_discovery",
+          "business_logic": "打开设置界面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "SettingsActivity"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\mapboxsdk\\MapFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "AdminPreferencesFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_admin_preferences",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "fragment_admin_preferences",
+        "toolbar_action_bar_shadow",
+        "password_dialog_layout"
+      ],
+      "ui_elements": [
+        {
+          "id": "pwd_field",
+          "location": "layout",
+          "type": "EditText",
+          "text": "Password field",
+          "source": "code_discovery",
+          "business_logic": "Password input field for admin authentication",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          }
+        },
+        {
+          "id": "checkBox2",
+          "location": "layout",
+          "type": "CheckBox",
+          "text": "Show password",
+          "source": "code_discovery",
+          "business_logic": "Toggle password visibility",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCheckedChanged()"
+          }
+        },
+        {
+          "id": "KEY_IMPORT_SETTINGS",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Import settings",
+          "source": "code_discovery",
+          "business_logic": "Navigate to ShowQRCodeFragment to import settings",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "ShowQRCodeFragment"
+          }
+        },
+        {
+          "id": "main_menu",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Main menu",
+          "source": "code_discovery",
+          "business_logic": "Navigate to MainMenuAccessPreferences",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "MainMenuAccessPreferences"
+          }
+        },
+        {
+          "id": "user_settings",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "User settings",
+          "source": "code_discovery",
+          "business_logic": "Navigate to user settings fragment",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": ""
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 86,
+          "code_snippet": "\n                LayoutInflater factory = LayoutInflater.from(getActivity());\n                final View dialogView = factory.inflate(R.layout.password_dialog_layout, null);\n                final EditText passwordEditText = dialogView.findViewById(R.id.pwd_field);\n                final CheckBox passwordCheckBox = dialogView.findViewById(R.id.checkBox2);\n                passwordCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {\n                    @Override\n                    public void onCheckedChanged(CompoundButton compoundButton, boolean b) {\n                        if (!passwordCheckBox.isChecked()) {\n                            passwordEditText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);\n                        } else {\n                            passwordEditText.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD);\n                        }\n                    }"
+        },
+        {
+          "line": 132,
+          "code_snippet": "                AlertDialog dialog = builder.create();\n                dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);\n                dialog.show();\n\n                break;\n\n            case KEY_IMPORT_SETTINGS:\n                fragment = new ShowQRCodeFragment();\n                break;\n\n            case \"main_menu\":\n                fragment = new MainMenuAccessPreferences();\n                break;\n            case \"user_settings\":"
+        },
+        {
+          "line": 153,
+          "code_snippet": "        if (fragment != null) {\n            getActivity().getFragmentManager().beginTransaction()\n                    .replace(android.R.id.content, fragment)\n                    .addToBackStack(null)\n                    .commit();\n        }\n\n        return true;\n    }\n\n    public static class MainMenuAccessPreferences extends BasePreferenceFragment {\n\n        @Override\n        public void onCreate(Bundle savedInstanceState) {"
+        },
+        {
+          "line": 224,
+          "code_snippet": "                public boolean onPreferenceChange(Preference preference, Object newValue) {\n                    if (((CheckBoxPreference) preference).isChecked()) {\n                        new MovingBackwardsDialog().show(((AdminPreferencesActivity) getActivity()).getSupportFragmentManager(), MOVING_BACKWARDS_DIALOG_TAG);\n                    } else {\n                        SimpleDialog.newInstance(getActivity().getString(R.string.moving_backwards_enabled_title), 0, getActivity().getString(R.string.moving_backwards_enabled_message), getActivity().getString(R.string.ok), false).show(((AdminPreferencesActivity) getActivity()).getSupportFragmentManager(), SimpleDialog.COLLECT_DIALOG_TAG);\n                        onMovingBackwardsEnabled();\n                    }\n                    return true;\n                }\n            });\n            findPreference(KEY_JUMP_TO).setEnabled((Boolean) AdminSharedPreferences.getInstance().get(ALLOW_OTHER_WAYS_OF_EDITING_FORM));\n            findPreference(KEY_SAVE_MID).setEnabled((Boolean) AdminSharedPreferences.getInstance().get(ALLOW_OTHER_WAYS_OF_EDITING_FORM));\n        }\n"
+        },
+        {
+          "line": 272,
+          "code_snippet": "\n    public void preventOtherWaysOfEditingForm() {\n        FormEntryAccessPreferences fragment = (FormEntryAccessPreferences) getFragmentManager().findFragmentById(android.R.id.content);\n        fragment.preventOtherWaysOfEditingForm();\n    }\n}\n"
+        },
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\AdminPreferencesFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "BasePreferenceFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\BasePreferenceFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FormManagementPreferences",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\FormManagementPreferences.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FormMetadataFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "fragment_form_metadata",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "android.R.id.list",
+          "location": "layout",
+          "type": "ListView",
+          "text": "列表",
+          "source": "code_discovery",
+          "business_logic": "获取PreferenceScreen的列表视图，用于后续添加Toolbar和阴影",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "initToolbar()"
+          }
+        },
+        {
+          "id": "R.layout.toolbar_without_progressbar",
+          "location": "layout",
+          "type": "Toolbar",
+          "text": "工具栏",
+          "source": "code_discovery",
+          "business_logic": "加载自定义Toolbar布局并添加到根布局中",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "inflateToolbar()"
+          }
+        },
+        {
+          "id": "R.layout.toolbar_action_bar_shadow",
+          "location": "layout",
+          "type": "View",
+          "text": "阴影",
+          "source": "code_discovery",
+          "business_logic": "加载阴影布局并添加到根布局中",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "inflateToolbar()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\FormMetadataFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "GeneralPreferencesFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_general_preferences",
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "protocol",
+          "location": "layout",
+          "type": "Preference",
+          "text": "Protocol",
+          "source": "code_discovery",
+          "business_logic": "协议设置偏好项，根据服务器密钥是否启用决定是否显示",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setPreferencesVisibility()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 90,
+          "code_snippet": "            getActivity().getFragmentManager()\n                    .beginTransaction()\n                    .replace(android.R.id.content, basePreferenceFragment)\n                    .addToBackStack(null)\n                    .commit();\n        }\n        return true;\n    }\n\n    private void setPreferencesVisibility() {\n        PreferenceScreen preferenceScreen = getPreferenceScreen();\n        if (!hasAtleastOneSettingEnabled(AdminKeys.serverKeys)) {\n            preferenceScreen.removePreference(findPreference(\"protocol\"));\n        }"
+        },
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\GeneralPreferencesFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "IdentityPreferences",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "form_metadata",
+          "location": "layout",
+          "type": "Preference",
+          "text": "Form Metadata",
+          "source": "code_discovery",
+          "business_logic": "点击后跳转到FormMetadataFragment",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "FormMetadataFragment"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 49,
+          "code_snippet": "        findPreference(\"form_metadata\").setOnPreferenceClickListener(preference -> {\n            getActivity().getFragmentManager().beginTransaction()\n                    .replace(android.R.id.content, new FormMetadataFragment())\n                    .addToBackStack(null)\n                    .commit();\n            return true;\n        });\n\n        initAnalyticsPref();\n    }\n\n    @Override\n    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {\n        super.onViewCreated(view, savedInstanceState);"
+        },
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\IdentityPreferences.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "MapsPreferences",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "android.R.id.list",
+          "location": "layout",
+          "type": "ListView",
+          "text": "列表",
+          "source": "code_discovery",
+          "business_logic": "获取PreferenceScreen的列表视图，用于定位根布局",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "initToolbar()"
+          }
+        },
+        {
+          "id": "R.layout.toolbar_without_progressbar",
+          "location": "layout",
+          "type": "Toolbar",
+          "text": "工具栏",
+          "source": "code_discovery",
+          "business_logic": "加载自定义工具栏布局并添加到根布局",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "inflateToolbar()"
+          }
+        },
+        {
+          "id": "R.layout.toolbar_action_bar_shadow",
+          "location": "layout",
+          "type": "View",
+          "text": "阴影",
+          "source": "code_discovery",
+          "business_logic": "加载阴影布局并添加到根布局",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "initToolbar()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\MapsPreferences.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ResetDialogPreference",
+      "unit_type": "Dialog",
+      "layout": "reset_dialog_layout",
+      "all_layouts": [
+        "reset_dialog_layout"
+      ],
+      "ui_elements": [
+        {
+          "id": "preferences",
+          "location": "layout",
+          "type": "CheckBox",
+          "text": "Preferences",
+          "source": "code_discovery",
+          "business_logic": "重置偏好设置",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCheckedChanged()"
+          }
+        },
+        {
+          "id": "instances",
+          "location": "layout",
+          "type": "CheckBox",
+          "text": "Instances",
+          "source": "code_discovery",
+          "business_logic": "重置实例",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCheckedChanged()"
+          }
+        },
+        {
+          "id": "forms",
+          "location": "layout",
+          "type": "CheckBox",
+          "text": "Forms",
+          "source": "code_discovery",
+          "business_logic": "重置表单",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCheckedChanged()"
+          }
+        },
+        {
+          "id": "layers",
+          "location": "layout",
+          "type": "CheckBox",
+          "text": "Layers",
+          "source": "code_discovery",
+          "business_logic": "重置图层",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCheckedChanged()"
+          }
+        },
+        {
+          "id": "cache",
+          "location": "layout",
+          "type": "CheckBox",
+          "text": "Cache",
+          "source": "code_discovery",
+          "business_logic": "重置缓存",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCheckedChanged()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 59,
+          "code_snippet": "    @Override\n    public void onBindDialogView(View view) {\n        preferences = view.findViewById(R.id.preferences);\n        instances = view.findViewById(R.id.instances);\n        forms = view.findViewById(R.id.forms);\n        layers = view.findViewById(R.id.layers);\n        cache = view.findViewById(R.id.cache);\n        osmDroid = view.findViewById(R.id.osmdroid);\n        preferences.setOnCheckedChangeListener(this);\n        instances.setOnCheckedChangeListener(this);\n        forms.setOnCheckedChangeListener(this);\n        layers.setOnCheckedChangeListener(this);\n        cache.setOnCheckedChangeListener(this);\n        osmDroid.setOnCheckedChangeListener(this);"
+        },
+        {
+          "line": 119,
+          "code_snippet": "                }\n            };\n            new Thread(runnable).start();\n        }\n    }\n\n    private void showProgressDialog() {\n        progressDialog = ProgressDialog.show(getContext(),\n                getContext().getString(R.string.please_wait),\n                getContext().getString(R.string.reset_in_progress),\n                true);\n    }\n\n    private void hideProgressDialog() {"
+        },
+        {
+          "line": "traced",
+          "source_func": "hideProgressDialog",
+          "code_snippet": "/* 追踪到的函数定义: hideProgressDialog */\nvoid hideProgressDialog() {\n        progressDialog.dismiss();\n    }\n\n    private void handleResult(final List<Integer> resetActions, List<Integer> failedResetActions) {\n        final StringBuilder resultMessage = new StringBuilder();\n        for (int action : resetActions) {\n            switch (action) {\n                case RESET_PREFERENCES:\n                    if (failedResetActions.contains(action)) {\n                        resultMessage.append(String.format(getContext().getString(R.string.reset_settings_result),\n                                getContext().getString(R.string.error_occured)));\n                    } else {\n                        resultMessage.append(String.format(getContext().getString(R.string.reset_settings_result),\n                                getContext().getString(R.string.success)));\n                    }\n                    break;\n                case ResetUtility.ResetAction.RESET_INSTANCES:\n                    if (failedResetActions.contains(action)) {\n                        resultMessage.append(String.format(getContext().getString(R.string.reset_saved_forms_result),\n                                getContext().getString(R.string.error_occured)));\n                    } else {\n                        resultMessage.append(String.format(getContext().getString(R.string.reset_saved_forms_result),\n                                getContext().getString(R.string.success)));\n                    }"
+        },
+        {
+          "line": "traced",
+          "source_func": "showProgressDialog",
+          "code_snippet": "/* 追踪到的函数定义: showProgressDialog */\nvoid showProgressDialog() {\n        progressDialog = ProgressDialog.show(getContext(),\n                getContext().getString(R.string.please_wait),\n                getContext().getString(R.string.reset_in_progress),\n                true);\n    }\n\n    private void hideProgressDialog() {\n        progressDialog.dismiss();\n    }\n\n    private void handleResult(final List<Integer> resetActions, List<Integer> failedResetActions) {\n        final StringBuilder resultMessage = new StringBuilder();\n        for (int action : resetActions) {\n            switch (action) {\n                case RESET_PREFERENCES:\n                    if (failedResetActions.contains(action)) {\n                        resultMessage.append(String.format(getContext().getString(R.string.reset_settings_result),\n                                getContext().getString(R.string.error_occured)));\n                    } else {\n                        resultMessage.append(String.format(getContext().getString(R.string.reset_settings_result),\n                                getContext().getString(R.string.success)));\n                    }\n                    break;\n                case ResetUtility.ResetAction.RESET_INSTANCES:"
+        },
+        {
+          "line": 204,
+          "code_snippet": "                ResetSettingsResultDialog resetSettingsResultDialog = ResetSettingsResultDialog.newInstance(String.valueOf(resultMessage));\n                try {\n                    resetSettingsResultDialog.show(((AdminPreferencesActivity) getContext()).getSupportFragmentManager(), RESET_SETTINGS_RESULT_DIALOG_TAG);\n                } catch (ClassCastException e) {\n                    Timber.i(e);\n                }\n            });\n        }\n    }\n\n    @Override\n    public void onCheckedChanged(CompoundButton compoundButton, boolean b) {\n        adjustResetButtonAccessibility();\n    }"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\ResetDialogPreference.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ServerPreferences",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "fragment_server_preferences",
+        "simple_list_item_1",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "selectedGoogleAccountPreference",
+          "location": "layout",
+          "type": "Preference",
+          "text": "Selected Google Account",
+          "source": "code_discovery",
+          "business_logic": "显示已选择的Google账号，点击后触发账号选择流程",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "accountsManager.getAccountChooserIntent()"
+          }
+        },
+        {
+          "id": "KEY_SERVER_URL",
+          "location": "layout",
+          "type": "EditTextPreference",
+          "text": "Server URL",
+          "source": "code_discovery",
+          "business_logic": "服务器URL设置，值变更时触发处理",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "createChangeListener()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 22,
+          "code_snippet": "import android.app.Activity;\nimport android.app.AlertDialog;\nimport android.content.Intent;\nimport android.content.SharedPreferences;\nimport android.preference.EditTextPreference;\nimport android.preference.Preference;\nimport android.preference.PreferenceManager;\nimport androidx.appcompat.content.res.AppCompatResources;\nimport android.telephony.PhoneNumberUtils;\nimport android.text.InputFilter;\nimport android.text.TextUtils;\nimport android.view.MotionEvent;\nimport android.view.View;\nimport android.widget.ArrayAdapter;"
+        },
+        {
+          "line": 275,
+          "code_snippet": "            @Override\n            public void granted() {\n                Intent intent = accountsManager.getAccountChooserIntent();\n                startActivityForResult(intent, REQUEST_ACCOUNT_PICKER);\n            }\n\n            @Override\n            public void denied() {\n                allowClickSelectedGoogleAccountPreference = true;\n            }\n        });\n    }\n\n    private void addUrlToPreferencesList(String url, SharedPreferences prefs) {"
+        },
+        {
+          "line": 318,
+          "code_snippet": "                    .getCompoundDrawables()[DRAWABLE_RIGHT].getBounds().width())) {\n                SoftKeyboardUtils.hideSoftKeyboard(v);\n                listPopupWindow.show();\n                return true;\n            }\n        }\n        return false;\n    }\n\n    private Preference.OnPreferenceChangeListener createChangeListener() {\n        return (preference, newValue) -> {\n            switch (preference.getKey()) {\n                case GeneralKeys.KEY_SERVER_URL:\n"
+        },
+        {
+          "line": 465,
+          "code_snippet": "\n    @Override\n    public void onActivityResult(int requestCode, int resultCode, Intent data) {\n        super.onActivityResult(requestCode, resultCode, data);\n        switch (requestCode) {\n            case REQUEST_ACCOUNT_PICKER:\n                if (resultCode == RESULT_OK && data != null && data.getExtras() != null) {\n                    String accountName = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME);\n                    accountsManager.selectAccount(accountName);\n                    selectedGoogleAccountPreference.setSummary(accountName);\n                }\n                allowClickSelectedGoogleAccountPreference = true;\n                break;\n        }"
+        },
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\ServerPreferences.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ServerPreferencesFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "fragment_server_preferences",
+        "simple_list_item_1",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "android.R.id.list",
+          "location": "layout",
+          "type": "ListView",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "用于获取PreferenceScreen的根布局，以便添加自定义Toolbar",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "initToolbar()"
+          }
+        },
+        {
+          "id": "R.layout.toolbar_without_progressbar",
+          "location": "layout",
+          "type": "Toolbar",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "加载自定义Toolbar布局并添加到PreferenceScreen的根布局中",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "inflateToolbar()"
+          }
+        },
+        {
+          "id": "R.layout.toolbar_action_bar_shadow",
+          "location": "layout",
+          "type": "View",
+          "text": null,
+          "source": "code_discovery",
+          "business_logic": "加载阴影布局并添加到Toolbar下方",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "inflateToolbar()"
+          }
+        },
+        {
+          "id": "GeneralKeys.KEY_SERVER_URL",
+          "location": "layout",
+          "type": "EditTextPreference",
+          "text": "Server URL",
+          "source": "code_discovery",
+          "business_logic": "监听服务器URL偏好设置的变化",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "createChangeListener()"
+          }
+        },
+        {
+          "id": "REQUEST_ACCOUNT_PICKER",
+          "location": "layout",
+          "type": "Button",
+          "text": "Select Google Account",
+          "source": "code_discovery",
+          "business_logic": "启动账户选择器Intent，并在返回后更新选中的Google账户摘要",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "AccountManager.getAccountChooserIntent()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 22,
+          "code_snippet": "import android.app.Activity;\nimport android.app.AlertDialog;\nimport android.content.Intent;\nimport android.content.SharedPreferences;\nimport android.preference.EditTextPreference;\nimport android.preference.Preference;\nimport android.preference.PreferenceManager;\nimport androidx.appcompat.content.res.AppCompatResources;\nimport android.telephony.PhoneNumberUtils;\nimport android.text.InputFilter;\nimport android.text.TextUtils;\nimport android.view.MotionEvent;\nimport android.view.View;\nimport android.widget.ArrayAdapter;"
+        },
+        {
+          "line": 275,
+          "code_snippet": "            @Override\n            public void granted() {\n                Intent intent = accountsManager.getAccountChooserIntent();\n                startActivityForResult(intent, REQUEST_ACCOUNT_PICKER);\n            }\n\n            @Override\n            public void denied() {\n                allowClickSelectedGoogleAccountPreference = true;\n            }\n        });\n    }\n\n    private void addUrlToPreferencesList(String url, SharedPreferences prefs) {"
+        },
+        {
+          "line": 318,
+          "code_snippet": "                    .getCompoundDrawables()[DRAWABLE_RIGHT].getBounds().width())) {\n                SoftKeyboardUtils.hideSoftKeyboard(v);\n                listPopupWindow.show();\n                return true;\n            }\n        }\n        return false;\n    }\n\n    private Preference.OnPreferenceChangeListener createChangeListener() {\n        return (preference, newValue) -> {\n            switch (preference.getKey()) {\n                case GeneralKeys.KEY_SERVER_URL:\n"
+        },
+        {
+          "line": 465,
+          "code_snippet": "\n    @Override\n    public void onActivityResult(int requestCode, int resultCode, Intent data) {\n        super.onActivityResult(requestCode, resultCode, data);\n        switch (requestCode) {\n            case REQUEST_ACCOUNT_PICKER:\n                if (resultCode == RESULT_OK && data != null && data.getExtras() != null) {\n                    String accountName = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME);\n                    accountsManager.selectAccount(accountName);\n                    selectedGoogleAccountPreference.setSummary(accountName);\n                }\n                allowClickSelectedGoogleAccountPreference = true;\n                break;\n        }"
+        },
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\ServerPreferencesFragment.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "UserInterfacePreferences",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_preference",
+      "all_layouts": [
+        "fragment_base_preference",
+        "toolbar_without_progressbar",
+        "toolbar_action_bar_shadow"
+      ],
+      "ui_elements": [
+        {
+          "id": "KEY_NAVIGATION",
+          "location": "layout",
+          "type": "ListPreference",
+          "text": "Navigation",
+          "source": "code_discovery",
+          "business_logic": "设置导航偏好，更新摘要并重启主菜单",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "MainMenuActivity.startActivityAndCloseAllOthers()"
+          }
+        },
+        {
+          "id": "KEY_SPLASH_PATH",
+          "location": "layout",
+          "type": "Preference",
+          "text": "Splash Path",
+          "source": "code_discovery",
+          "business_logic": "设置启动画面路径，点击触发图片选择器",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "SplashClickListener"
+          }
+        },
+        {
+          "id": "IMAGE_CHOOSER",
+          "location": "layout",
+          "type": "Button",
+          "text": "Choose Image",
+          "source": "code_discovery",
+          "business_logic": "处理图片选择结果，获取所选图片的URI",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "MediaStore.ACTION_IMAGE_CAPTURE"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 17,
+          "code_snippet": "package org.odk.collect.android.preferences;\n\nimport android.content.Intent;\nimport android.content.SharedPreferences;\nimport android.net.Uri;\nimport android.os.Bundle;\nimport android.preference.ListPreference;\nimport android.preference.Preference;\nimport android.preference.PreferenceManager;\nimport android.provider.MediaStore;\nimport android.view.View;\n\nimport org.odk.collect.android.R;\nimport org.odk.collect.android.activities.MainMenuActivity;"
+        },
+        {
+          "line": 96,
+          "code_snippet": "                if (!pref.getEntry().equals(entry)) {\n                    preference.setSummary(entry);\n                    MainMenuActivity.startActivityAndCloseAllOthers(getActivity());\n                }\n                return true;\n            });\n        }\n    }\n\n    private void initNavigationPrefs() {\n        final ListPreference pref = (ListPreference) findPreference(KEY_NAVIGATION);\n\n        if (pref != null) {\n            pref.setSummary(pref.getEntry());"
+        },
+        {
+          "line": 163,
+          "code_snippet": "\n                localeHelper.updateLocale(getActivity());\n                MainMenuActivity.startActivityAndCloseAllOthers(getActivity());\n                return true;\n            });\n        }\n    }\n\n    private void initSplashPrefs() {\n        final Preference pref = findPreference(KEY_SPLASH_PATH);\n\n        if (pref != null) {\n            pref.setOnPreferenceClickListener(new SplashClickListener(this, pref));\n            pref.setSummary((String) GeneralSharedPreferences.getInstance().get(KEY_SPLASH_PATH));"
+        },
+        {
+          "line": 179,
+          "code_snippet": "\n    @Override\n    public void onActivityResult(int requestCode, int resultCode, Intent intent) {\n        Timber.d(\"onActivityResult %d %d\", requestCode, resultCode);\n        super.onActivityResult(requestCode, resultCode, intent);\n        if (resultCode == RESULT_CANCELED) {\n            // request was canceled, so do nothing\n            return;\n        }\n\n        switch (requestCode) {\n            case IMAGE_CHOOSER:\n                // get gp of chosen file\n                Uri selectedMedia = intent.getData();"
+        },
+        {
+          "line": 49,
+          "code_snippet": "    public void initToolbar(PreferenceScreen preferenceScreen, View view) {\n        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent().getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n            inflateToolbar(preferenceScreen.getTitle());\n        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n            root = (LinearLayout) view.findViewById(android.R.id.list).getParent();\n            toolbar = (Toolbar) LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_without_progressbar, root, false);\n\n            inflateToolbar(preferenceScreen.getTitle());\n        }\n    }\n\n    private void inflateToolbar(CharSequence title) {"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        root.addView(toolbar, 0);\n\n        View shadow = LayoutInflater.from(getActivity()).inflate(R.layout.toolbar_action_bar_shadow, root, false);\n        root.addView(shadow, 1);\n    }\n\n    private void removeAllDisabledPrefs() {\n        DisabledPreferencesRemover preferencesRemover = new DisabledPreferencesRemover((PreferencesActivity) getActivity(), this);\n        preferencesRemover.remove(AdminKeys.adminToGeneral);\n        preferencesRemover.removeEmptyCategories();\n    }\n}"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\preferences\\UserInterfacePreferences.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "AuthDialogUtility",
+      "unit_type": "Dialog",
+      "layout": "server_auth_dialog",
+      "all_layouts": [
+        "server_auth_dialog"
+      ],
+      "ui_elements": [
+        {
+          "id": "username_edit",
+          "location": "layout",
+          "type": "EditText",
+          "text": "用户名输入框",
+          "source": "code_discovery",
+          "business_logic": "用于输入用户名，支持预填充自定义用户名或已保存的用户名",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setText()"
+          }
+        },
+        {
+          "id": "password_edit",
+          "location": "layout",
+          "type": "EditText",
+          "text": "密码输入框",
+          "source": "code_discovery",
+          "business_logic": "用于输入密码，支持预填充自定义密码或已保存的密码",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setText()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 52,
+          "code_snippet": "\n        final View dialogView = LayoutInflater.from(context)\n                .inflate(R.layout.server_auth_dialog, null);\n\n        String overriddenUrl = null;\n        if (url != null) {\n            if (!url.startsWith(webCredentialsUtils.getServerUrlFromPreferences())) {\n                overriddenUrl = url;\n                if (overriddenUrl.contains(\"?deviceID=\")) {\n                    overriddenUrl = overriddenUrl.substring(0, overriddenUrl.indexOf(\"?deviceID=\"));\n                }\n            }\n        }\n"
+        },
+        {
+          "line": 64,
+          "code_snippet": "        }\n\n        username = dialogView.findViewById(R.id.username_edit);\n        password = dialogView.findViewById(R.id.password_edit);\n\n        // The custom username\\password take precedence\n        username.setText(customUsername != null ? customUsername : overriddenUrl != null ? null : webCredentialsUtils.getUserNameFromPreferences());\n        password.setText(customPassword != null ? customPassword : overriddenUrl != null ? null : webCredentialsUtils.getPasswordFromPreferences());\n\n        AlertDialog.Builder builder = new AlertDialog.Builder(context);\n        builder.setTitle(context.getString(R.string.server_requires_auth));\n        builder.setMessage(context.getString(R.string.server_auth_credentials, overriddenUrl != null ? overriddenUrl : webCredentialsUtils.getServerUrlFromPreferences()));\n        builder.setView(dialogView);\n        String finalOverriddenUrl = overriddenUrl;"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\utilities\\AuthDialogUtility.java",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "DialogUtils",
+      "unit_type": "Dialog",
+      "layout": null,
+      "all_layouts": [],
+      "ui_elements": [
+        {
+          "id": "BUTTON_POSITIVE",
+          "location": "layout",
+          "type": "Button",
+          "text": "Discard Group",
+          "source": "code_discovery",
+          "business_logic": "确认删除重复组，记录审计事件，执行删除操作，并触发onDeleted回调",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "formController.deleteRepeat()"
+          }
+        },
+        {
+          "id": "BUTTON_NEGATIVE",
+          "location": "layout",
+          "type": "Button",
+          "text": "No",
+          "source": "code_discovery",
+          "business_logic": "取消删除重复组，触发onCanceled回调",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onCanceled.run()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 81,
+          "code_snippet": "\n        try {\n            dialog.show();\n        } catch (Exception e) {\n            Timber.e(e);\n        }\n    }\n\n    /**\n     * Shows a confirm/cancel dialog for deleting the current repeat group.\n     */\n    public static void showDeleteRepeatConfirmDialog(Context context, Runnable onDeleted, Runnable onCanceled) {\n        FormController formController = Collect.getInstance().getFormController();\n        String name = formController.getLastRepeatedGroupName();"
+        },
+        {
+          "line": "traced",
+          "source_func": "showDeleteRepeatConfirmDialog",
+          "code_snippet": "/* 追踪到的函数定义: showDeleteRepeatConfirmDialog */\nvoid showDeleteRepeatConfirmDialog(Context context, Runnable onDeleted, Runnable onCanceled) {\n        FormController formController = Collect.getInstance().getFormController();\n        String name = formController.getLastRepeatedGroupName();\n        int repeatcount = formController.getLastRepeatedGroupRepeatCount();\n        if (repeatcount != -1) {\n            name += \" (\" + (repeatcount + 1) + \")\";\n        }\n        androidx.appcompat.app.AlertDialog alertDialog = new androidx.appcompat.app.AlertDialog.Builder(context).create();\n        alertDialog.setTitle(context.getString(R.string.delete_repeat_ask));\n        alertDialog.setMessage(context.getString(R.string.delete_repeat_confirm, name));\n        DialogInterface.OnClickListener quitListener = (dialog, i) -> {\n            switch (i) {\n                case BUTTON_POSITIVE: // yes\n                    formController.getAuditEventLogger().logEvent(AuditEvent.AuditEventType.DELETE_REPEAT, true);\n                    formController.deleteRepeat();\n\n                    if (onDeleted != null) {\n                        onDeleted.run();\n                    }\n\n                    break;\n\n                case BUTTON_NEGATIVE: // no\n                    if (onCanceled != null) {\n                        onCanceled.run();"
+        },
+        {
+          "line": 123,
+          "code_snippet": "        alertDialog.setButton(BUTTON_POSITIVE, context.getString(R.string.discard_group), quitListener);\n        alertDialog.setButton(BUTTON_NEGATIVE, context.getString(R.string.delete_repeat_no), quitListener);\n        alertDialog.show();\n    }\n\n    /**\n     * Ensures that a dialog is dismissed safely and doesn't causes a crash. Useful in the event\n     * of a screen rotation, async operations or activity navigation.\n     *\n     * @param dialog   that needs to be shown\n     * @param activity that has the dialog\n     */\n    public static void dismissDialog(Dialog dialog, Activity activity) {\n"
+        },
+        {
+          "line": "traced",
+          "source_func": "dismissDialog",
+          "code_snippet": "/* 追踪到的函数定义: dismissDialog */\nvoid dismissDialog(Dialog dialog, Activity activity) {\n\n        if (activity == null || activity.isFinishing()) {\n            return;\n        }\n        if (dialog == null || !dialog.isShowing()) {\n            return;\n        }\n\n        try {\n            dialog.dismiss();\n        } catch (Exception e) {\n            Timber.e(e);\n        }\n    }\n\n    /**\n     * Creates an error dialog on an activity\n     *\n     * @param errorMsg The message to show on the dialog box\n     * @param shouldExit Finish the activity if Ok is clicked\n     */\n    public static Dialog createErrorDialog(@NonNull Activity activity, String errorMsg, final boolean shouldExit) {\n        AlertDialog alertDialog = new AlertDialog.Builder(activity).create();\n        alertDialog.setIcon(android.R.drawable.ic_dialog_info);"
+        }
+      ],
+      "file_path": "collect_app\\src\\main\\java\\org\\odk\\collect\\android\\utilities\\DialogUtils.java",
+      "is_entry_point": false
+    }
+  ]
+}

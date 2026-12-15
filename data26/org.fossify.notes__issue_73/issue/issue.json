@@ -1,0 +1,11 @@
+{
+  "repo": "FossifyOrg/Notes",
+  "issue_number": "73",
+  "issue_url": "https://github.com/FossifyOrg/Notes/issues/73",
+  "title": "Crash / hang when opening a big file without newline",
+  "state": "open",
+  "created_at": "2024-10-02T00:00:00Z",
+  "labels": ["bug"],
+  "reported_version": "1.1.0",
+  "reported_environment": "Android 10, Samsung Galaxy Note 9"
+}

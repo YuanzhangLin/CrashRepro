@@ -1,0 +1,299 @@
+{
+    "_paths": {
+        "themis_root": "replace this with your local path"
+    },
+    "activitydiary_285": {
+        "apk_path": "{themis_root}/ActivityDiary/ActivityDiary-1.4.0-debug-#285.apk",
+        "crash_path": "{themis_root}/ActivityDiary/crash_stack_#285.txt",
+        "repo_path": "{themis_root}/ActivityDiary/ActivityDiary-#285/app",
+        "app_map": "maps/ActivityDiary_master_map-285.json",
+        "package": "de.rampro.activitydiary.debug",
+        "launch_activity": "de.rampro.activitydiary.ui.main.MainActivity"
+    },
+    "activitydiary_118": {
+        "apk_path": "{themis_root}/ActivityDiary/ActivityDiary-1.1.8-debug-#118.apk",
+        "crash_path": "{themis_root}/ActivityDiary/crash_stack_#118.txt",
+        "repo_path": "{themis_root}/ActivityDiary/ActivityDiary-#118/app",
+        "app_map": "maps/ActivityDiary_master_map-118.json",
+        "package": "de.rampro.activitydiary.debug",
+        "launch_activity": "de.rampro.activitydiary.ui.main.MainActivity"
+    },
+    "anki_4707": {
+        "apk_path": "{themis_root}/AnkiDroid/AnkiDroid-debug-2.9alpha4-#4707.apk",
+        "crash_path": "{themis_root}/AnkiDroid/crash_stack_#4707.txt",
+        "repo_path": "{themis_root}/AnkiDroid/AnkiDroid-#4707/AnkiDroid",
+        "app_map": "maps/anki_4707_master_map.json",
+        "package": "com.ichi2.anki",
+        "launch_activity": "com.ichi2.anki.IntentHandler"
+    },
+    "anki_5638": {
+        "apk_path": "{themis_root}/AnkiDroid/AnkiDroid-debug-2.9.1-#5638.apk",
+        "crash_path": "{themis_root}/AnkiDroid/crash_stack_#5638.txt",
+        "repo_path": "{themis_root}/AnkiDroid/AnkiDroid-#5638/AnkiDroid",
+        "package": "com.ichi2.anki",
+        "app_map": "maps/AnkiDroid_master_map-5638.json"
+    },
+    "anki_4451": {
+        "apk_path": "{themis_root}/AnkiDroid/AnkiDroid-debug-2.7beta1-#4451.apk",
+        "crash_path": "{themis_root}/AnkiDroid/crash_stack_#4451.txt",
+        "repo_path": "{themis_root}/AnkiDroid/AnkiDroid-#4451/AnkiDroid"
+    },
+    "anki_6145": {
+        "apk_path": "{themis_root}/AnkiDroid/AnkiDroid-debug-2.10beta3-#6145.apk",
+        "crash_path": "{themis_root}/AnkiDroid/crash_stack_#6145.txt",
+        "repo_path": "{themis_root}/AnkiDroid/AnkiDroid-#6145/AnkiDroid"
+    },
+    "anki_5756": {
+        "apk_path": "{themis_root}/AnkiDroid/AnkiDroid-debug-2.9.4-#5756.apk",
+        "crash_path": "{themis_root}/AnkiDroid/crash_stack_#5756.txt",
+        "repo_path": "{themis_root}/AnkiDroid/AnkiDroid-#5756/AnkiDroid",
+        "package": "com.ichi2.anki",
+        "app_map": "maps/AnkiDroid_master_map-5756.json"
+    },
+    "anki_4977": {
+        "apk_path": "{themis_root}/AnkiDroid/AnkiDroid-debug-2.9-#4977.apk",
+        "crash_path": "{themis_root}/AnkiDroid/crash_stack_#4977.txt",
+        "repo_path": "{themis_root}/AnkiDroid/AnkiDroid-#4977/AnkiDroid"
+    },
+    "frost_1323": {
+        "apk_path": "{themis_root}/Frost/Frost-debug-2.2.1-#1323.apk",
+        "crash_path": "{themis_root}/Frost/crash_stack_#1323.txt",
+        "repo_path": "{themis_root}/Frost/Frost-for-Facebook#1323/app",
+        "package": "com.pitchedapps.frost.debug",
+        "app_map": "maps/frost_1323_master_map.json",
+        "launch_activity": "com.pitchedapps.frost.StartActivity",
+        "test_account": {
+            "email": "",
+            "password": "",
+            "login_hints": {
+                "email_resource_id": "m_login_email",
+                "password_resource_id": "m_login_password",
+                "widget_class": "android.widget.EditText"
+            },
+            "notes": "Frost/Facebook 登录页。"
+        }
+    },
+    "and_bible_375": {
+        "apk_path": "{themis_root}/and-bible/and-bible-build-309-#375.apk",
+        "crash_path": "{themis_root}/and-bible/crash_stack_#375.txt",
+        "repo_path": "{themis_root}/and-bible/and-bible-#309/app"
+    },
+    "and_bible_697": {
+        "apk_path": "{themis_root}/and-bible/and-bible-build-369-#697.apk",
+        "crash_path": "{themis_root}/and-bible/crash_stack_#697.txt",
+        "repo_path": "{themis_root}/and-bible/and-bible-#697/app"
+    },
+    "and_bible_261": {
+        "apk_path": "{themis_root}/and-bible/and-bible-3.0.286-#261.apk",
+        "crash_path": "{themis_root}/and-bible/crash_stack_#261.txt",
+        "repo_path": "{themis_root}/and-bible/and-bible-#261/app"
+    },
+    "and_bible_703": {
+        "apk_path": "{themis_root}/and-bible/and-bible-build-377-#703.apk",
+        "crash_path": "{themis_root}/and-bible/crash_stack_#703.txt",
+        "repo_path": "{themis_root}/and-bible/and-bible-#703/app"
+    },
+    "and_bible_480": {
+        "apk_path": "{themis_root}/and-bible/and-bible-build-327-#480.apk",
+        "crash_path": "{themis_root}/and-bible/crash_stack_#480.txt",
+        "repo_path": "{themis_root}/and-bible/and-bible-#480/app"
+    },
+    "scarlet_114": {
+        "apk_path": "{themis_root}/Scarlet-Notes/Scarlet-Notes-6.9.5-#114.apk",
+        "crash_path": "{themis_root}/Scarlet-Notes/crash_stack_#114.txt",
+        "repo_path": "{themis_root}/Scarlet-Notes/Scarlet-Notes-#114/app"
+    },
+    "AmazeFileManager_1837": {
+        "apk_path": "{themis_root}/AmazeFileManager/AmazeFileManager-3.4.2-#1837.apk",
+        "crash_path": "{themis_root}/AmazeFileManager/crash_stack_#1837.txt",
+        "repo_path": "{themis_root}/AmazeFileManager/AmazeFileManager-#1837/app"
+    },
+    "AmazeFileManager_1796": {
+        "apk_path": "{themis_root}/AmazeFileManager/AmazeFileManager-3.3.2-#1796.apk",
+        "crash_path": "{themis_root}/AmazeFileManager/crash_stack_#1796.txt",
+        "repo_path": "{themis_root}/AmazeFileManager/AmazeFileManager-#1796/app",
+        "package": "com.amaze.filemanager",
+        "app_map": "maps/AmazeFileManager_1796_master_map.json",
+          "launch_activity": "com.amaze.filemanager.activities.MainActivity"
+    },
+    "FirefoxLite-#4881": {
+        "apk_path": "{themis_root}/FirefoxLite/FirefoxLite-2.1.12-#4881.apk",
+        "package": "org.mozilla.rocket.debug.ting",
+        "app_name": "org.mozilla.rocket.debug.ting",
+        "crash_path": "{themis_root}/FirefoxLite/crash_stack_#4881.txt",
+        "repo_path": "{themis_root}/FirefoxLite/FirefoxLite-#4881/app",
+        "launch_activity": "org.mozilla.focus.activity.MainActivity"
+    },
+    "FirefoxLite-#5085": {
+        "apk_path": "{themis_root}/FirefoxLite/FirefoxLite-2.1.20-#5085.apk",
+        "package": "org.mozilla.rocket.debug.ting",
+        "app_name": "org.mozilla.rocket.debug.ting",
+        "crash_path": "{themis_root}/FirefoxLite/crash_stack_#5085.txt",
+        "repo_path": "{themis_root}/FirefoxLite/FirefoxLite-#5085/app"
+    },
+    "FirefoxLite-#4942": {
+        "apk_path": "{themis_root}/FirefoxLite/FirefoxLite-2.1.16-#4942.apk",
+        "app_package": "org.mozilla.rocket.debug.ting",
+        "app_name": "org.mozilla.rocket.debug.ting",
+        "crash_path": "{themis_root}/FirefoxLite/crash_stack_#4942.txt",
+        "repo_path": "{themis_root}/FirefoxLite/FirefoxLite-#4942/app"
+    },
+    "open_event_2198": {
+        "apk_path": "{themis_root}/open-event-attendee-android/open-event-attendee-android-0.5-#2198.apk",
+        "crash_path": "{themis_root}/open-event-attendee-android/crash_stack_#2198.txt",
+        "repo_path": "{themis_root}/open-event-attendee-android/open-event-attendee-android#2198/app"
+    },
+    "wordpress_8659": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#8659.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#8659.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#8659/WordPress"
+    },
+    "wordpress_7182": {
+    "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#7182.apk",
+    "crash_path": "{themis_root}/WordPress/crash_stack_#7182.txt",
+    "repo_path": "{themis_root}/WordPress/WordPress-Android-#7182/WordPress",
+    "package": "org.wordpress.android",
+    "test_account": {
+        "email": "",
+        "password": "",
+        "login_hints": {
+            "email_keywords": ["email", "username", "Email address", "Username"],
+            "password_keywords": ["password", "Password"],
+            "login_keywords": ["Log in", "Sign in", "Continue"]
+        }
+    }
+    },
+    "wordpress_6986": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#6986.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#6986.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#6986/WordPress"
+    },
+    "wordpress_6530": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#6530.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#6530.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#6530/WordPress"
+    },
+    "wordpress_11992": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#11992.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#11992.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#11992/WordPress"
+    },
+    "wordpress_11135": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#11135.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#11135.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#11135/WordPress"
+    },
+    "wordpress_10876": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#10876.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#10876.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#10876/WordPress"
+    },
+    "wordpress_10547": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#10547.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#10547.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#10547/WordPress"
+    },
+    "wordpress_10363": {
+    "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#10363.apk",
+    "crash_path": "{themis_root}/WordPress/crash_stack_#10363.txt",
+    "repo_path": "{themis_root}/WordPress/WordPress-Android-#10363/WordPress",
+    "package": "org.wordpress.android",
+    "test_account": {
+        "user_name": "",
+        "password": "",
+        "login_hints": {
+            "email_resource_id": "input",
+            "password_resource_id": "input",
+            "widget_class": "android.widget.EditText"
+            }
+        }
+    },
+    "wordpress_10302": {
+        "apk_path": "{themis_root}/WordPress/WordPress-vanilla-debug--#10302.apk",
+        "crash_path": "{themis_root}/WordPress/crash_stack_#10302.txt",
+        "repo_path": "{themis_root}/WordPress/WordPress-Android-#10302/WordPress"
+    },
+    "sunflower_239": {
+        "apk_path": "{themis_root}/sunflower/sunflower-0.1.6-#239.apk",
+        "crash_path": "{themis_root}/sunflower/crash_stack_#239.txt",
+        "repo_path": "{themis_root}/sunflower/sunflower-0.1.6-#239/app"
+    },
+    "nextcloud_5173": {
+        "apk_path": "{themis_root}/nextcloud/nextcloud-#5173.apk",
+        "crash_path": "{themis_root}/nextcloud/crash_stack_#5173.txt",
+        "repo_path": "{themis_root}/nextcloud/nextcloud-#5173"
+    },
+    "nextcloud_4026": {
+        "apk_path": "{themis_root}/nextcloud/nextcloud-#4026.apk",
+        "crash_path": "{themis_root}/nextcloud/crash_stack_#4026.txt",
+        "repo_path": "{themis_root}/nextcloud/nextcloud-#4026"
+    },
+    "nextcloud_4792": {
+        "apk_path": "{themis_root}/nextcloud/nextcloud-#4792.apk",
+        "crash_path": "{themis_root}/nextcloud/crash_stack_#4792.txt",
+        "repo_path": "{themis_root}/nextcloud/nextcloud-#4792"
+    },
+    "nextcloud_1918": {
+        "apk_path": "{themis_root}/nextcloud/nextcloud-#1918.apk",
+        "crash_path": "{themis_root}/nextcloud/crash_stack_#1918.txt",
+        "repo_path": "{themis_root}/nextcloud/nextcloud-#1918",
+        "package": "com.nextcloud.client",
+        "app_map": "maps/nextcloud_1918_master_map.json",
+        "launch_activity": "com.owncloud.android.ui.activity.FileDisplayActivity"
+    },
+    "commons_3244": {
+        "apk_path": "{themis_root}/commons/commons-2.11.0-#3244.apk",
+        "crash_path": "{themis_root}/commons/crash_stack_#3244.txt",
+        "repo_path": "{themis_root}/commons/commons-#3244/app"
+    },
+    "commons_2123": {
+        "apk_path": "{themis_root}/commons/commons-2.9.0-#2123.apk",
+        "crash_path": "{themis_root}/commons/crash_stack_#2123.txt",
+        "repo_path": "{themis_root}/commons/commons-#2123/app"
+    },
+    "commons_1391": {
+        "apk_path": "{themis_root}/commons/commons-2.6.7-#1391.apk",
+        "crash_path": "{themis_root}/commons/crash_stack_#1391.txt",
+        "repo_path": "{themis_root}/commons/commons-#1391/app"
+    },
+    "commons_1385": {
+        "apk_path": "{themis_root}/commons/commons-2.6.7-#1385.apk",
+        "crash_path": "{themis_root}/commons/crash_stack_#1385.txt",
+        "repo_path": "{themis_root}/commons/commons-#1385/app"
+    },
+    "commons_1581": {
+        "apk_path": "{themis_root}/commons/commons-2.7.1-#1581.apk",
+        "crash_path": "{themis_root}/commons/crash_stack_#1581.txt",
+        "repo_path": "{themis_root}/commons/commons-#1581/app"
+    },
+    "omni_note_745": {
+        "apk_path": "{themis_root}/Omni-Notes/Omni-Notes-6.1.0-#745.apk",
+        "crash_path": "{themis_root}/Omni-Notes/crash_stack-#745.txt",
+        "repo_path": "{themis_root}/Omni-Notes/Omni-Notes-6.1.0-#745/omniNotes",
+        "package": "it.feio.android.omninotes.alpha",
+        "app_map": "maps/Omni-Notes-6.1.0-#745_master_map.json"
+    },
+    "collect_3222": {
+        "apk_path": "{themis_root}/collect/collect-1.23.0-beta.2-#3222.apk",
+        "crash_path": "{themis_root}/collect/stack_trace-#3222.txt",
+        "repo_path": "{themis_root}/collect/collect-#3222/collect_app",
+        "app_map":"maps/collect-#3222_master_map-3222.json",
+        "package": "org.odk.collect.android",
+        "launch_activity": "org.odk.collect.android.activities.MainMenuActivity"
+    },
+    "phonograph_112": {
+        "apk_path": "{themis_root}/Phonograph/Phonograph-0.15.0-#112.apk",
+        "crash_path": "{themis_root}/Phonograph/stack_trace-#112.txt",
+        "repo_path": "{themis_root}/Phonograph/Phonograph-#112/app"
+    },
+    "osmeditor4android_729": {
+        "apk_path": "{themis_root}/osmeditor4android/osmeditor4android-debug-#729.apk",
+        "crash_path": "{themis_root}/osmeditor4android/crash_stack_#729.txt",
+        "repo_path": "{themis_root}/osmeditor4android/osmeditor4android-#729"
+    },
+    "osmeditor4android_637": {
+        "apk_path": "{themis_root}/osmeditor4android/osmeditor4android-debug-#637.apk",
+        "crash_path": "{themis_root}/osmeditor4android/crash_stack_#637.txt",
+        "repo_path": "{themis_root}/osmeditor4android/osmeditor4android-#637"
+    }
+}

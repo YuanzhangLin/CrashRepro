@@ -1,0 +1,39 @@
+**Platform:** Android
+**Version:** 4.19.8 (构建号 1196)
+**Rulesets:** [Civ V - Vanilla, Civ V - Gods & Kings]
+**Last Screen:** `com.unciv.ui.screens.mainmenuscreen.MainMenuScreen`
+
+--------------------------------
+
+Device Model: sdk_gphone64_x86_64
+API Level: 35
+System Memory: 2977 MB
+    Available (used by Kernel): 1488 MB
+    System Low Memory state: false
+    Java heap limit: 576 MB
+    Java heap free: 6 MB
+
+--------------------------------
+
+
+**Message:**
+```
+java.lang.RuntimeException: Actor: UncivTextField
+	at com.badlogic.gdx.scenes.scene2d.Actor.notify(Actor.java:197)
+	at com.badlogic.gdx.scenes.scene2d.Actor.fire(Actor.java:157)
+	at com.badlogic.gdx.scenes.scene2d.Stage.keyTyped(Stage.java:451)
+	at com.unciv.ui.screens.basescreen.UncivStage.keyTyped$lambda$0(UncivStage.kt:113)
+	at com.unciv.ui.screens.basescreen.UncivStage.$r8$lambda$ccxzIEG7yNMljG8MeKLG7lOdruY(Unknown Source:0)
+	at com.unciv.ui.screens.basescreen.UncivStage$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at com.unciv.ui.crashhandling.CrashHandlingExtensionsKt.wrapCrashHandling$lambda$0(CrashHandlingExtensions.kt:17)
+	at com.unciv.ui.crashhandling.CrashHandlingExtensionsKt.$r8$lambda$ZmD3ejHdHQgJjNvghy9393ssfKE(Unknown Source:0)
+	at com.unciv.ui.crashhandling.CrashHandlingExtensionsKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at com.unciv.ui.screens.basescreen.UncivStage.keyTyped(UncivStage.kt:113)
+	at com.badlogic.gdx.backends.android.DefaultAndroidInput.processEvents(DefaultAndroidInput.java:429)
+	at com.badlogic.gdx.backends.android.AndroidGraphics.onDrawFrame(AndroidGraphics.java:501)
+	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1573)
+	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+Caused by: java.lang.RuntimeException: Actor: UncivTextField
+	at com.badlogic.gdx.scenes.scene2d.Actor.notify(Actor.java:197)
+	at com.badlogic.gdx.scenes.scene2d.Actor.fire(Actor.java:157)
+	at com.badlogic.gdx.scenes.scene2d.ui.TextField.changeText(Tex

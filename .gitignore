@@ -1,0 +1,18 @@
+# .gitignore 内容
+
+# 忽略根目录的 runs
+/runs
+
+
+/logs
+/outputs
+/fixtures
+__pycache__
+*.pyc
+
+# Local model credentials. Commit configs/secrets.example.yaml instead.
+/configs/secrets.yaml
+
+# Large dataset binaries are documented with download links instead.
+data26/**/apk/*.apk
+data26/_apk_cache/

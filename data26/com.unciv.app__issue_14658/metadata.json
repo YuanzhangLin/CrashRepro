@@ -1,0 +1,22 @@
+{
+  "case_id": "com.unciv.app__issue_14658",
+  "fdroid_package": "com.unciv.app",
+  "app_name": "Unciv",
+  "repo": "yairm210/Unciv",
+  "issue_number": "14658",
+  "issue_url": "https://github.com/yairm210/Unciv/issues/14658",
+  "created_at": "2026-03-08T14:09:22Z",
+  "selected_version_name": "4.19.17",
+  "selected_version_code": 1206,
+  "selected_commit": "e74b98871e4407b91b343614ae81a0b2ecceb94a",
+  "version_selection_reason": "matched versionName 4.19.17 from token 4.19.17",
+  "has_stacktrace_txt": true,
+  "apk_path": "..\\data26-2\\cases\\com.unciv.app__issue_14658\\apk\\com.unciv.app_1206.apk",
+  "apk_url": "https://f-droid.org/repo/com.unciv.app_1206.apk",
+  "apk_status": "ok",
+  "source_path": "..\\data26-2\\cases\\com.unciv.app__issue_14658\\source",
+  "source_status": "ok",
+  "source_commit_checked_out": "e74b98871e4407b91b343614ae81a0b2ecceb94a",
+  "apk_error": "",
+  "source_error": ""
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "org.xbmc.kodi__issue_27802",
+  "fdroid_package": "org.xbmc.kodi",
+  "app_name": "Kodi",
+  "repo": "xbmc/xbmc",
+  "issue_number": "27802",
+  "issue_url": "https://github.com/xbmc/xbmc/issues/27802",
+  "created_at": "2026-02-03T00:00:00Z",
+  "selected_version_name": "21.3",
+  "selected_version_code": 2103001,
+  "selected_commit": "",
+  "version_selection_reason": "Android Kodi 21.3 used for the reproduced zero-byte ZIP crash",
+  "has_stacktrace_txt": false,
+  "apk_path": "",
+  "apk_sha256": "2CED80C56809F73A21726CEFC406233CC143566333CEA6882AF67576A0852407",
+  "apk_url": "",
+  "apk_status": "external_not_packaged",
+  "source_path": "",
+  "source_status": "not_collected",
+  "source_commit_checked_out": "",
+  "verification_status": "confirmed",
+  "verification_note": "Reproduced on Android 14 with Kodi 21.3: installing a zero-byte ZIP crashes with SIGSEGV."
+}

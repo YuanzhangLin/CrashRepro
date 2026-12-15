@@ -1,0 +1,8 @@
+app版本：2.24.0alpha2
+设备版本：android15-35
+
+W AnkiDroid: java.lang.IllegalArgumentException: Illegal group reference
+W AnkiDroid:     at java.util.regex.Matcher.appendExpandedReplacement(Matcher.java:1120)
+W AnkiDroid:     at java.util.regex.Matcher.appendReplacementInternal(Matcher.java:888)
+W AnkiDroid:     at java.util.regex.Matcher.appendReplacement(Matcher.java:1040)
+W AnkiDroid:     at java.util.regex.Matcher.replaceAll(Matcher.java:1242)

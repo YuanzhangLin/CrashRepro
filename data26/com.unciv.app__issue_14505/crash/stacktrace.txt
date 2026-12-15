@@ -1,0 +1,33 @@
+java.lang.RuntimeException: Actor: UncivTextField
+	at com.badlogic.gdx.scenes.scene2d.Actor.notify(Actor.java:197)
+	at com.badlogic.gdx.scenes.scene2d.Actor.fire(Actor.java:157)
+	at com.badlogic.gdx.scenes.scene2d.Stage.keyTyped(Stage.java:451)
+	at com.unciv.ui.screens.basescreen.UncivStage.keyTyped$lambda$0(UncivStage.kt:113)
+	at com.unciv.ui.screens.basescreen.UncivStage.$r8$lambda$ccxzIEG7yNMljG8MeKLG7lOdruY(Unknown Source:0)
+	at com.unciv.ui.screens.basescreen.UncivStage$$ExternalSyntheticLambda1.invoke(D8$$SyntheticClass:0)
+	at com.unciv.ui.crashhandling.CrashHandlingExtensionsKt.wrapCrashHandling$lambda$0(CrashHandlingExtensions.kt:17)
+	at com.unciv.ui.crashhandling.CrashHandlingExtensionsKt.$r8$lambda$ZmD3ejHdHQgJjNvghy9393ssfKE(Unknown Source:0)
+	at com.unciv.ui.crashhandling.CrashHandlingExtensionsKt$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at com.unciv.ui.screens.basescreen.UncivStage.keyTyped(UncivStage.kt:113)
+	at com.badlogic.gdx.backends.android.DefaultAndroidInput.processEvents(DefaultAndroidInput.java:429)
+	at com.badlogic.gdx.backends.android.AndroidGraphics.onDrawFrame(AndroidGraphics.java:501)
+	at android.opengl.GLSurfaceView$GLThread.guardedRun(GLSurfaceView.java:1573)
+	at android.opengl.GLSurfaceView$GLThread.run(GLSurfaceView.java:1272)
+Caused by: java.lang.RuntimeException: Actor: UncivTextField
+	at com.badlogic.gdx.scenes.scene2d.Actor.notify(Actor.java:197)
+	at com.badlogic.gdx.scenes.scene2d.Actor.fire(Actor.java:157)
+	at com.badlogic.gdx.scenes.scene2d.ui.TextField.changeText(TextField.java:647)
+	at com.badlogic.gdx.scenes.scene2d.ui.TextField$TextFieldClickListener.keyTyped(TextField.java:1087)
+	at com.badlogic.gdx.scenes.scene2d.InputListener.handle(InputListener.java:57)
+	at com.badlogic.gdx.scenes.scene2d.Actor.notify(Actor.java:193)
+	... 13 more
+Caused by: kotlin.UninitializedPropertyAccessException: lateinit property selectBox has not been initialized
+	at com.unciv.ui.popups.options.MultiplayerSelectBoxHelpers$RefreshSelectOptions.getSelectBox(MultiplayerSelectBoxHelpers.kt:63)
+	at com.unciv.ui.popups.options.MultiplayerSelectBoxHelpers$RefreshSelectOptions.update(MultiplayerSelectBoxHelpers.kt:77)
+	at com.unciv.ui.popups.options.MultiplayerTab.addMultiplayerServerOptions$lambda$2(MultiplayerTab.kt:129)
+	at com.unciv.ui.popups.options.MultiplayerTab.$r8$lambda$nR8hZZvfbzfKTQLfR-IPsLE0rGU(Unknown Source:0)
+	at com.unciv.ui.popups.options.MultiplayerTab$$ExternalSyntheticLambda10.invoke(D8$$SyntheticClass:0)
+	at com.unciv.ui.components.input.OnChangeListener.changed(ActivationExtensions.kt:131)
+	at com.badlogic.gdx.scenes.scene2d.utils.ChangeListener.handle(ChangeListener.java:28)
+	at com.badlogic.gdx.scenes.scene2d.Actor.notify(Actor.java:193)
+	... 18 more

@@ -1,0 +1,22 @@
+{
+  "case_id": "org.schabi.newpipe__issue_13156",
+  "fdroid_package": "org.schabi.newpipe",
+  "app_name": "NewPipe",
+  "repo": "TeamNewPipe/NewPipe",
+  "issue_number": "13156",
+  "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/13156",
+  "created_at": "2026-01-31T07:42:19Z",
+  "selected_version_name": "0.28.2",
+  "selected_version_code": 1007,
+  "selected_commit": "addf1e23b36d942aeb257c2be4d5d8ab82bdcc11",
+  "version_selection_reason": "matched versionName 0.28.2 from token 0.28.2",
+  "has_stacktrace_txt": true,
+  "apk_path": "..\\data26-3\\cases\\org.schabi.newpipe__issue_13156\\apk\\org.schabi.newpipe_1007.apk",
+  "apk_url": "https://f-droid.org/repo/org.schabi.newpipe_1007.apk",
+  "apk_status": "ok",
+  "source_path": "..\\data26-3\\cases\\org.schabi.newpipe__issue_13156\\source",
+  "source_status": "ok",
+  "source_commit_checked_out": "addf1e23b36d942aeb257c2be4d5d8ab82bdcc11",
+  "apk_error": "",
+  "source_error": ""
+}

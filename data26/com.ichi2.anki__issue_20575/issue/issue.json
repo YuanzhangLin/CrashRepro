@@ -1,0 +1,34 @@
+{
+  "fdroid_package": "com.ichi2.anki",
+  "app_name": "AnkiDroid",
+  "repo": "ankidroid/Anki-Android",
+  "issue_number": "20575",
+  "issue_url": "https://github.com/ankidroid/Anki-Android/issues/20575",
+  "title": "Java exception on cards with a leading dollar sign `$` in the answer.",
+  "created_at": "2026-03-24T19:35:21Z",
+  "state": "closed",
+  "labels": [
+    "2.23"
+  ],
+  "body": "### Checked for duplicates?\n\n- [x] This issue is not a duplicate\n\n### Does it also happen in the desktop version?\n\n- [x] This bug does not occur in the latest version of Anki Desktop\n\n### What are the steps to reproduce this bug?\n\n1. On any note type, begin the answer with a dollar sign. For instance:  \nQ: `List directory contents.`  \nA: `$ ls`  \n\n2. Study the forward-to-back card of the note.\n3. Press the `Show answer` button.\n\nWhat happens:  \n`java.lang.IllegalArgumentException: Illegal group reference`\n\nWhat I expect to happen:\nProperly show the answer. Anki desktop (Kubuntu) does properly show the answer, for instance.\n\n### Expected behaviour\n\nProperly show the answer. Anki desktop (Kubuntu) does properly show the answer, for instance.\n\n### Debug info\n\n```text\nAnkiDroid Version = 2.24.0alpha10 (00d60d12413e19be766565cd711d1a7408413876)  \nBackend Version = 0.1.63-anki25.09.2 (25.09.2 3890e12c9e48c028c3f12aa58cb64bd9f8895e30)  \nAndroid Version = 16 (SDK 36)  \nProductFlavor = full  \nDevice Info = samsung | samsung | e3q | e3qxxx | SM-S928B | qcom  \nWebView Info = [com.google.android.webview | 763215903]: Mozilla/5.0 (Linux; Android 16; SM-S928B Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/145.0.7632.159 Mobile Safari/537.36  \nACRA UUID = dbd8ca2f-d931-4ea7-9b11-10f3600f9009  \nFSRS = 5.1.0 (Enabled: false)  \nCrash Reports Enabled = true\n```\n\n### (Optional) Anything else you want to share?\n\n_No response_\n\n### Research\n\n- [x] I have checked the [manual](https://ankidroid.org/docs/manual.html) and the [FAQ](https://github.com/ankidroid/Anki-Android/wiki/FAQ) and could not find a solution to my issue\n- [x] (Optional) I have confirmed the issue is not resolved in the latest alpha release ([instructions](https://docs.ankidroid.org/manual.html#betaTesting))",
+  "comments": [
+    {
+      "body": "Hi @dotancohen, long time no see!",
+      "created_at": "2026-03-24T19:40:42Z",
+      "id": 4120893411,
+      "user": "david-allison"
+    },
+    {
+      "body": "I can't replicate this yet (API 33 phone, API 36 tablet). \n\n* Is this using the old or the new study screen?\n* Is it possible for you to attach an exported card, or provide the card template as markdown?",
+      "created_at": "2026-03-24T19:52:03Z",
+      "id": 4120951358,
+      "user": "david-allison"
+    },
+    {
+      "body": "Reproduced:\n\n* New Study Screen with 'Type answers into card'\n\n```\n21:56:16.513 CardViewerViewModel      V  showAnswer()\n21:56:16.518 ReviewerViewModel        V  ReviewerViewModel::typeAnsFilter\n21:56:16.526 CoroutineH...chCatching  W  java.lang.IllegalArgumentException: Illegal group reference (Fix with AI)\n                                         \tat java.util.regex.Matcher.appendExpandedReplacement(Matcher.java:1120)\n                                         \tat java.util.regex.Matcher.appendReplacementInternal(Matcher.java:888)\n                                         \tat java.util.regex.Matcher.appendReplacement(Matcher.java:1040)\n                                         \tat java.util.regex.Matcher.replaceAll(Matcher.java:1242)\n                                         \tat kotlin.text.Regex.replace(Regex.kt:180)\n                                         \tat com.ichi2.anki.previewer.TypeAnswer.answerFilter(TypeAnswer.kt:58)\n                                         \tat com.ichi2.anki.previewer.TypeAnswer$answerFilter$1.invokeSuspend(Unknown Source:21)\n                                         \tat kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)\n                                         \tat kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)\n                                         \tat kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)\n                                         \tat kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)\n                                         \tat kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)\n                                         \tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)\n                                         \tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)\n                                         \tat kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)\n```",
+      "created_at": "2026-03-24T21:57:04Z",
+      "id": 4121663901,
+      "user": "david-allison"
+    }
+  ]
+}

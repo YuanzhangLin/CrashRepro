@@ -1,0 +1,23 @@
+{
+  "case_id": "it.feio.android.omninotes.foss__issue_1003",
+  "fdroid_package": "it.feio.android.omninotes.foss",
+  "app_name": "Omni Notes",
+  "repo": "federicoiosue/Omni-Notes",
+  "issue_number": "1003",
+  "issue_url": "https://github.com/federicoiosue/Omni-Notes/issues/1003",
+  "created_at": "2025-03-20T00:00:00Z",
+  "selected_version_name": "6.3.1",
+  "selected_version_code": 331,
+  "selected_commit": "",
+  "version_selection_reason": "exact app version used in the successful October 2026 verification",
+  "has_stacktrace_txt": true,
+  "apk_path": "",
+  "apk_sha256": "B39CE6942F208194AD47E40830C6D3F4EF8FEA8F3F57A16F3CD72D98A9F0D5FD",
+  "apk_url": "",
+  "apk_status": "external_not_packaged",
+  "source_path": "",
+  "source_status": "pending",
+  "source_commit_checked_out": "",
+  "verification_status": "confirmed",
+  "verification_note": "Reproduced 2026-10-19 on Android 14 emulator with F-Droid 6.3.1 (331). UnsupportedOperationException matches issue #1003. Full stack is in crash/stacktrace.txt. Source commit and video are still missing."
+}

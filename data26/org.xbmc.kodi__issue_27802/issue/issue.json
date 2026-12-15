@@ -1,0 +1,10 @@
+{
+  "repo": "xbmc/xbmc",
+  "issue_number": "27802",
+  "issue_url": "https://github.com/xbmc/xbmc/issues/27802",
+  "title": "[file manager] Installing 0 byte zip script crashes to desktop",
+  "state": "closed",
+  "created_at": "2026-02-03T00:00:00Z",
+  "labels": ["Resolution: Fixed", "Triage: Confirmed"],
+  "reported_environment": "Windows 11 x64, Kodi 22 nightly"
+}

@@ -1,0 +1,35 @@
+{
+  "fdroid_package": "com.deniscerri.ytdl",
+  "app_name": "YTDLnis",
+  "repo": "deniscerri/ytdlnis",
+  "issue_number": "1071",
+  "issue_url": "https://github.com/deniscerri/ytdlnis/issues/1071",
+  "title": "[Bug] Crash in FileUtil.moveFile() when backing up settings to a custom directory",
+  "created_at": "2026-01-22T03:45:20Z",
+  "state": "closed",
+  "labels": [
+    "bug",
+    "Waiting For Release"
+  ],
+  "body": "### ⠀\n\n- [x] Tried latest version\n\n### ⠀\n\n- [x] This issue is not duplicated with any other open or closed issues\n\n### Describe the bug\n\nWhen backing up the application settings to a custom directory, the app crashes in `FileUtil.moveFile()` with `Invalid URI`. I did a small modification to:\n\nhttps://github.com/deniscerri/ytdlnis/blob/abae9e8b2a83bca55292d31b890224e784e20553/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L258\n\nto have it print the stack trace, which gave me:\n\n```\n2026-01-21 22:40:06.837479 -0500 E/error   (14884): Invalid URI: /storage/emulated/0/TEST/YTDLnis/\n2026-01-21 22:40:06.837479 -0500 E/error   (14884): java.lang.IllegalArgumentException: Invalid URI: /storage/emulated/0/TEST/YTDLnis/\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.provider.DocumentsContract.getTreeDocumentId(DocumentsContract.java:1360)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at androidx.documentfile.provider.DocumentFile.fromTreeUri(DocumentFile.java:136)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at com.deniscerri.ytdl.util.FileUtil$moveFile$2.invokeSuspend(FileUtil.kt:178)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Handler.handleCallback(Handler.java:1070)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Handler.dispatchMessage(Handler.java:125)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Looper.dispatchMessage(Looper.java:333)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Looper.loopOnce(Looper.java:263)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Looper.loop(Looper.java:367)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.app.ActivityThread.main(ActivityThread.java:9287)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at java.lang.reflect.Method.invoke(Native Method)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:566)\n2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)\n```\n\nI think the issue is that `destDir` is expected to be a SAF tree URI here:\n\nhttps://github.com/deniscerri/ytdlnis/blob/abae9e8b2a83bca55292d31b890224e784e20553/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L178\n\nbut it is called with the output of `FileUtil.getBackupPath()`:\n\nhttps://github.com/deniscerri/ytdlnis/blob/abae9e8b2a83bca55292d31b890224e784e20553/app/src/main/java/com/deniscerri/ytdl/database/viewmodel/SettingsViewModel.kt#L101\n\nwhich always returns a local path due to `formatPath()`:\n\nhttps://github.com/deniscerri/ytdlnis/blob/abae9e8b2a83bca55292d31b890224e784e20553/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L310\n\n### Expected behavior\n\nThe app should not crash\n\n### Steps to reproduce\n\n1. Set a custom backup directory (I used `/sdcard/TEST/YTDLnis`)\n2. Start a backup\n\n### Device information\n\nGoogle Pixel 10 Pro XL running Android 16 QPR2\n\n### Screenshots / Recordings\n\n_No response_\n\n### Additional context\n\n_No response_",
+  "comments": [
+    {
+      "body": "The core issue i would assume is that you lost permission on that folder and the app cant do anything about it.\nCould happen if you fresh installed the app and then restored the backup. You restored the preference but the file permission on android need to happen through its folder picker.\n\nSo gain permission again within the app, should work as expected.",
+      "created_at": "2026-01-24T21:42:44Z",
+      "id": 3795585840,
+      "user": "deniscerri"
+    },
+    {
+      "body": "This is happening with a fresh install of the app and then immediately changing the folder and taking a backup (without restoring a prior backup first).",
+      "created_at": "2026-01-24T22:15:53Z",
+      "id": 3795631843,
+      "user": "chenxiaolong"
+    },
+    {
+      "body": "I am not able to reproduce, but regardless ill push a change so that the app uses the saf string instead of formatted path",
+      "created_at": "2026-01-24T22:46:13Z",
+      "id": 3795663894,
+      "user": "deniscerri"
+    }
+  ]
+}

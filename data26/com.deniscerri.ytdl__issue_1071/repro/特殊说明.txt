@@ -1,0 +1,3 @@
+和原issue的crashlog不同
+原issue是：java.lang.IllegalArgumentException: Invalid URI: /storage/emulated/0/TEST/YTDLnis/
+复现出的是：Empty list doesn't contain element at index 0.

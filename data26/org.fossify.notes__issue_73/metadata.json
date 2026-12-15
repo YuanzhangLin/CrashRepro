@@ -1,0 +1,23 @@
+{
+  "case_id": "org.fossify.notes__issue_73",
+  "fdroid_package": "org.fossify.notes",
+  "app_name": "Fossify Notes",
+  "repo": "FossifyOrg/Notes",
+  "issue_number": "73",
+  "issue_url": "https://github.com/FossifyOrg/Notes/issues/73",
+  "created_at": "2024-10-02T00:00:00Z",
+  "selected_version_name": "1.7.0",
+  "selected_version_code": 13,
+  "selected_commit": "",
+  "version_selection_reason": "exact IzzyOnDroid APK used in the successful October 2026 verification",
+  "has_stacktrace_txt": true,
+  "apk_path": "",
+  "apk_sha256": "5A56E0E39CC488E1F3B947D3801006D3B7450EC73C67F03195C64C5FD3B6BCED",
+  "apk_url": "",
+  "apk_status": "external_not_packaged",
+  "source_path": "",
+  "source_status": "pending",
+  "source_commit_checked_out": "",
+  "verification_status": "confirmed",
+  "verification_note": "Reproduced. 1.7.0 crashes with TransactionTooLargeException. 1.1.0 on 2026-10-19 ANRs and is SIGKILL'd after opening a 500000-byte single-line file and Settings."
+}

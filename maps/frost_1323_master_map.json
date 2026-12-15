@@ -1,0 +1,1504 @@
+{
+  "project_name": "frost_1323",
+  "units": [
+    {
+      "unit_id": "StartActivity",
+      "unit_type": "Activity",
+      "layout": "activity_invalid",
+      "all_layouts": [
+        "activity_invalid"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "invalid_icon",
+          "type": "ImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_invalid",
+          "business_logic": "显示一个Android调试桥图标，用于提示WebView不可用",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showInvalidView()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "invalid_text",
+          "type": "TextView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_invalid",
+          "business_logic": "显示WebView不可用或SDK版本不支持的错误信息",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showInvalidView()"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 19,
+          "code_snippet": "package com.pitchedapps.frost\n\nimport android.content.Intent\nimport android.graphics.Color\nimport android.os.Build\nimport android.os.Bundle\nimport android.webkit.CookieManager\nimport android.widget.ImageView\nimport android.widget.TextView\nimport ca.allanwang.kau.internal.KauBaseActivity\nimport ca.allanwang.kau.utils.buildIsLollipopAndUp\nimport ca.allanwang.kau.utils.setIcon\nimport ca.allanwang.kau.utils.startActivity\nimport ca.allanwang.kau.utils.string"
+        },
+        {
+          "line": 41,
+          "code_snippet": "import com.pitchedapps.frost.utils.L\nimport com.pitchedapps.frost.utils.Prefs\nimport com.pitchedapps.frost.utils.launchNewTask\nimport com.pitchedapps.frost.utils.loadAssets\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.launch\nimport kotlinx.coroutines.withContext\nimport java.util.ArrayList\n\n/**\n * Created by Allan Wang on 2017-05-28.\n */\nclass StartActivity : KauBaseActivity() {\n"
+        },
+        {
+          "line": 68,
+          "code_snippet": "        }\n\n        launch {\n            try {\n                FbCookie.switchBackUser()\n                val cookies = ArrayList(withContext(Dispatchers.IO) {\n                    loadFbCookiesSync()\n                })\n                L.i { \"Cookies loaded at time ${System.currentTimeMillis()}\" }\n                L._d { \"Cookies: ${cookies.joinToString(\"\\t\", transform = CookieModel::toSensitiveString)}\" }\n                loadAssets()\n                when {\n                    cookies.isEmpty() -> launchNewTask<LoginActivity>()\n                    // Has cookies but no selected account"
+        },
+        {
+          "line": 80,
+          "code_snippet": "                    cookies.isEmpty() -> launchNewTask<LoginActivity>()\n                    // Has cookies but no selected account\n                    Prefs.userId == -1L -> launchNewTask<SelectorActivity>(cookies)\n                    else -> startActivity<MainActivity>(intentBuilder = {\n                        putParcelableArrayListExtra(EXTRA_COOKIES, cookies)\n                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or\n                            Intent.FLAG_ACTIVITY_SINGLE_TOP\n                    })\n                }\n            } catch (e: Exception) {\n                showInvalidWebView()\n            }\n        }\n    }"
+        },
+        {
+          "line": "traced",
+          "source_func": "showInvalidWebView",
+          "code_snippet": "/* 追踪到的函数定义: showInvalidWebView */\nfun showInvalidWebView() =\n        showInvalidView(R.string.error_webview)\n\n    private fun showInvalidSdkView() {\n        val text = String.format(string(R.string.error_sdk), Build.VERSION.SDK_INT)\n        showInvalidView(text)\n    }\n\n    private fun showInvalidView(textRes: Int) =\n        showInvalidView(string(textRes))\n\n    private fun showInvalidView(text: String) {\n        setContentView(R.layout.activity_invalid)\n        findViewById<ImageView>(R.id.invalid_icon)\n            .setIcon(GoogleMaterial.Icon.gmd_adb, -1, Color.WHITE)\n        findViewById<TextView>(R.id.invalid_text).text = text\n    }\n}\n"
+        },
+        {
+          "line": 106,
+          "code_snippet": "    private fun showInvalidView(text: String) {\n        setContentView(R.layout.activity_invalid)\n        findViewById<ImageView>(R.id.invalid_icon)\n            .setIcon(GoogleMaterial.Icon.gmd_adb, -1, Color.WHITE)\n        findViewById<TextView>(R.id.invalid_text).text = text\n    }\n}\n"
+        },
+        {
+          "line": "traced",
+          "source_func": "showInvalidView",
+          "code_snippet": "/* 追踪到的函数定义: showInvalidView */\nfun showInvalidView(textRes: Int) =\n        showInvalidView(string(textRes))\n\n    private fun showInvalidView(text: String) {\n        setContentView(R.layout.activity_invalid)\n        findViewById<ImageView>(R.id.invalid_icon)\n            .setIcon(GoogleMaterial.Icon.gmd_adb, -1, Color.WHITE)\n        findViewById<TextView>(R.id.invalid_text).text = text\n    }\n}\n"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/StartActivity.kt",
+      "is_entry_point": true
+    },
+    {
+      "unit_id": "IntroFragmentTheme",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_intro",
+      "all_layouts": [
+        "fragment_base_intro",
+        "intro_welcome",
+        "fragment_intro_theme",
+        "intro_end",
+        "intro_theme"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "intro_title",
+          "type": "TextView",
+          "text": "Select a theme",
+          "source": "resource_file",
+          "from_layout": "intro_theme"
+        },
+        {
+          "tag": "element",
+          "id": "intro_theme_light",
+          "type": "Button",
+          "text": "@string/kau_light",
+          "source": "resource_file",
+          "from_layout": "intro_theme",
+          "business_logic": "设置主题为Light，并触发涟漪动画和主题更新",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setThemeClick()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_theme_dark",
+          "type": "Button",
+          "text": "@string/kau_dark",
+          "source": "resource_file",
+          "from_layout": "intro_theme",
+          "business_logic": "设置主题为Dark，并触发涟漪动画和主题更新",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setThemeClick()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_theme_amoled",
+          "type": "Button",
+          "text": "@string/kau_amoled",
+          "source": "resource_file",
+          "from_layout": "intro_theme",
+          "business_logic": "设置主题为Amoled，并触发涟漪动画和主题更新",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setThemeClick()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_theme_glass",
+          "type": "Button",
+          "text": "@string/kau_glass",
+          "source": "resource_file",
+          "from_layout": "intro_theme",
+          "business_logic": "设置主题为Glass，并触发涟漪动画和主题更新",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "setThemeClick()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_image",
+          "type": "ImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_end"
+        },
+        {
+          "tag": "element",
+          "id": "intro_desc",
+          "type": "TextView",
+          "text": "Tap anywhere to exit",
+          "source": "resource_file",
+          "from_layout": "intro_end"
+        },
+        {
+          "tag": "element",
+          "id": "intro_end_container",
+          "type": "androidx.constraintlayout.widget.ConstraintLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_end",
+          "business_logic": "点击容器退出IntroFragment",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "IntroActivity"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 54,
+          "code_snippet": "\n    private fun View.setThemeClick(theme: Theme) {\n        setOnClickListener { v ->\n            Prefs.theme = theme.ordinal\n            (activity as IntroActivity).apply {\n                ripple.ripple(Prefs.bgColor, v.x + v.pivotX, v.y + v.pivotY)\n                theme()\n            }\n            themeList.forEach { it.animate().scaleXY(if (it == this) 1.6f else 0.8f).start() }\n        }\n    }\n}\n"
+        },
+        {
+          "line": 41,
+          "code_snippet": " * Created by Allan Wang on 2017-07-28.\n *\n * Contains the base, start, and end fragments\n */\n\n/**\n * The core intro fragment for all other fragments\n */\nabstract class BaseIntroFragment(val layoutRes: Int) : Fragment() {\n\n    val screenWidth\n        get() = resources.displayMetrics.widthPixels\n\n    val lazyRegistry = LazyResettableRegistry()"
+        },
+        {
+          "line": 72,
+          "code_snippet": "     * for convenience\n     */\n    protected val title: TextView by bindViewResettable(R.id.intro_title)\n    protected val image: ImageView by bindViewResettable(R.id.intro_image)\n    protected val desc: TextView by bindViewResettable(R.id.intro_desc)\n\n    protected fun defaultViewArray(): Array<Array<out View>> = arrayOf(arrayOf(title), arrayOf(image), arrayOf(desc))\n\n    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {\n        return inflater.inflate(layoutRes, container, false)\n    }\n\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        super.onViewCreated(view, savedInstanceState)"
+        },
+        {
+          "line": 133,
+          "code_snippet": "class IntroFragmentEnd : BaseIntroFragment(R.layout.intro_end) {\n\n    val container: ConstraintLayout by bindViewResettable(R.id.intro_end_container)\n\n    override fun viewArray(): Array<Array<out View>> = defaultViewArray()\n\n    override fun themeFragmentImpl() {\n        super.themeFragmentImpl()\n        image.imageTintList = ColorStateList.valueOf(Prefs.textColor)\n    }\n\n    @SuppressLint(\"ClickableViewAccessibility\")\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        super.onViewCreated(view, savedInstanceState)"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/intro/IntroFragmentTheme.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "BaseImageIntroFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_image_intro",
+      "all_layouts": [
+        "fragment_base_image_intro",
+        "intro_image"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "intro_title",
+          "type": "TextView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_image"
+        },
+        {
+          "tag": "element",
+          "id": "intro_image",
+          "type": "ImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_image"
+        },
+        {
+          "tag": "element",
+          "id": "intro_button",
+          "type": "ImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_image",
+          "business_logic": "点击后启动标签自定义活动",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "launchTabCustomizerActivity()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_desc",
+          "type": "TextView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_image"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 33,
+          "code_snippet": "import com.pitchedapps.frost.R\nimport com.pitchedapps.frost.utils.Prefs\nimport com.pitchedapps.frost.utils.launchTabCustomizerActivity\n\n/**\n * Created by Allan Wang on 2017-07-28.\n */\nabstract class BaseImageIntroFragment(\n    val titleRes: Int,\n    val imageRes: Int,\n    val descRes: Int\n) : BaseIntroFragment(R.layout.intro_image) {\n\n    val imageDrawable: LayerDrawable by lazyResettableRegistered { image.drawable as LayerDrawable }"
+        },
+        {
+          "line": 45,
+          "code_snippet": "\n    val imageDrawable: LayerDrawable by lazyResettableRegistered { image.drawable as LayerDrawable }\n    val phone: Drawable by lazyResettableRegistered { imageDrawable.findDrawableByLayerId(R.id.intro_phone) }\n    val screen: Drawable by lazyResettableRegistered { imageDrawable.findDrawableByLayerId(R.id.intro_phone_screen) }\n    val icon: ImageView by bindViewResettable(R.id.intro_button)\n\n    override fun viewArray(): Array<Array<out View>> = arrayOf(arrayOf(title), arrayOf(desc))\n\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        title.setText(titleRes)\n        image.setImageResource(imageRes)\n        desc.setText(descRes)\n        super.onViewCreated(view, savedInstanceState)\n    }"
+        },
+        {
+          "line": 97,
+          "code_snippet": "    override fun themeFragmentImpl() {\n        super.themeFragmentImpl()\n        themeImageComponent(Prefs.iconColor, R.id.intro_phone_avatar_1, R.id.intro_phone_avatar_2)\n        themeImageComponent(Prefs.bgColor.colorToForeground(), R.id.intro_phone_nav)\n        themeImageComponent(Prefs.headerColor, R.id.intro_phone_header)\n    }\n\n    override fun onPageScrolledImpl(positionOffset: Float) {\n        super.onPageScrolledImpl(positionOffset)\n        firstImageFragmentTransition(positionOffset)\n    }\n}\n\nclass IntroTabTouchFragment : BaseImageIntroFragment("
+        },
+        {
+          "line": 115,
+          "code_snippet": "        super.onViewCreated(view, savedInstanceState)\n        icon.visible().setIcon(GoogleMaterial.Icon.gmd_edit, 24)\n        icon.setOnClickListener {\n            activity?.launchTabCustomizerActivity()\n        }\n    }\n\n    override fun themeFragmentImpl() {\n        super.themeFragmentImpl()\n        themeImageComponent(\n            Prefs.iconColor,\n            R.id.intro_phone_icon_1,\n            R.id.intro_phone_icon_2,\n            R.id.intro_phone_icon_3,"
+        },
+        {
+          "line": 127,
+          "code_snippet": "            R.id.intro_phone_icon_2,\n            R.id.intro_phone_icon_3,\n            R.id.intro_phone_icon_4\n        )\n        themeImageComponent(Prefs.headerColor, R.id.intro_phone_tab)\n        themeImageComponent(Prefs.textColor.withAlpha(80), R.id.intro_phone_icon_ripple)\n    }\n}\n\nclass IntroTabContextFragment : BaseImageIntroFragment(\n    R.string.intro_context_aware, R.drawable.intro_phone_long_press, R.string.intro_context_aware_desc\n) {\n\n    override fun themeFragmentImpl() {"
+        },
+        {
+          "line": 140,
+          "code_snippet": "    override fun themeFragmentImpl() {\n        super.themeFragmentImpl()\n        themeImageComponent(Prefs.headerColor, R.id.intro_phone_toolbar)\n        themeImageComponent(Prefs.bgColor.colorToForeground(0.1f), R.id.intro_phone_image)\n        themeImageComponent(Prefs.bgColor.colorToForeground(0.2f), R.id.intro_phone_like, R.id.intro_phone_share)\n        themeImageComponent(Prefs.bgColor.colorToForeground(0.3f), R.id.intro_phone_comment)\n        themeImageComponent(Prefs.bgColor.colorToForeground(0.1f), R.id.intro_phone_card_1, R.id.intro_phone_card_2)\n        themeImageComponent(\n            Prefs.textColor,\n            R.id.intro_phone_image_indicator,\n            R.id.intro_phone_comment_indicator,\n            R.id.intro_phone_card_indicator\n        )\n    }"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/intro/IntroImageFragments.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "BaseIntroFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base_intro",
+      "all_layouts": [
+        "fragment_base_intro",
+        "intro_end",
+        "intro_welcome"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "intro_end_container",
+          "type": "androidx.constraintlayout.widget.ConstraintLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_end",
+          "business_logic": "点击容器退出IntroFragment",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "IntroActivity"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_title",
+          "type": "TextView",
+          "text": "Welcome to Frost",
+          "source": "resource_file",
+          "from_layout": "intro_welcome",
+          "business_logic": "显示欢迎标题文本",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_image",
+          "type": "ImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "intro_welcome",
+          "business_logic": "显示介绍图片，并应用主题颜色",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_desc",
+          "type": "TextView",
+          "text": "Slide to continue",
+          "source": "resource_file",
+          "from_layout": "intro_welcome",
+          "business_logic": "显示提示文本，引导用户滑动继续",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 41,
+          "code_snippet": " * Created by Allan Wang on 2017-07-28.\n *\n * Contains the base, start, and end fragments\n */\n\n/**\n * The core intro fragment for all other fragments\n */\nabstract class BaseIntroFragment(val layoutRes: Int) : Fragment() {\n\n    val screenWidth\n        get() = resources.displayMetrics.widthPixels\n\n    val lazyRegistry = LazyResettableRegistry()"
+        },
+        {
+          "line": 72,
+          "code_snippet": "     * for convenience\n     */\n    protected val title: TextView by bindViewResettable(R.id.intro_title)\n    protected val image: ImageView by bindViewResettable(R.id.intro_image)\n    protected val desc: TextView by bindViewResettable(R.id.intro_desc)\n\n    protected fun defaultViewArray(): Array<Array<out View>> = arrayOf(arrayOf(title), arrayOf(image), arrayOf(desc))\n\n    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {\n        return inflater.inflate(layoutRes, container, false)\n    }\n\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        super.onViewCreated(view, savedInstanceState)"
+        },
+        {
+          "line": 133,
+          "code_snippet": "class IntroFragmentEnd : BaseIntroFragment(R.layout.intro_end) {\n\n    val container: ConstraintLayout by bindViewResettable(R.id.intro_end_container)\n\n    override fun viewArray(): Array<Array<out View>> = defaultViewArray()\n\n    override fun themeFragmentImpl() {\n        super.themeFragmentImpl()\n        image.imageTintList = ColorStateList.valueOf(Prefs.textColor)\n    }\n\n    @SuppressLint(\"ClickableViewAccessibility\")\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        super.onViewCreated(view, savedInstanceState)"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/intro/IntroMainFragments.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "SelectorActivity",
+      "unit_type": "Activity",
+      "layout": "activity_selector",
+      "all_layouts": [
+        "activity_selector"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "container",
+          "type": "androidx.constraintlayout.widget.ConstraintLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_selector"
+        },
+        {
+          "tag": "element",
+          "id": "text_select_account",
+          "type": "androidx.appcompat.widget.AppCompatTextView",
+          "text": "Select Facebook Account",
+          "source": "resource_file",
+          "from_layout": "activity_selector"
+        },
+        {
+          "tag": "element",
+          "id": "selector_recycler",
+          "type": "androidx.recyclerview.widget.RecyclerView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_selector",
+          "business_logic": "显示Facebook账号列表，并支持点击切换账号或添加新账号",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "LoginActivity"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 32,
+          "code_snippet": "import com.pitchedapps.frost.facebook.FbCookie\nimport com.pitchedapps.frost.utils.cookies\nimport com.pitchedapps.frost.utils.launchNewTask\nimport com.pitchedapps.frost.utils.setFrostColors\nimport com.pitchedapps.frost.views.AccountItem\nimport kotlinx.coroutines.launch\n\n/**\n * Created by Allan Wang on 2017-06-04.\n */\nclass SelectorActivity : BaseActivity() {\n\n    val recycler: RecyclerView by bindView(R.id.selector_recycler)\n    val adapter = FastItemAdapter<AccountItem>()"
+        },
+        {
+          "line": 44,
+          "code_snippet": "    val recycler: RecyclerView by bindView(R.id.selector_recycler)\n    val adapter = FastItemAdapter<AccountItem>()\n    val text: AppCompatTextView by bindView(R.id.text_select_account)\n    val container: ConstraintLayout by bindView(R.id.container)\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_selector)\n        recycler.layoutManager = GridLayoutManager(this, 2)\n        recycler.adapter = adapter\n        adapter.add(cookies().map { AccountItem(it) })\n        adapter.add(AccountItem(null)) // add account\n        adapter.withEventHook(object : ClickEventHook<AccountItem>() {\n            override fun onBind(viewHolder: RecyclerView.ViewHolder): View? = (viewHolder as? AccountItem.ViewHolder)?.v"
+        },
+        {
+          "line": 58,
+          "code_snippet": "\n            override fun onClick(v: View, position: Int, fastAdapter: FastAdapter<AccountItem>, item: AccountItem) {\n                if (item.cookie == null) this@SelectorActivity.launchNewTask<LoginActivity>()\n                else launch {\n                    FbCookie.switchUser(item.cookie)\n                    launchNewTask<MainActivity>(cookies())\n                }\n            }\n        })\n        setFrostColors {\n            text(text)\n            background(container)\n        }\n    }"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/SelectorActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FrostWebActivity",
+      "unit_type": "Activity",
+      "layout": "activity_web_overlay",
+      "all_layouts": [
+        "activity_web_overlay"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "overlay_main_content",
+          "type": "androidx.coordinatorlayout.widget.CoordinatorLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_web_overlay"
+        },
+        {
+          "tag": "element",
+          "id": "overlay_toolbar",
+          "type": "androidx.appcompat.widget.Toolbar",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_web_overlay"
+        },
+        {
+          "tag": "element",
+          "id": "frost_content_web",
+          "type": "com.pitchedapps.frost.views.FrostContentWeb",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "view_content_web"
+        },
+        {
+          "id": "action_copy_link",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Copy Link",
+          "source": "code_discovery",
+          "business_logic": "Copies the current web URL to clipboard",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "copyToClipboard(web.currentUrl)"
+          }
+        },
+        {
+          "id": "action_share",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Share",
+          "source": "code_discovery",
+          "business_logic": "Shares the current web URL via system share intent",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "shareText(web.currentUrl)"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 20,
+          "code_snippet": "\nimport android.annotation.SuppressLint\nimport android.content.Intent\nimport android.graphics.PointF\nimport android.net.Uri\nimport android.os.Bundle\nimport android.view.Menu\nimport android.view.MenuItem\nimport android.webkit.ValueCallback\nimport android.webkit.WebChromeClient\nimport android.widget.FrameLayout\nimport androidx.appcompat.widget.Toolbar\nimport androidx.coordinatorlayout.widget.CoordinatorLayout\nimport ca.allanwang.kau.swipe.kauSwipeOnCreate"
+        },
+        {
+          "line": 77,
+          "code_snippet": "import kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.ExperimentalCoroutinesApi\nimport kotlinx.coroutines.launch\nimport okhttp3.HttpUrl\n\n/**\n * Created by Allan Wang on 2017-06-01.\n *\n * Collection of overlay activities for Frost\n *\n * Each one is largely the same layout, but is separated so they may run is separate single tasks\n * All overlays support user switches\n */\n"
+        },
+        {
+          "line": 106,
+          "code_snippet": "             */\n            val refreshReceiver = content.refreshChannel.openSubscription()\n            content.scope.launch(Dispatchers.IO) {\n                refreshReceiver.receive()\n                refreshReceiver.cancel()\n                withMainContext {\n                    materialDialogThemed {\n                        title(R.string.invalid_share_url)\n                        content(R.string.invalid_share_url_desc)\n                    }\n                }\n            }\n        }\n    }"
+        },
+        {
+          "line": 124,
+          "code_snippet": "     */\n    private fun parseActionSend(): Boolean {\n        if (intent.action != Intent.ACTION_SEND || intent.type != \"text/plain\") return true\n        val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return true\n        val url = HttpUrl.parse(text)?.toString()\n        return if (url == null) {\n            L.i { \"Attempted to share a non-url\" }\n            L._i { \"Shared text: $text\" }\n            copyToClipboard(text, \"Text to Share\", showToast = false)\n            intent.putExtra(ARG_URL, FbItem.FEED.url)\n            false\n        } else {\n            L.i { \"Sharing url through overlay\" }\n            L._i { \"Url: $url\" }"
+        },
+        {
+          "line": 144,
+          "code_snippet": "/**\n * Variant that forces a basic user agent. This is largely internal,\n * and is only necessary when we are launching from an existing [WebOverlayActivityBase]\n */\nclass WebOverlayBasicActivity : WebOverlayActivityBase(true)\n\n/**\n * Internal overlay for the app; this is tied with the main task and is singleTop as opposed to singleInstance\n */\nclass WebOverlayActivity : WebOverlayActivityBase(false)\n\n@SuppressLint(\"Registered\")\n@UseExperimental(ExperimentalCoroutinesApi::class)\nopen class WebOverlayActivityBase(private val forceBasicAgent: Boolean) : BaseActivity(),\n    ActivityContract, FrostContentContainer,\n    VideoViewHolder, FileChooserContract by FileChooserDelegate() {\n\n    override val frameWrapper: FrameLayout by bindView(R.id.frame_wrapper)\n    val toolbar: Toolbar by bindView(R.id.overlay_toolbar)\n    val content: FrostContentWeb by bindView(R.id.frost_content_web)\n    val web: FrostWebView\n        get() = content.coreView\n    val coordinator: CoordinatorLayout by bindView(R.id.overlay_main_content)\n\n    private inline val urlTest: String?\n        get() = intent.getStringExtra(ARG_URL) ?: intent.dataString\n\n    override val baseUrl: String\n        get() = (intent.getStringExtra(ARG_URL) ?: intent.dataString).formattedFbUrl\n\n    override val baseEnum: FbItem? = null\n\n    private inline val userId: Long\n        get() = intent.getLongExtra(ARG_USER_ID, Prefs.userId)\n\n    private val overlayContext: OverlayContext?\n        get() = OverlayContext[intent.extras]\n\n    override fun setTitle(title: String) {\n        toolbar.title = title\n    }\n"
+        },
+        {
+          "line": 209,
+          "code_snippet": "        val titleReceiver = content.titleChannel.openSubscription().uniqueOnly(this)\n\n        launch {\n            for (t in titleReceiver) {\n                toolbar.title = t\n            }\n        }\n\n        with(web) {\n            if (forceBasicAgent) //todo check; the webview already adds it dynamically\n                userAgentString = USER_AGENT_BASIC\n            Prefs.prevId = Prefs.userId\n            launch {\n                if (userId != Prefs.userId)"
+        },
+        {
+          "line": 246,
+          "code_snippet": "     * We will avoid reloading if the url is the same\n     */\n    override fun onNewIntent(intent: Intent) {\n        super.onNewIntent(intent)\n        L.d { \"New intent\" }\n        val newUrl = (intent.getStringExtra(ARG_URL) ?: intent.dataString)?.formattedFbUrl ?: return\n        if (baseUrl != newUrl) {\n            this.intent = intent\n            content.baseUrl = newUrl\n            web.reloadBase(true)\n        }\n    }\n\n    override fun backConsumer(): Boolean {"
+        },
+        {
+          "line": "traced",
+          "source_func": "onNewIntent",
+          "code_snippet": "/* 追踪到的函数定义: onNewIntent */\nfun onNewIntent(intent: Intent) {\n        super.onNewIntent(intent)\n        L.d { \"New intent\" }\n        val newUrl = (intent.getStringExtra(ARG_URL) ?: intent.dataString)?.formattedFbUrl ?: return\n        if (baseUrl != newUrl) {\n            this.intent = intent\n            content.baseUrl = newUrl\n            web.reloadBase(true)\n        }\n    }\n\n    override fun backConsumer(): Boolean {\n        if (!web.onBackPressed())\n            finishSlideOut()\n        return true\n    }\n\n    /**\n     * Our theme for the overlay should be fully opaque\n     */\n    fun theme() {\n        val opaqueAccent = Prefs.headerColor.withAlpha(255)\n        statusBarColor = opaqueAccent.darken()\n        navigationBarColor = opaqueAccent\n        toolbar.setBackgroundColor(opaqueAccent)"
+        },
+        {
+          "line": 300,
+          "code_snippet": "    }\n\n    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {\n        if (onActivityResultWeb(requestCode, resultCode, data)) return\n    }\n\n    override fun onCreateOptionsMenu(menu: Menu): Boolean {\n        menuInflater.inflate(R.menu.menu_web, menu)\n        overlayContext?.onMenuCreate(this, menu)\n        toolbar.tint(Prefs.iconColor)\n        setMenuIcons(\n            menu, Prefs.iconColor,\n            R.id.action_share to CommunityMaterial.Icon2.cmd_share,\n            R.id.action_copy_link to GoogleMaterial.Icon.gmd_content_copy"
+        },
+        {
+          "line": 317,
+          "code_snippet": "\n    override fun onOptionsItemSelected(item: MenuItem): Boolean {\n        when (item.itemId) {\n            R.id.action_copy_link -> copyToClipboard(web.currentUrl)\n            R.id.action_share -> shareText(web.currentUrl)\n            else -> if (!OverlayContext.onOptionsItemSelected(web, item.itemId))\n                return super.onOptionsItemSelected(item)\n        }\n        return true\n    }\n\n    /*\n     * ----------------------------------------------------\n     * Video Contract\n     * ----------------------------------------------------\n     */\n    override var videoViewer: FrostVideoViewer? = null\n    override val lowerVideoPadding: PointF = PointF(0f, 0f)\n}\n"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/WebOverlayActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "LoginActivity",
+      "unit_type": "Activity",
+      "layout": "activity_login",
+      "all_layouts": [
+        "activity_login"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "toolbar",
+          "type": "androidx.appcompat.widget.Toolbar",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_login",
+          "business_logic": "作为顶部工具栏，可能包含菜单项或标题",
+          "interaction": {},
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "swipe_refresh",
+          "type": "androidx.swiperefreshlayout.widget.SwipeRefreshLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_login",
+          "business_logic": "用于刷新登录页面，在加载过程中显示刷新动画",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "refreshChannel.send()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "profile",
+          "type": "ImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_login",
+          "business_logic": "显示用户头像，通过Glide加载圆形头像",
+          "interaction": {},
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "textview",
+          "type": "androidx.appcompat.widget.AppCompatTextView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_login",
+          "business_logic": "显示文本信息，可能用于提示或状态",
+          "interaction": {},
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "login_webview",
+          "type": "com.pitchedapps.frost.web.LoginWebView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_login",
+          "business_logic": "加载Facebook登录页面，处理登录流程，获取cookie后跳转",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "MainActivity"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 48,
+          "code_snippet": "import com.pitchedapps.frost.utils.frostEvent\nimport com.pitchedapps.frost.utils.frostJsoup\nimport com.pitchedapps.frost.utils.launchNewTask\nimport com.pitchedapps.frost.utils.logFrostEvent\nimport com.pitchedapps.frost.utils.setFrostColors\nimport com.pitchedapps.frost.utils.uniqueOnly\nimport com.pitchedapps.frost.web.LoginWebView\nimport kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.async\nimport kotlinx.coroutines.channels.Channel\nimport kotlinx.coroutines.delay\nimport kotlinx.coroutines.launch\nimport kotlinx.coroutines.suspendCancellableCoroutine\nimport kotlinx.coroutines.withContext"
+        },
+        {
+          "line": 69,
+          "code_snippet": "class LoginActivity : BaseActivity() {\n\n    private val toolbar: Toolbar by bindView(R.id.toolbar)\n    private val web: LoginWebView by bindView(R.id.login_webview)\n    private val swipeRefresh: SwipeRefreshLayout by bindView(R.id.swipe_refresh)\n    private val textview: AppCompatTextView by bindView(R.id.textview)\n    private val profile: ImageView by bindView(R.id.profile)\n\n    private lateinit var profileLoader: RequestManager\n    private val refreshChannel = Channel<Boolean>(10)\n\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContentView(R.layout.activity_login)"
+        },
+        {
+          "line": 87,
+          "code_snippet": "        }\n        profileLoader = GlideApp.with(profile)\n        launch {\n            for (refreshing in refreshChannel.uniqueOnly(this)) {\n                if (refreshing) swipeRefresh.isEnabled = true\n                swipeRefresh.isRefreshing = refreshing\n                if (!refreshing) swipeRefresh.isEnabled = false\n            }\n        }\n        launch {\n            val cookie = web.loadLogin { refresh(it != 100) }.await()\n            L.d { \"Login found\" }\n            FbCookie.save(cookie.id)\n            webFadeOut()"
+        },
+        {
+          "line": 140,
+          "code_snippet": "        delay(1000)\n        if (Showcase.intro)\n            launchNewTask<IntroActivity>(cookies, true)\n        else\n            launchNewTask<MainActivity>(cookies, true)\n    }\n\n    private suspend fun loadProfile(id: Long): Boolean = withMainContext {\n        suspendCancellableCoroutine<Boolean> { cont ->\n            profileLoader.load(profilePictureUrl(id))\n                .transform(FrostGlide.roundCorner).listener(object : RequestListener<Drawable> {\n                    override fun onResourceReady(\n                        resource: Drawable?,\n                        model: Any?,"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/LoginActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "AboutActivity",
+      "unit_type": "Activity",
+      "layout": "activity_about",
+      "all_layouts": [
+        "item_about_links",
+        "activity_about"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "about_icons_container",
+          "type": "androidx.constraintlayout.widget.ConstraintLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "item_about_links",
+          "business_logic": "容器，用于承载多个图标链接，每个图标点击后打开对应URL",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "startLink()"
+          },
+          "location": "layout"
+        },
+        {
+          "id": "109389",
+          "location": "layout",
+          "type": "ImageButton",
+          "text": "gmd_arrow_downward",
+          "source": "code_discovery",
+          "business_logic": "点击打开GitHub下载页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "startLink(R.string.github_downloads_url)"
+          }
+        },
+        {
+          "id": "109390",
+          "location": "layout",
+          "type": "ImageButton",
+          "text": "cmd_reddit",
+          "source": "code_discovery",
+          "business_logic": "点击打开Reddit页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "startLink(R.string.reddit_url)"
+          }
+        },
+        {
+          "id": "109391",
+          "location": "layout",
+          "type": "ImageButton",
+          "text": "cmd_github_circle",
+          "source": "code_discovery",
+          "business_logic": "点击打开GitHub页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "startLink(R.string.github_url)"
+          }
+        },
+        {
+          "id": "109392",
+          "location": "layout",
+          "type": "ImageButton",
+          "text": "cmd_slack",
+          "source": "code_discovery",
+          "business_logic": "点击打开Slack页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "startLink(R.string.slack_url)"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 33,
+          "code_snippet": "import ca.allanwang.kau.utils.dimenPixelSize\nimport ca.allanwang.kau.utils.resolveDrawable\nimport ca.allanwang.kau.utils.startLink\nimport ca.allanwang.kau.utils.string\nimport ca.allanwang.kau.utils.toDrawable\nimport ca.allanwang.kau.utils.toast\nimport ca.allanwang.kau.utils.withMinAlpha\nimport com.mikepenz.aboutlibraries.Libs\nimport com.mikepenz.aboutlibraries.entity.Library\nimport com.mikepenz.aboutlibraries.entity.License\nimport com.mikepenz.community_material_typeface_library.CommunityMaterial\nimport com.mikepenz.fastadapter.IItem\nimport com.mikepenz.fastadapter.items.AbstractItem\nimport com.mikepenz.google_material_typeface_library.GoogleMaterial"
+        },
+        {
+          "line": 131,
+          "code_snippet": "        override fun getViewHolder(v: View): ViewHolder = ViewHolder(v)\n\n        override fun getType(): Int = R.id.item_about_links\n\n        override fun getLayoutRes(): Int = R.layout.item_about_links\n\n        override fun bindView(holder: ViewHolder, payloads: MutableList<Any>) {\n            super.bindView(holder, payloads)\n            with(holder) {\n                bindIconColor(*images.toTypedArray())\n                bindBackgroundColor(container)\n            }\n        }\n"
+        },
+        {
+          "line": 145,
+          "code_snippet": "        class ViewHolder(v: View) : RecyclerView.ViewHolder(v) {\n\n            val container: ConstraintLayout by bindView(R.id.about_icons_container)\n            val images: List<ImageView>\n\n            /**\n             * There are a lot of constraints to be added to each item just to have them chained properly\n             * My as well do it programmatically\n             * Initializing the viewholder will setup the icons, scale type and background of all icons,\n             * link their click listeners and chain them together via a horizontal spread\n             */\n            init {\n                val c = itemView.context\n                val size = c.dimenPixelSize(R.dimen.kau_avatar_bounds)"
+        },
+        {
+          "line": 158,
+          "code_snippet": "                val size = c.dimenPixelSize(R.dimen.kau_avatar_bounds)\n                images = arrayOf<Pair<IIcon, () -> Unit>>(\n                    GoogleMaterial.Icon.gmd_arrow_downward to { c.startLink(R.string.github_downloads_url) },\n                    CommunityMaterial.Icon2.cmd_reddit to { c.startLink(R.string.reddit_url) },\n                    CommunityMaterial.Icon.cmd_github_circle to { c.startLink(R.string.github_url) },\n                    CommunityMaterial.Icon2.cmd_slack to { c.startLink(R.string.slack_url) },\n                    CommunityMaterial.Icon2.cmd_xda to { c.startLink(R.string.xda_url) }\n                ).mapIndexed { i, (icon, onClick) ->\n                    ImageView(c).apply {\n                        layoutParams = ViewGroup.LayoutParams(size, size)\n                        id = 109389 + i\n                        setImageDrawable(icon.toDrawable(context, 32))\n                        scaleType = ImageView.ScaleType.CENTER\n                        background = context.resolveDrawable(android.R.attr.selectableItemBackgroundBorderless)"
+        },
+        {
+          "line": 170,
+          "code_snippet": "                        scaleType = ImageView.ScaleType.CENTER\n                        background = context.resolveDrawable(android.R.attr.selectableItemBackgroundBorderless)\n                        setOnClickListener { onClick() }\n                        container.addView(this)\n                    }\n                }\n                val set = ConstraintSet()\n                set.clone(container)\n                set.createHorizontalChain(\n                    ConstraintSet.PARENT_ID,\n                    ConstraintSet.LEFT,\n                    ConstraintSet.PARENT_ID,\n                    ConstraintSet.RIGHT,\n                    images.map { it.id }.toIntArray(),"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/AboutActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "SettingsActivity",
+      "unit_type": "Activity",
+      "layout": "activity_settings",
+      "all_layouts": [
+        "activity_settings"
+      ],
+      "ui_elements": [
+        {
+          "id": "action_email",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Email",
+          "source": "code_discovery",
+          "business_logic": "显示支持选项对话框，选择后发送邮件",
+          "interaction": {
+            "type": "SHOW_DIALOG",
+            "target_unit": "materialDialogThemed"
+          }
+        },
+        {
+          "id": "action_changelog",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Changelog",
+          "source": "code_discovery",
+          "business_logic": "显示更新日志",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "frostChangelog()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 21,
+          "code_snippet": "import android.annotation.SuppressLint\nimport android.app.Activity\nimport android.content.Intent\nimport android.media.RingtoneManager\nimport android.net.Uri\nimport android.os.Bundle\nimport android.view.Menu\nimport android.view.MenuItem\nimport ca.allanwang.kau.kpref.activity.CoreAttributeContract\nimport ca.allanwang.kau.kpref.activity.KPrefActivity\nimport ca.allanwang.kau.kpref.activity.KPrefAdapterBuilder\nimport ca.allanwang.kau.ui.views.RippleCanvas\nimport ca.allanwang.kau.utils.finishSlideOut\nimport ca.allanwang.kau.utils.setMenuIcons"
+        },
+        {
+          "line": 33,
+          "code_snippet": "import ca.allanwang.kau.utils.finishSlideOut\nimport ca.allanwang.kau.utils.setMenuIcons\nimport ca.allanwang.kau.utils.startActivityForResult\nimport ca.allanwang.kau.utils.startLink\nimport ca.allanwang.kau.utils.string\nimport ca.allanwang.kau.utils.tint\nimport ca.allanwang.kau.utils.withSceneTransitionAnimation\nimport com.mikepenz.community_material_typeface_library.CommunityMaterial\nimport com.mikepenz.google_material_typeface_library.GoogleMaterial\nimport com.pitchedapps.frost.R\nimport com.pitchedapps.frost.enums.Support\nimport com.pitchedapps.frost.settings.getAppearancePrefs\nimport com.pitchedapps.frost.settings.getBehaviourPrefs\nimport com.pitchedapps.frost.settings.getDebugPrefs"
+        },
+        {
+          "line": 55,
+          "code_snippet": "import com.pitchedapps.frost.utils.frostChangelog\nimport com.pitchedapps.frost.utils.frostNavigationBar\nimport com.pitchedapps.frost.utils.launchNewTask\nimport com.pitchedapps.frost.utils.loadAssets\nimport com.pitchedapps.frost.utils.materialDialogThemed\nimport com.pitchedapps.frost.utils.setFrostTheme\nimport kotlinx.coroutines.NonCancellable\nimport kotlinx.coroutines.launch\n\n/**\n * Created by Allan Wang on 2017-06-06.\n */\nclass SettingsActivity : KPrefActivity() {\n"
+        },
+        {
+          "line": 77,
+          "code_snippet": "    }\n\n    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {\n        if (fetchRingtone(requestCode, resultCode, data)) return\n        when (requestCode) {\n            ACTIVITY_REQUEST_TABS -> {\n                if (resultCode == Activity.RESULT_OK)\n                    shouldRestartMain()\n                return\n            }\n            ACTIVITY_REQUEST_DEBUG -> {\n                val url = data?.extras?.getString(DebugActivity.RESULT_URL)\n                if (resultCode == Activity.RESULT_OK && url?.isNotBlank() == true)\n                    sendDebug(url, data.getStringExtra(DebugActivity.RESULT_BODY))"
+        },
+        {
+          "line": 99,
+          "code_snippet": "     * Returns [true] if consumed, [false] otherwise\n     */\n    private fun fetchRingtone(requestCode: Int, resultCode: Int, data: Intent?): Boolean {\n        if (requestCode and REQUEST_RINGTONE != REQUEST_RINGTONE || resultCode != Activity.RESULT_OK) return false\n        val uri = data?.getParcelableExtra<Uri>(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)\n        val uriString: String = uri?.toString() ?: \"\"\n        if (uri != null) {\n            try {\n                grantUriPermission(\"com.android.systemui\", uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)\n            } catch (e: Exception) {\n                L.e(e) { \"grantUriPermission\" }\n            }\n        }\n        when (requestCode) {"
+        },
+        {
+          "line": 160,
+          "code_snippet": "            iicon = GoogleMaterial.Icon.gmd_info\n            onClick = {\n                startActivityForResult<AboutActivity>(9, bundleBuilder = {\n                    withSceneTransitionAnimation(this@SettingsActivity)\n                })\n            }\n        }\n\n        plainText(R.string.help_translate) {\n            descRes = R.string.help_translate_desc\n            iicon = GoogleMaterial.Icon.gmd_translate\n            onClick = { startLink(R.string.translation_url) }\n        }\n"
+        },
+        {
+          "line": 174,
+          "code_snippet": "        plainText(R.string.replay_intro) {\n            iicon = GoogleMaterial.Icon.gmd_replay\n            onClick = { launchNewTask<IntroActivity>(cookies(), true) }\n        }\n\n        subItems(R.string.experimental, getExperimentalPrefs()) {\n            descRes = R.string.experimental_desc\n            iicon = CommunityMaterial.Icon.cmd_flask_outline\n        }\n\n        subItems(R.string.debug_frost, getDebugPrefs()) {\n            descRes = R.string.debug_frost_desc\n            iicon = CommunityMaterial.Icon.cmd_android_debug_bridge\n            visible = { Prefs.debugSettings }"
+        },
+        {
+          "line": 189,
+          "code_snippet": "    }\n\n    fun shouldRestartMain() {\n        setFrostResult(REQUEST_RESTART)\n    }\n\n    @SuppressLint(\"MissingSuperCall\")\n    override fun onCreate(savedInstanceState: Bundle?) {\n        setFrostTheme(true)\n        super.onCreate(savedInstanceState)\n        animate = Prefs.animate\n        themeExterior(false)\n    }\n"
+        },
+        {
+          "line": 212,
+          "code_snippet": "        if (!super.backPress()) {\n            setResult(resultFlag)\n            launch(NonCancellable) {\n                loadAssets()\n                finishSlideOut()\n            }\n        }\n    }\n\n    override fun onCreateOptionsMenu(menu: Menu): Boolean {\n        menuInflater.inflate(R.menu.menu_settings, menu)\n        toolbar.tint(Prefs.iconColor)\n        setMenuIcons(\n            menu, Prefs.iconColor,"
+        },
+        {
+          "line": 224,
+          "code_snippet": "        setMenuIcons(\n            menu, Prefs.iconColor,\n            R.id.action_email to GoogleMaterial.Icon.gmd_email,\n            R.id.action_changelog to GoogleMaterial.Icon.gmd_info\n        )\n        return true\n    }\n\n    override fun onOptionsItemSelected(item: MenuItem): Boolean {\n        when (item.itemId) {\n            R.id.action_email -> materialDialogThemed {\n                title(R.string.subject)\n                items(Support.values().map { string(it.title) })\n                itemsCallback { _, _, which, _ -> Support.values()[which].sendEmail(this@SettingsActivity) }"
+        },
+        {
+          "line": 237,
+          "code_snippet": "                itemsCallback { _, _, which, _ -> Support.values()[which].sendEmail(this@SettingsActivity) }\n            }\n            R.id.action_changelog -> frostChangelog()\n            else -> return super.onOptionsItemSelected(item)\n        }\n        return true\n    }\n\n    fun setFrostResult(flag: Int) {\n        resultFlag = resultFlag or flag\n    }\n}\n"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getDebugPrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    plainText(R.string.experimental_disclaimer) {\n        descRes = R.string.debug_disclaimer_info\n    }\n\n    plainText(R.string.debug_web) {\n        descRes = R.string.debug_web_desc\n        onClick = { this@getDebugPrefs.startActivityForResult<DebugActivity>(ACTIVITY_REQUEST_DEBUG) }\n    }\n\n    plainText(R.string.debug_parsers) {\n        descRes = R.string.debug_parsers_desc\n        onClick = {\n\n            val parsers = arrayOf(NotifParser, MessageParser, SearchParser)\n\n            materialDialog {\n                items(parsers.map { string(it.nameRes) })\n                itemsCallback { dialog, _, position, _ ->\n                    dialog.dismiss()\n                    val parser = parsers[position]\n                    var attempt: Job? = null\n                    val loading = materialDialog {\n                        content(parser.nameRes)\n                        progress(true, 100)\n                        neg"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.sendDebug(url: String, html: String?) {\n\n    val downloader = OfflineWebsite(\n        url, FbCookie.webCookie ?: \"\",\n        baseUrl = FB_URL_BASE,\n        html = html,\n        baseDir = DebugActivity.baseDir(this)\n    )\n\n    val job = Job()\n\n    val md = materialDialog {\n        title(R.string.parsing_data)\n        progress(false, 100)\n        negativeText(R.string.kau_cancel)\n        onNegative { dialog, _ -> dialog.dismiss() }\n        canceledOnTouchOutside(false)\n        dismissListener { job.cancel() }\n    }\n\n    val progressChannel = Channel<Int>(10)\n\n    launchMain {\n        for (p in progressChannel) {\n            md.setProgress(p)\n        }\n    }\n\n    launchMain {\n        val success = downloader.loadAndZip(ZIP_NAME) {\n            progressChannel.offer(it)\n        }\n        md.dismiss()\n        if (success) {\n            val zipUri = frostUriFromFile(\n                File(downloader.baseDir, \"$ZIP_NAME.zip\")\n            )\n            L.i { \"Sending debug z"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getExperimentalPrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    plainText(R.string.experimental_disclaimer) {\n        descRes = R.string.experimental_disclaimer_info\n    }\n\n    checkbox(R.string.experimental_by_default, Showcase::experimentalDefault, { Showcase.experimentalDefault = it }) {\n        descRes = R.string.experimental_by_default_desc\n    }\n\n    // Experimental content starts here ------------------\n\n    // Experimental content ends here --------------------\n\n    checkbox(R.string.verbose_logging, Prefs::verboseLogging, {\n        Prefs.verboseLogging = it\n        KL.shouldLog = { it != Log.VERBOSE }\n    }) {\n        descRes = R.string.verbose_logging_desc\n    }\n\n    plainText(R.string.restart_frost) {\n        descRes = R.string.restart_frost_desc\n        onClick = {\n            setFrostResult(REQUEST_RESTART_APPLICATION)\n            finish()\n        }\n    }\n}\n"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getNetworkPrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    checkbox(\n        R.string.network_media_on_metered,\n        { !Prefs.loadMediaOnMeteredNetwork },\n        { Prefs.loadMediaOnMeteredNetwork = !it }) {\n        descRes = R.string.network_media_on_metered_desc\n    }\n}\n"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getNotificationPrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    text(R.string.notification_frequency, Prefs::notificationFreq, { Prefs.notificationFreq = it }) {\n        val options = longArrayOf(15, 30, 60, 120, 180, 300, 1440, 2880)\n        val texts = options.map { if (it <= 0) string(R.string.no_notifications) else minuteToText(it) }\n        onClick = {\n            materialDialogThemed {\n                title(R.string.notification_frequency)\n                items(texts)\n                itemsCallbackSingleChoice(options.indexOf(item.pref)) { _, _, which, _ ->\n                    item.pref = options[which]\n                    scheduleNotifications(item.pref)\n                    true\n                }\n            }\n        }\n        enabler = {\n            val enabled = Prefs.notificationsGeneral || Prefs.notificationsInstantMessages\n            if (!enabled)\n                scheduleNotifications(-1)\n            enabled\n        }\n        textGetter = { minuteToTex"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getFeedPrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    text(R.string.newsfeed_sort, Prefs::feedSort, { Prefs.feedSort = it }) {\n        descRes = R.string.newsfeed_sort_desc\n        onClick = {\n            materialDialogThemed {\n                title(R.string.newsfeed_sort)\n                items(FeedSort.values().map { string(it.textRes) })\n                itemsCallbackSingleChoice(item.pref) { _, _, which, _ ->\n                    if (item.pref != which) {\n                        item.pref = which\n                        shouldRestartMain()\n                    }\n                    true\n                }\n            }\n        }\n        textGetter = { string(FeedSort(it).textRes) }\n    }\n\n    checkbox(R.string.aggressive_recents, Prefs::aggressiveRecents, {\n        Prefs.aggressiveRecents = it\n        setFrostResult(REQUEST_REFRESH)\n    }) {\n        descRes = R.string.aggressive_recents_desc\n    }\n\n    checkbox(R.string.composer, Prefs::showComposer, {\n        Pre"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getBehaviourPrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    checkbox(R.string.fancy_animations, Prefs::animate, { Prefs.animate = it; animate = it }) {\n        descRes = R.string.fancy_animations_desc\n    }\n\n    checkbox(\n        R.string.overlay_swipe,\n        Prefs::overlayEnabled,\n        { Prefs.overlayEnabled = it; setFrostResult(REQUEST_REFRESH) }) {\n        descRes = R.string.overlay_swipe_desc\n    }\n\n    checkbox(R.string.overlay_full_screen_swipe, Prefs::overlayFullScreenSwipe, { Prefs.overlayFullScreenSwipe = it }) {\n        descRes = R.string.overlay_full_screen_swipe_desc\n    }\n\n    checkbox(R.string.open_links_in_default, Prefs::linksInDefaultApp, { Prefs.linksInDefaultApp = it }) {\n        descRes = R.string.open_links_in_default_desc\n    }\n\n    checkbox(R.string.viewpager_swipe, Prefs::viewpagerSwipe, { Prefs.viewpagerSwipe = it }) {\n        descRes = R.string.viewpager_swipe_desc\n    }\n\n    checkbox(R.string.force_message_bottom, Prefs::messageScro"
+        },
+        {
+          "source": "Extension of SettingsActivity",
+          "code_snippet": "fun SettingsActivity.getAppearancePrefs(): KPrefAdapterBuilder.() -> Unit = {\n\n    header(R.string.theme_customization)\n\n    text(R.string.theme, Prefs::theme, { Prefs.theme = it }) {\n        onClick = {\n            materialDialogThemed {\n                title(R.string.theme)\n                items(Theme.values().map { string(it.textRes) })\n                itemsCallbackSingleChoice(item.pref) { _, _, which, _ ->\n                    if (item.pref != which) {\n                        item.pref = which\n                        shouldRestartMain()\n                        reload()\n                        setFrostTheme(true)\n                        themeExterior()\n                        invalidateOptionsMenu()\n                        frostEvent(\"Theme\", \"Count\" to Theme(which).name)\n                    }\n                    true\n                }\n            }\n        }\n        textGetter = {\n            string(Theme(it).textRes)\n        }\n    }\n\n    fun KPrefColorPicker.KPrefColorContract.dep"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/SettingsActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "IntroActivity",
+      "unit_type": "Activity",
+      "layout": "activity_intro",
+      "all_layouts": [
+        "activity_intro"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "intro_ripple",
+          "type": "ca.allanwang.kau.ui.views.RippleCanvas",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_intro"
+        },
+        {
+          "tag": "element",
+          "id": "intro_bar_guide",
+          "type": "androidx.constraintlayout.widget.Guideline",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_intro"
+        },
+        {
+          "tag": "element",
+          "id": "intro_viewpager",
+          "type": "androidx.viewpager.widget.ViewPager",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_intro"
+        },
+        {
+          "tag": "element",
+          "id": "intro_skip",
+          "type": "Button",
+          "text": "Skip",
+          "source": "resource_file",
+          "from_layout": "activity_intro",
+          "business_logic": "点击跳过引导，直接进入主界面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "MainActivity"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "intro_indicator",
+          "type": "ca.allanwang.kau.ui.widgets.InkPageIndicator",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_intro"
+        },
+        {
+          "tag": "element",
+          "id": "intro_next",
+          "type": "ImageButton",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_intro",
+          "business_logic": "点击进入下一页或完成引导进入主界面",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "viewpager.setCurrentItem()"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 55,
+          "code_snippet": "import com.pitchedapps.frost.utils.Prefs\nimport com.pitchedapps.frost.utils.cookies\nimport com.pitchedapps.frost.utils.launchNewTask\nimport com.pitchedapps.frost.utils.loadAssets\nimport kotlinx.coroutines.NonCancellable\nimport kotlinx.coroutines.launch\n\n/**\n * Created by Allan Wang on 2017-07-25.\n *\n * A beautiful intro activity\n * Phone showcases are drawn via layers\n */\nclass IntroActivity : KauBaseActivity(), ViewPager.PageTransformer, ViewPager.OnPageChangeListener {"
+        },
+        {
+          "line": 68,
+          "code_snippet": "class IntroActivity : KauBaseActivity(), ViewPager.PageTransformer, ViewPager.OnPageChangeListener {\n\n    val ripple: RippleCanvas by bindView(R.id.intro_ripple)\n    val viewpager: ViewPager by bindView(R.id.intro_viewpager)\n    lateinit var adapter: IntroPageAdapter\n    val indicator: InkPageIndicator by bindView(R.id.intro_indicator)\n    val skip: Button by bindView(R.id.intro_skip)\n    val next: ImageButton by bindView(R.id.intro_next)\n    private var barHasNext = true\n\n    val fragments = listOf(\n        IntroFragmentWelcome(),\n        IntroFragmentTheme(),\n        IntroAccountFragment(),"
+        },
+        {
+          "line": 96,
+          "code_snippet": "        indicator.setViewPager(viewpager)\n        next.setIcon(GoogleMaterial.Icon.gmd_navigate_next)\n        next.setOnClickListener {\n            if (barHasNext) viewpager.setCurrentItem(viewpager.currentItem + 1, true)\n            else finish(next.x + next.pivotX, next.y + next.pivotY)\n        }\n        skip.setOnClickListener { finish() }\n        ripple.set(Prefs.bgColor)\n        theme()\n    }\n\n    fun theme() {\n        statusBarColor = Prefs.headerColor\n        navigationBarColor = Prefs.headerColor"
+        },
+        {
+          "line": 142,
+          "code_snippet": "        arrayOf<View?>(\n            skip, indicator, next,\n            lastView?.findViewById(R.id.intro_title),\n            lastView?.findViewById(R.id.intro_desc)\n        ).forEach {\n            it?.animate()?.alpha(0f)?.setDuration(600)?.start()\n        }\n        if (Prefs.textColor != Color.WHITE) {\n            val f = lastView?.findViewById<ImageView>(R.id.intro_image)?.drawable\n            if (f != null)\n                ValueAnimator.ofFloat(0f, 1f).apply {\n                    addUpdateListener {\n                        f.setTint(Prefs.textColor.blendWith(Color.WHITE, it.animatedValue as Float))\n                    }"
+        },
+        {
+          "line": 155,
+          "code_snippet": "                    }\n                    duration = 600\n                    start()\n                }\n        }\n        if (Prefs.headerColor != blue) {\n            ValueAnimator.ofFloat(0f, 1f).apply {\n                addUpdateListener {\n                    val c = Prefs.headerColor.blendWith(blue, it.animatedValue as Float)\n                    statusBarColor = c\n                    navigationBarColor = c\n                }\n                duration = 600\n                start()"
+        },
+        {
+          "line": 172,
+          "code_snippet": "\n    override fun finish() {\n        launch(NonCancellable) {\n            loadAssets()\n            launchNewTask<MainActivity>(cookies(), false)\n            super.finish()\n        }\n    }\n\n    override fun onBackPressed() {\n        if (viewpager.currentItem > 0) viewpager.setCurrentItem(viewpager.currentItem - 1, true)\n        else finish()\n    }\n"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/IntroActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "TabCustomizerActivity",
+      "unit_type": "Activity",
+      "layout": "activity_tab_customizer",
+      "all_layouts": [
+        "activity_tab_customizer"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "pseudo_toolbar",
+          "type": "View",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_tab_customizer"
+        },
+        {
+          "tag": "element",
+          "id": "tab_recycler",
+          "type": "androidx.recyclerview.widget.RecyclerView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_tab_customizer"
+        },
+        {
+          "tag": "element",
+          "id": "divider",
+          "type": "View",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_tab_customizer"
+        },
+        {
+          "tag": "element",
+          "id": "instructions",
+          "type": "TextView",
+          "text": "Long press and drag to rearrange the top icons.",
+          "source": "resource_file",
+          "from_layout": "activity_tab_customizer"
+        },
+        {
+          "tag": "element",
+          "id": "fab_cancel",
+          "type": "com.google.android.material.floatingactionbutton.FloatingActionButton",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_tab_customizer",
+          "business_logic": "取消操作并结束Activity",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "finish()"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "fab_save",
+          "type": "com.google.android.material.floatingactionbutton.FloatingActionButton",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_tab_customizer",
+          "business_logic": "保存当前标签页顺序并结束Activity",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "save()"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 82,
+          "code_snippet": "        fab_save.setIcon(GoogleMaterial.Icon.gmd_check, Prefs.iconColor)\n        fab_save.backgroundTintList = ColorStateList.valueOf(Prefs.accentColor)\n        fab_save.setOnClickListener {\n            adapter.adapterItems.subList(0, TAB_COUNT).map(TabIItem::item).save()\n            setResult(Activity.RESULT_OK)\n            finish()\n        }\n        fab_cancel.setIcon(GoogleMaterial.Icon.gmd_close, Prefs.iconColor)\n        fab_cancel.backgroundTintList = ColorStateList.valueOf(Prefs.accentColor)\n        fab_cancel.setOnClickListener { finish() }\n        setFrostColors {\n            themeWindow = true\n        }\n    }"
+        },
+        {
+          "line": 95,
+          "code_snippet": "    }\n\n    private fun View.wobble() = startAnimation(wobble(context))\n\n    private fun bindSwapper(adapter: FastItemAdapter<*>, recycler: RecyclerView) {\n        val dragCallback = TabDragCallback(SimpleDragCallback.ALL, swapper(adapter))\n        ItemTouchHelper(dragCallback).attachToRecyclerView(recycler)\n    }\n\n    private fun swapper(adapter: FastItemAdapter<*>) = object : ItemTouchCallback {\n        override fun itemTouchOnMove(oldPosition: Int, newPosition: Int): Boolean {\n            Collections.swap(adapter.adapterItems, oldPosition, newPosition)\n            adapter.notifyAdapterDataSetChanged()\n            return true"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/TabCustomizerActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "MainActivity",
+      "unit_type": "Activity",
+      "layout": "activity_main",
+      "all_layouts": [
+        "activity_main"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "main_content",
+          "type": "androidx.coordinatorlayout.widget.CoordinatorLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_main"
+        },
+        {
+          "tag": "element",
+          "id": "appbar",
+          "type": "com.google.android.material.appbar.AppBarLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_main"
+        },
+        {
+          "tag": "element",
+          "id": "toolbar",
+          "type": "androidx.appcompat.widget.Toolbar",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_main"
+        },
+        {
+          "tag": "element",
+          "id": "tabs",
+          "type": "com.google.android.material.tabs.TabLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_main"
+        },
+        {
+          "tag": "element",
+          "id": "container",
+          "type": "com.pitchedapps.frost.views.FrostViewPager",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_main"
+        },
+        {
+          "tag": "element",
+          "id": "fab",
+          "type": "com.google.android.material.floatingactionbutton.FloatingActionButton",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_debug",
+          "business_logic": "动态设置点击事件和图标，用于执行传入的点击回调",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showFab()"
+          },
+          "location": "layout"
+        },
+        {
+          "id": "action_settings",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Settings",
+          "source": "code_discovery",
+          "business_logic": "打开设置界面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "SettingsActivity"
+          }
+        },
+        {
+          "id": "action_search",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Search",
+          "source": "code_discovery",
+          "business_logic": "打开搜索功能，输入查询后跳转到搜索页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "launchWebOverlay()"
+          }
+        }
+      ],
+      "interactions": [
+        {
+          "line": 30,
+          "code_snippet": "import kotlinx.coroutines.channels.BroadcastChannel\nimport kotlinx.coroutines.channels.Channel\nimport kotlinx.coroutines.launch\nimport org.jsoup.Jsoup\n\n@UseExperimental(ExperimentalCoroutinesApi::class)\nclass MainActivity : BaseMainActivity() {\n\n    override val fragmentChannel = BroadcastChannel<Int>(10)\n    override val headerBadgeChannel = Channel<String>(Channel.CONFLATED)\n    var lastPosition = -1\n\n    override fun onNestedCreate(savedInstanceState: Bundle?) {\n        setupTabs()"
+        },
+        {
+          "line": 89,
+          "code_snippet": "            }\n        })\n        launch(Dispatchers.IO) {\n            for (html in headerBadgeChannel) {\n                try {\n                    val doc = Jsoup.parse(html)\n                    if (doc.select(\"[data-sigil=count]\").isEmpty())\n                        continue // Header doesn't exist\n                    val (feed, requests, messages, notifications) = listOf(\n                        \"feed\",\n                        \"requests\",\n                        \"messages\",\n                        \"notifications\"\n                    )"
+        },
+        {
+          "line": 21,
+          "code_snippet": "import android.annotation.SuppressLint\nimport android.app.ActivityOptions\nimport android.content.Intent\nimport android.content.res.ColorStateList\nimport android.graphics.PointF\nimport android.graphics.drawable.ColorDrawable\nimport android.net.Uri\nimport android.os.Bundle\nimport android.view.Menu\nimport android.view.MenuItem\nimport android.webkit.ValueCallback\nimport android.webkit.WebChromeClient\nimport android.webkit.WebView\nimport android.widget.FrameLayout"
+        },
+        {
+          "line": 43,
+          "code_snippet": "import ca.allanwang.kau.utils.bindView\nimport ca.allanwang.kau.utils.fadeScaleTransition\nimport ca.allanwang.kau.utils.restart\nimport ca.allanwang.kau.utils.setIcon\nimport ca.allanwang.kau.utils.setMenuIcons\nimport ca.allanwang.kau.utils.showIf\nimport ca.allanwang.kau.utils.string\nimport ca.allanwang.kau.utils.tint\nimport ca.allanwang.kau.utils.toast\nimport ca.allanwang.kau.utils.withMinAlpha\nimport co.zsmb.materialdrawerkt.builders.Builder\nimport co.zsmb.materialdrawerkt.builders.accountHeader\nimport co.zsmb.materialdrawerkt.builders.drawer\nimport co.zsmb.materialdrawerkt.draweritems.badgeable.primaryItem"
+        },
+        {
+          "line": 98,
+          "code_snippet": "import com.pitchedapps.frost.utils.frostEvent\nimport com.pitchedapps.frost.utils.frostNavigationBar\nimport com.pitchedapps.frost.utils.launchLogin\nimport com.pitchedapps.frost.utils.launchNewTask\nimport com.pitchedapps.frost.utils.launchWebOverlay\nimport com.pitchedapps.frost.utils.materialDialogThemed\nimport com.pitchedapps.frost.utils.setFrostColors\nimport com.pitchedapps.frost.views.BadgedIcon\nimport com.pitchedapps.frost.views.FrostVideoViewer\nimport com.pitchedapps.frost.views.FrostViewPager\nimport kotlinx.android.synthetic.main.activity_frame_wrapper.*\nimport kotlinx.android.synthetic.main.view_main_fab.*\nimport kotlinx.android.synthetic.main.view_main_toolbar.*\nimport kotlinx.android.synthetic.main.view_main_viewpager.*"
+        },
+        {
+          "line": 111,
+          "code_snippet": "import kotlinx.android.synthetic.main.view_main_viewpager.*\nimport kotlinx.coroutines.ExperimentalCoroutinesApi\nimport kotlinx.coroutines.launch\n\n/**\n * Created by Allan Wang on 20/12/17.\n *\n * Most of the logic that is unrelated to handling fragments\n */\n@UseExperimental(ExperimentalCoroutinesApi::class)\nabstract class BaseMainActivity : BaseActivity(), MainActivityContract,\n    FileChooserContract by FileChooserDelegate(),\n    VideoViewHolder, SearchViewHolder {\n"
+        },
+        {
+          "line": 130,
+          "code_snippet": "     * Components with the same id in multiple layout files\n     */\n    val tabs: TabLayout by bindView(R.id.tabs)\n    val appBar: AppBarLayout by bindView(R.id.appbar)\n    val coordinator: CoordinatorLayout by bindView(R.id.main_content)\n\n    override var videoViewer: FrostVideoViewer? = null\n    private lateinit var drawer: Drawer\n    private lateinit var drawerHeader: AccountHeader\n    private var lastAccessTime = -1L\n\n    override var searchView: SearchView? = null\n    private val searchViewCache = mutableMapOf<String, List<SearchItem>>()\n    private var controlWebview: WebView? = null"
+        },
+        {
+          "line": 145,
+          "code_snippet": "    final override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        val start = System.currentTimeMillis()\n        setFrameContentView(Prefs.mainActivityLayout.layoutRes)\n        setFrostColors {\n            toolbar(toolbar)\n            themeWindow = false\n            header(appBar)\n            background(viewPager)\n        }\n        setSupportActionBar(toolbar)\n        adapter = SectionsPagerAdapter(loadFbTabs())\n        viewPager.adapter = adapter\n        viewPager.offscreenPageLimit = TAB_COUNT"
+        },
+        {
+          "line": 159,
+          "code_snippet": "        tabs.setBackgroundColor(Prefs.mainActivityLayout.backgroundColor())\n        onNestedCreate(savedInstanceState)\n        L.i { \"Main finished loading UI in ${System.currentTimeMillis() - start} ms\" }\n        controlWebview = WebView(this)\n        if (BuildConfig.VERSION_CODE > Prefs.versionCode) {\n            Prefs.prevVersionCode = Prefs.versionCode\n            Prefs.versionCode = BuildConfig.VERSION_CODE\n            if (!BuildConfig.DEBUG) {\n                frostChangelog()\n                frostEvent(\n                    \"Version\",\n                    \"Version code\" to BuildConfig.VERSION_CODE,\n                    \"Prev version code\" to Prefs.prevVersionCode,\n                    \"Version name\" to BuildConfig.VERSION_NAME,"
+        },
+        {
+          "line": 177,
+          "code_snippet": "        }\n        setupDrawer(savedInstanceState)\n        L.i { \"Main started in ${System.currentTimeMillis() - start} ms\" }\n        initFab()\n        lastAccessTime = System.currentTimeMillis()\n    }\n\n    /**\n     * Injector to handle creation for sub classes\n     */\n    protected abstract fun onNestedCreate(savedInstanceState: Bundle?)\n\n    private var hasFab = false\n    private var shouldShow = false"
+        },
+        {
+          "line": 208,
+          "code_snippet": "    override fun showFab(iicon: IIcon, clickEvent: () -> Unit) {\n        hasFab = true\n        fab.setOnClickListener { clickEvent() }\n        if (shouldShow) {\n            if (fab.isShown) {\n                fab.fadeScaleTransition {\n                    setIcon(iicon, Prefs.iconColor)\n                }\n                return\n            }\n        }\n        fab.setIcon(iicon, Prefs.iconColor)\n        fab.showIf(shouldShow)\n    }"
+        },
+        {
+          "line": "traced",
+          "source_func": "showFab",
+          "code_snippet": "/* 追踪到的函数定义: showFab */\nfun showFab(iicon: IIcon, clickEvent: () -> Unit) {\n        hasFab = true\n        fab.setOnClickListener { clickEvent() }\n        if (shouldShow) {\n            if (fab.isShown) {\n                fab.fadeScaleTransition {\n                    setIcon(iicon, Prefs.iconColor)\n                }\n                return\n            }\n        }\n        fab.setIcon(iicon, Prefs.iconColor)\n        fab.showIf(shouldShow)\n    }\n\n    override fun hideFab() {\n        hasFab = false\n        fab.setOnClickListener(null)\n        fab.hide()\n    }\n\n    fun tabsForEachView(action: (position: Int, view: BadgedIcon) -> Unit) {\n        (0 until tabs.tabCount).asSequence().forEach { i ->\n            action(i, tabs.getTabAt(i)!!.customView as BadgedIcon)\n        }"
+        },
+        {
+          "line": 223,
+          "code_snippet": "    override fun hideFab() {\n        hasFab = false\n        fab.setOnClickListener(null)\n        fab.hide()\n    }\n\n    fun tabsForEachView(action: (position: Int, view: BadgedIcon) -> Unit) {\n        (0 until tabs.tabCount).asSequence().forEach { i ->\n            action(i, tabs.getTabAt(i)!!.customView as BadgedIcon)\n        }\n    }\n\n    private fun setupDrawer(savedInstanceState: Bundle?) {\n        val navBg = Prefs.bgColor.withMinAlpha(200).toLong()"
+        },
+        {
+          "line": 274,
+          "code_snippet": "                }\n                onProfileChanged { _, profile, current ->\n                    if (current) launchWebOverlay(FbItem.PROFILE.url)\n                    else when (profile.identifier) {\n                        -2L -> {\n                            val currentCookie = loadFbCookie(Prefs.userId)\n                            if (currentCookie == null) {\n                                toast(R.string.account_not_found)\n                                launch {\n                                    FbCookie.reset()\n                                    launchLogin(cookies(), true)\n                                }\n                            } else {\n                                materialDialogThemed {"
+        },
+        {
+          "line": 296,
+          "code_snippet": "                                    negativeText(R.string.kau_no)\n                                    onPositive { _, _ ->\n                                        launch {\n                                            FbCookie.logout(this@BaseMainActivity)\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                        -3L -> launchNewTask<LoginActivity>(clearStack = false)\n                        -4L -> launchNewTask<SelectorActivity>(cookies(), false)\n                        else -> {\n                            launch {\n                                FbCookie.switchUser(profile.identifier)"
+        },
+        {
+          "line": 346,
+          "code_snippet": "        onClick { _ ->\n            frostEvent(\"Drawer Tab\", \"name\" to item.name)\n            launchWebOverlay(item.url)\n            false\n        }\n    }\n\n    private fun Builder.secondaryFrostItem(@StringRes title: Int, onClick: () -> Unit) = this.secondaryItem(title) {\n        textColor = Prefs.textColor.toLong()\n        selectedIconColor = Prefs.textColor.toLong()\n        selectedTextColor = Prefs.textColor.toLong()\n        selectedColor = 0x00000001.toLong()\n        identifier = title.toLong()\n        onClick { _ -> onClick(); false }"
+        },
+        {
+          "line": 366,
+          "code_snippet": "\n    override fun onCreateOptionsMenu(menu: Menu): Boolean {\n        menuInflater.inflate(R.menu.menu_main, menu)\n        toolbar.tint(Prefs.iconColor)\n        setMenuIcons(\n            menu, Prefs.iconColor,\n            R.id.action_settings to GoogleMaterial.Icon.gmd_settings,\n            R.id.action_search to GoogleMaterial.Icon.gmd_search\n        )\n        searchViewBindIfNull {\n            bindSearchView(menu, R.id.action_search, Prefs.iconColor) {\n                textCallback = { query, searchView ->\n                    val results = searchViewCache[query]\n                    if (results != null)"
+        },
+        {
+          "line": 397,
+          "code_snippet": "                }\n                textDebounceInterval = 300\n                searchCallback = { query, _ -> launchWebOverlay(\"${FbItem._SEARCH.url}/?q=$query\"); true }\n                closeListener = { _ -> searchViewCache.clear() }\n                foregroundColor = Prefs.textColor\n                backgroundColor = Prefs.bgColor.withMinAlpha(200)\n                onItemClick = { _, key, _, _ -> launchWebOverlay(key) }\n            }\n        }\n        return true\n    }\n\n    @SuppressLint(\"RestrictedApi\")\n    override fun onOptionsItemSelected(item: MenuItem): Boolean {"
+        },
+        {
+          "line": 409,
+          "code_snippet": "    @SuppressLint(\"RestrictedApi\")\n    override fun onOptionsItemSelected(item: MenuItem): Boolean {\n        when (item.itemId) {\n            R.id.action_settings -> {\n                val intent = Intent(this, SettingsActivity::class.java)\n                intent.putParcelableArrayListExtra(EXTRA_COOKIES, cookies())\n                val bundle =\n                    ActivityOptions.makeCustomAnimation(this, R.anim.kau_slide_in_right, R.anim.kau_fade_out).toBundle()\n                startActivityForResult(intent, ACTIVITY_SETTINGS, bundle)\n            }\n            else -> return super.onOptionsItemSelected(item)\n        }\n        return true\n    }\n\n    override fun openFileChooser(\n        filePathCallback: ValueCallback<Array<Uri>?>,\n        fileChooserParams: WebChromeClient.FileChooserParams\n    ) {\n        openMediaPicker(filePathCallback, fileChooserParams)\n    }\n\n    @SuppressLint(\"NewApi\")\n    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {\n        if (onActivityResultWeb(requestCode, resultCode, data)) return\n        super.onActivityResult(requestCode, resultCode, data)\n        if (requestCode == ACTIVITY_SETTINGS) {\n            if (resultCode and REQUEST_RESTART_APPLICATION > 0) { //completely restart application\n                L.d { \"Restart Application Requested\" }\n                val intent = packageManager.getLaunchIntentForPackage(packageName)!!\n                Intent.makeRestartActivityTask(intent.component)\n                Runtime.getRuntime().exit(0)\n                return\n            }\n            if (resultCode and REQUEST_RESTART > 0) return restart()\n            /*\n             * These results can be stacked\n             */\n            if (resultCode and REQUEST_REFRESH > 0) fragmentChannel.offer(REQUEST_REFRESH)\n            if (resultCode and REQUEST_NAV > 0) frostNavigationBar()\n            if (resultCode and REQUEST_TEXT_ZOOM > 0) fragmentChannel.offer(REQUEST_TEXT_ZOOM)\n            if (resultCode and REQUEST_SEARCH > 0) invalidateOptionsMenu()"
+        },
+        {
+          "line": 473,
+          "code_snippet": "        lastAccessTime = System.currentTimeMillis() // precaution to avoid loops\n        controlWebview?.resumeTimers()\n        launch {\n            FbCookie.switchBackUser()\n            if (shouldReload)\n                refreshAll()\n        }\n    }\n\n    override fun onPause() {\n        controlWebview?.pauseTimers()\n        L.v { \"Pause main web timers\" }\n        lastAccessTime = System.currentTimeMillis()\n        super.onPause()"
+        },
+        {
+          "line": 515,
+          "code_snippet": "\n    inline val currentFragment\n        get() = supportFragmentManager.findFragmentByTag(\"android:switcher:${R.id.container}:${viewPager.currentItem}\") as BaseFragment\n\n    override fun reloadFragment(fragment: BaseFragment) {\n        runOnUiThread { adapter.reloadFragment(fragment) }\n    }\n\n    inner class SectionsPagerAdapter(val pages: List<FbItem>) : FragmentPagerAdapter(supportFragmentManager) {\n\n        val forcedFallbacks = mutableSetOf<String>()\n\n        fun reloadFragment(fragment: BaseFragment) {\n            if (fragment is WebFragment) return"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/MainActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "ImageActivity",
+      "unit_type": "Activity",
+      "layout": "activity_image",
+      "all_layouts": [
+        "activity_image_textless",
+        "activity_image"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "image_container",
+          "type": "androidx.coordinatorlayout.widget.CoordinatorLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_image"
+        },
+        {
+          "tag": "element",
+          "id": "image_progress",
+          "type": "ProgressBar",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_image"
+        },
+        {
+          "tag": "element",
+          "id": "image_photo",
+          "type": "com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_image",
+          "business_logic": "加载图片，并在加载失败时调用loadError",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "loadError(e)"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "image_fab",
+          "type": "com.google.android.material.floatingactionbutton.FloatingActionButton",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_image",
+          "business_logic": "点击后执行当前fabAction对应的操作，包括下载图片或分享图片",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "fabAction.onClick(this)"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "image_panel",
+          "type": "com.sothree.slidinguppanel.SlidingUpPanelLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_image",
+          "business_logic": "滑动面板时控制image_fab的显示/隐藏和image_text的透明度",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "onPanelSlide"
+          },
+          "location": "layout"
+        },
+        {
+          "tag": "element",
+          "id": "image_text",
+          "type": "TextView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_image"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 20,
+          "code_snippet": "\nimport android.content.Context\nimport android.content.Intent\nimport android.content.res.ColorStateList\nimport android.graphics.Color\nimport android.os.Bundle\nimport android.os.Environment\nimport android.view.View\nimport ca.allanwang.kau.internal.KauBaseActivity\nimport ca.allanwang.kau.logging.KauLoggerExtension\nimport ca.allanwang.kau.mediapicker.scanMedia\nimport ca.allanwang.kau.permissions.PERMISSION_WRITE_EXTERNAL_STORAGE\nimport ca.allanwang.kau.permissions.kauRequestPermissions\nimport ca.allanwang.kau.utils.colorToForeground"
+        },
+        {
+          "line": 71,
+          "code_snippet": "import kotlinx.coroutines.Dispatchers\nimport kotlinx.coroutines.async\nimport kotlinx.coroutines.launch\nimport kotlinx.coroutines.withContext\nimport java.io.File\nimport java.io.IOException\nimport java.text.SimpleDateFormat\nimport java.util.Date\nimport java.util.Locale\n\n/**\n * Created by Allan Wang on 2017-07-15.\n */\nclass ImageActivity : KauBaseActivity() {"
+        },
+        {
+          "line": 174,
+          "code_snippet": "        image_panel?.addPanelSlideListener(object : SlidingUpPanelLayout.SimplePanelSlideListener() {\n            override fun onPanelSlide(panel: View, slideOffset: Float) {\n                if (slideOffset == 0f && !image_fab.isShown) image_fab.show()\n                else if (slideOffset != 0f && image_fab.isShown) image_fab.hide()\n                image_text?.alpha = slideOffset / 2 + 0.5f\n            }\n        })\n        image_fab.setOnClickListener { fabAction.onClick(this) }\n        image_photo.setOnImageEventListener(object : SubsamplingScaleImageView.DefaultOnImageEventListener() {\n            override fun onImageLoadError(e: Exception) {\n                loadError(e)\n            }\n        })\n        setFrostColors {"
+        },
+        {
+          "line": 189,
+          "code_snippet": "        }\n        tempFile = File(cacheDir(this), imageHash)\n        launch(CoroutineExceptionHandler { _, throwable -> loadError(throwable) }) {\n            downloadImageTo(tempFile)\n            image_progress.fadeOut()\n            image_photo.setImage(ImageSource.uri(frostUriFromFile(tempFile)))\n            fabAction = FabStates.DOWNLOAD\n            image_photo.animate().alpha(1f).scaleXY(1f).start()\n        }\n    }\n\n    @Throws(IOException::class)\n    private fun createPublicMediaFile(): File {\n        val timeStamp = SimpleDateFormat(TIME_FORMAT, Locale.getDefault()).format(Date())"
+        },
+        {
+          "line": 271,
+          "code_snippet": "                    frostSnackbar(R.string.image_download_fail)\n                }\n                launch(errorHandler) {\n                    val destination = createPublicMediaFile()\n                    downloadImageTo(destination)\n                    L.d { \"Download image async finished\" }\n                    scanMedia(destination)\n                    savedFile = destination\n                    frostSnackbar(R.string.image_download_success)\n                    fabAction = FabStates.SHARE\n                }\n            }\n        }\n    }"
+        },
+        {
+          "line": 323,
+          "code_snippet": "            try {\n                val photoURI = activity.frostUriFromFile(activity.savedFile!!)\n                val intent = Intent(Intent.ACTION_SEND).apply {\n                    flags = Intent.FLAG_ACTIVITY_NEW_TASK\n                    putExtra(Intent.EXTRA_STREAM, photoURI)\n                    type = \"image/png\"\n                }\n                activity.startActivity(intent)\n            } catch (e: Exception) {\n                activity.errorRef = e\n                e.logFrostEvent(\"Image share failed\")\n                activity.frostSnackbar(R.string.image_share_failed)\n            }\n        }"
+        },
+        {
+          "line": 351,
+          "code_snippet": "            fab.setIcon(iicon, color = iconColor)\n            fab.backgroundTintList = ColorStateList.valueOf(tint)\n            fab.show()\n        } else {\n            fab.hide(object : FloatingActionButton.OnVisibilityChangedListener() {\n                override fun onHidden(fab: FloatingActionButton) {\n                    fab.setIcon(iicon, color = iconColor)\n                    fab.show()\n                }\n            })\n\n//            fab.fadeScaleTransition {\n//                setIcon(iicon, color = iconColor)\n////                backgroundTintList = ColorStateList.valueOf(tint)"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/ImageActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "DebugActivity",
+      "unit_type": "Activity",
+      "layout": "activity_debug",
+      "all_layouts": [
+        "activity_debug"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "toolbar",
+          "type": "androidx.appcompat.widget.Toolbar",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_debug"
+        },
+        {
+          "tag": "element",
+          "id": "swipe_refresh",
+          "type": "androidx.swiperefreshlayout.widget.SwipeRefreshLayout",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_debug"
+        },
+        {
+          "tag": "element",
+          "id": "debug_webview",
+          "type": "com.pitchedapps.frost.web.DebugWebView",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_debug"
+        },
+        {
+          "tag": "element",
+          "id": "fab",
+          "type": "com.google.android.material.floatingactionbutton.FloatingActionButton",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "activity_debug",
+          "business_logic": "动态设置点击事件和图标，用于执行传入的点击回调",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": "showFab()"
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 21,
+          "code_snippet": "import android.app.Activity\nimport android.content.Context\nimport android.content.Intent\nimport android.content.res.ColorStateList\nimport android.os.Bundle\nimport ca.allanwang.kau.internal.KauBaseActivity\nimport ca.allanwang.kau.utils.launchMain\nimport ca.allanwang.kau.utils.setIcon\nimport ca.allanwang.kau.utils.visible\nimport com.mikepenz.google_material_typeface_library.GoogleMaterial\nimport com.pitchedapps.frost.R\nimport com.pitchedapps.frost.facebook.FbItem\nimport com.pitchedapps.frost.injectors.JsActions\nimport com.pitchedapps.frost.utils.L"
+        },
+        {
+          "line": 75,
+          "code_snippet": "        fab.visible().setIcon(GoogleMaterial.Icon.gmd_bug_report, Prefs.iconColor)\n        fab.backgroundTintList = ColorStateList.valueOf(Prefs.accentColor)\n        fab.setOnClickListener { _ ->\n            fab.hide()\n\n            val errorHandler = CoroutineExceptionHandler { _, throwable ->\n                L.e { \"DebugActivity error ${throwable.message}\" }\n                setResult(Activity.RESULT_CANCELED)\n                finish()\n            }\n\n            launchMain(errorHandler) {\n                val parent = baseDir(this@DebugActivity)\n                parent.createFreshDir()"
+        },
+        {
+          "line": 96,
+          "code_snippet": "                val hasScreenshot: Boolean = debug_webview.getScreenshot(File(parent, \"screenshot.png\"))\n\n                val intent = Intent()\n                intent.putExtra(RESULT_URL, debug_webview.url)\n                intent.putExtra(RESULT_SCREENSHOT, hasScreenshot)\n                if (body != null)\n                    intent.putExtra(RESULT_BODY, body)\n                setResult(Activity.RESULT_OK, intent)\n                finish()\n            }\n        }\n    }\n\n    override fun onSupportNavigateUp(): Boolean {"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/activities/DebugActivity.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "FragmentContract",
+      "unit_type": "Fragment",
+      "layout": "fragment_contract",
+      "all_layouts": [
+        "fragment_contract"
+      ],
+      "ui_elements": [
+        {
+          "id": "action_create_contract",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "创建合同",
+          "source": "code_discovery",
+          "business_logic": "点击后跳转到创建合同页面",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "CreateContractActivity"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/fragments/FragmentContract.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "NotificationFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_notification",
+      "all_layouts": [
+        "fragment_notification"
+      ],
+      "ui_elements": [
+        {
+          "id": "action_notifications",
+          "location": "menu",
+          "type": "MenuItem",
+          "text": "Notifications",
+          "source": "code_discovery",
+          "business_logic": "Navigate to notification settings",
+          "interaction": {
+            "type": "NAVIGATE_TO",
+            "target_unit": "NotificationSettingsActivity"
+          }
+        }
+      ],
+      "interactions": [],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/fragments/RecyclerFragments.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "RecyclerFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_recycler",
+      "all_layouts": [
+        "fragment_recycler",
+        "view_content_recycler"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "frost_content_recycler",
+          "type": "com.pitchedapps.frost.views.FrostContentRecycler",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "view_content_recycler",
+          "business_logic": "显示内容列表的RecyclerView，用于展示Facebook动态等",
+          "interaction": {
+            "type": "INTERNAL_FUNCTION",
+            "target_unit": ""
+          },
+          "location": "layout"
+        }
+      ],
+      "interactions": [],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/fragments/RecyclerFragmentBase.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "BaseFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_base",
+      "all_layouts": [
+        "fragment_base"
+      ],
+      "ui_elements": [],
+      "interactions": [
+        {
+          "line": 48,
+          "code_snippet": "import kotlinx.coroutines.channels.ReceiveChannel\nimport kotlinx.coroutines.isActive\nimport kotlinx.coroutines.launch\nimport kotlin.coroutines.CoroutineContext\n\n/**\n * Created by Allan Wang on 2017-11-07.\n *\n * All fragments pertaining to the main view\n * Must be attached to activities implementing [MainActivityContract]\n */\n@UseExperimental(ExperimentalCoroutinesApi::class)\nabstract class BaseFragment : Fragment(), CoroutineScope, FragmentContract, DynamicUiContract {\n"
+        },
+        {
+          "line": 122,
+          "code_snippet": "        savedInstanceState: Bundle?\n    ): View? {\n        val view = inflater.inflate(layoutRes, container, false)\n        val content = view as? FrostContentParent\n            ?: throw IllegalArgumentException(\"layoutRes for fragment must return view implementing FrostContentParent\")\n        this.content = content\n        content.bind(this)\n        return view\n    }\n\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        super.onViewCreated(view, savedInstanceState)\n        onCreateRunnable?.invoke(this)\n        onCreateRunnable = null"
+        },
+        {
+          "line": 164,
+          "code_snippet": "    override fun attachMainObservable(contract: MainActivityContract): ReceiveChannel<Int> {\n        val receiver = contract.fragmentChannel.openSubscription()\n        launch {\n            for (flag in receiver) {\n                when (flag) {\n                    REQUEST_REFRESH -> {\n                        core?.apply {\n                            clearHistory()\n                            firstLoad = true\n                            firstLoadRequest()\n                        }\n                    }\n                    position -> {\n                        contract.setTitle(baseEnum.titleId)"
+        },
+        {
+          "line": 202,
+          "code_snippet": "        } else {\n            setIcon(iicon, Prefs.iconColor)\n            show()\n        }\n        setOnClickListener { click() }\n    }\n\n    override fun detachMainObservable() {\n        activityReceiver?.cancel()\n    }\n\n    override fun onDestroyView() {\n        super.onDestroyView()\n        L.i { \"Fragment on destroy $position ${hashCode()}\" }"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/fragments/FragmentBase.kt",
+      "is_entry_point": false
+    },
+    {
+      "unit_id": "WebFragment",
+      "unit_type": "Fragment",
+      "layout": "fragment_web",
+      "all_layouts": [
+        "view_content_web",
+        "fragment_base",
+        "fragment_web"
+      ],
+      "ui_elements": [
+        {
+          "tag": "element",
+          "id": "frost_content_web",
+          "type": "com.pitchedapps.frost.views.FrostContentWeb",
+          "text": "",
+          "source": "resource_file",
+          "from_layout": "view_content_web"
+        }
+      ],
+      "interactions": [
+        {
+          "line": 48,
+          "code_snippet": "import kotlinx.coroutines.channels.ReceiveChannel\nimport kotlinx.coroutines.isActive\nimport kotlinx.coroutines.launch\nimport kotlin.coroutines.CoroutineContext\n\n/**\n * Created by Allan Wang on 2017-11-07.\n *\n * All fragments pertaining to the main view\n * Must be attached to activities implementing [MainActivityContract]\n */\n@UseExperimental(ExperimentalCoroutinesApi::class)\nabstract class BaseFragment : Fragment(), CoroutineScope, FragmentContract, DynamicUiContract {\n"
+        },
+        {
+          "line": 122,
+          "code_snippet": "        savedInstanceState: Bundle?\n    ): View? {\n        val view = inflater.inflate(layoutRes, container, false)\n        val content = view as? FrostContentParent\n            ?: throw IllegalArgumentException(\"layoutRes for fragment must return view implementing FrostContentParent\")\n        this.content = content\n        content.bind(this)\n        return view\n    }\n\n    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {\n        super.onViewCreated(view, savedInstanceState)\n        onCreateRunnable?.invoke(this)\n        onCreateRunnable = null"
+        },
+        {
+          "line": 164,
+          "code_snippet": "    override fun attachMainObservable(contract: MainActivityContract): ReceiveChannel<Int> {\n        val receiver = contract.fragmentChannel.openSubscription()\n        launch {\n            for (flag in receiver) {\n                when (flag) {\n                    REQUEST_REFRESH -> {\n                        core?.apply {\n                            clearHistory()\n                            firstLoad = true\n                            firstLoadRequest()\n                        }\n                    }\n                    position -> {\n                        contract.setTitle(baseEnum.titleId)"
+        },
+        {
+          "line": 202,
+          "code_snippet": "        } else {\n            setIcon(iicon, Prefs.iconColor)\n            show()\n        }\n        setOnClickListener { click() }\n    }\n\n    override fun detachMainObservable() {\n        activityReceiver?.cancel()\n    }\n\n    override fun onDestroyView() {\n        super.onDestroyView()\n        L.i { \"Fragment on destroy $position ${hashCode()}\" }"
+        }
+      ],
+      "file_path": "app/src/main/kotlin/com/pitchedapps/frost/fragments/WebFragments.kt",
+      "is_entry_point": false
+    }
+  ]
+}

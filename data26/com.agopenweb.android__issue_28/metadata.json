@@ -1,0 +1,23 @@
+{
+  "case_id": "com.agopenweb.android__issue_28",
+  "fdroid_package": "com.agopenweb.android",
+  "app_name": "AgOpenWeb",
+  "repo": "AgOpenGPS-Project/AgOpenWeb",
+  "issue_number": "28",
+  "issue_url": "https://github.com/AgOpenGPS-Project/AgOpenWeb/issues/28",
+  "created_at": "",
+  "selected_version_name": "26.6.55",
+  "selected_version_code": "",
+  "selected_commit": "",
+  "version_selection_reason": "official release APK used in October 2026 verification",
+  "has_stacktrace_txt": false,
+  "apk_path": "",
+  "apk_sha256": "2B8D341B7672AEA50499E62E58C92FE1BE1B0D1B63C78EAFEAAAE99DAFDDBB11",
+  "apk_url": "",
+  "apk_status": "external_not_packaged",
+  "source_path": "",
+  "source_status": "pending",
+  "source_commit_checked_out": "",
+  "verification_status": "confirmed",
+  "verification_note": "Reproduced twice on Android 14: launch crashes with CannotPostForegroundServiceNotificationException: Bad notification for startForeground."
+}

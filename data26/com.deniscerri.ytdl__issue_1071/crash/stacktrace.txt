@@ -1,0 +1,16 @@
+2026-01-21 22:40:06.837479 -0500 E/error   (14884): Invalid URI: /storage/emulated/0/TEST/YTDLnis/
+2026-01-21 22:40:06.837479 -0500 E/error   (14884): java.lang.IllegalArgumentException: Invalid URI: /storage/emulated/0/TEST/YTDLnis/
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.provider.DocumentsContract.getTreeDocumentId(DocumentsContract.java:1360)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at androidx.documentfile.provider.DocumentFile.fromTreeUri(DocumentFile.java:136)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at com.deniscerri.ytdl.util.FileUtil$moveFile$2.invokeSuspend(FileUtil.kt:178)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Handler.handleCallback(Handler.java:1070)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Handler.dispatchMessage(Handler.java:125)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Looper.dispatchMessage(Looper.java:333)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Looper.loopOnce(Looper.java:263)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.os.Looper.loop(Looper.java:367)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at android.app.ActivityThread.main(ActivityThread.java:9287)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at java.lang.reflect.Method.invoke(Native Method)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:566)
+2026-01-21 22:40:06.837479 -0500 E/error   (14884):     at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)

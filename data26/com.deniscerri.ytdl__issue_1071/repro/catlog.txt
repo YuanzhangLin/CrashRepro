@@ -1,0 +1,16 @@
+app版本：1.8.7.2（arm64）
+设备版本：真机android12
+
+Empty list doesn't contain element at index 0.
+
+kotlin.collections.EmptyList.get(SourceFile:22)
+com.deniscerri.ytdl.database.viewmodel.SettingsViewModel.backup-gIAlu-s(SourceFile:1410)
+com.deniscerri.ytdl.database.viewmodel.SettingsViewModel$backup$1.invokeSuspend(SourceFile:13)
+kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:9)
+kotlinx.coroutines.UndispatchedCoroutine.afterResume(SourceFile:54)
+kotlinx.coroutines.AbstractCoroutine.resumeWith(SourceFile:23)
+kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(SourceFile:32)
+kotlinx.coroutines.DispatchedTask.run(Unknown Source:94)
+com.squareup.picasso.BitmapHunter$3.run(SourceFile:37)
+kotlinx.coroutines.scheduling.TaskImpl.run(Unknown Source:2)
+kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(SourceFile:96)

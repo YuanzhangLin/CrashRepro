@@ -1,0 +1,8 @@
+FATAL EXCEPTION: main
+Process: org.fossify.notes
+java.lang.RuntimeException: android.os.TransactionTooLargeException: data parcel size 1509424 bytes
+
+Observed saved-state evidence:
+- text field: 1000012 bytes
+- fragment state: 1501844 bytes
+
